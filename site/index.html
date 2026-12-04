@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="crimson">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bvjsh2Jml8/OC4NBJmbgEcprsmqxqaq1ZO9sHAFbzUk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="6c4c0efef82f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yYHJ+sjWb9SuQP4ETw2BHnEPptpqZlnyILDVbw3xvoU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="c9b54fcfcbf2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1602,6 +1602,20 @@ select[data-ttag]{max-width:190px}
 :root[data-palette=ledger]{--bg:#0D1411;--panel:#141D19;--panel-2:#1A2520;--ink:#E6EEE9;--muted:rgba(230,238,233,.72);--faint:rgba(230,238,233,.54);--line:rgba(230,238,233,.11);--track:rgba(230,238,233,.09);--hover:rgba(230,238,233,.05);
   --blue:#2E8B60;--good:#5FD39A;--green:#5FD39A;--warn:#F2B451;--bad:#F27B7F;--glass:rgba(13,20,17,.84);--bar:rgba(230,238,233,.55);--chart-2:#7C8C82;--pill-bg:rgba(230,238,233,.08);--pill:#D5DED8;
   --pill-paid-bg:rgba(95,211,154,.13);--pill-paid:#8BE3B7;--pill-over-bg:rgba(242,123,127,.15);--pill-over:#F7A6A9;--pill-soon-bg:rgba(242,180,81,.14);--pill-soon:#F6CB80}
+:root[data-palette=harbor]{--bg:#070D14;--panel:#0F1823;--panel-2:#16212F;--ink:#E7EEF5;--muted:rgba(231,238,245,.70);--faint:rgba(231,238,245,.50);--line:rgba(140,180,220,.15);--track:rgba(140,180,220,.15);--hover:rgba(140,180,220,.08);
+  --blue:#1C7C8C;--glass:rgba(9,16,25,.82);--bar:rgba(231,238,245,.55);--chart-2:#56708A;--pill-bg:rgba(140,180,220,.13);--pill:rgba(231,238,245,.88)}
+:root[data-palette=ember]{--bg:#0E0A07;--panel:#19120D;--panel-2:#231A13;--ink:#F5ECE4;--muted:rgba(245,236,228,.70);--faint:rgba(245,236,228,.50);--line:rgba(230,160,110,.15);--track:rgba(230,160,110,.15);--hover:rgba(230,160,110,.08);
+  --blue:#B4541A;--glass:rgba(17,12,8,.82);--bar:rgba(245,236,228,.55);--chart-2:#7A6352;--pill-bg:rgba(230,160,110,.13);--pill:rgba(245,236,228,.88)}
+/* Sorbet: a soft dark base, and each area of the app gets its own pastel. Pastels are light, so text on them is dark. */
+:root[data-palette=sorbet]{--bg:#121119;--panel:#1B1924;--panel-2:#242131;--ink:#F1EEF7;--muted:rgba(241,238,247,.70);--faint:rgba(241,238,247,.50);--line:rgba(200,190,230,.14);--track:rgba(200,190,230,.14);--hover:rgba(200,190,230,.07);
+  --blue:#F4A58A;--good:#8FD9B6;--green:#8FD9B6;--warn:#F2D27C;--bad:#F59CA9;--glass:rgba(20,19,28,.84);--bar:rgba(241,238,247,.55);--chart-2:#6E6880;--pill-bg:rgba(200,190,230,.12);--pill:rgba(241,238,247,.88);
+  --pill-paid-bg:rgba(143,217,182,.15);--pill-paid:#A9E6C9;--pill-over-bg:rgba(245,156,169,.15);--pill-over:#F8B4BE;--pill-soon-bg:rgba(242,210,124,.15);--pill-soon:#F5DE9C}
+:root[data-palette=sorbet][data-area=plan]{--blue:#8FD9B6}
+:root[data-palette=sorbet][data-area=progress]{--blue:#B9A7F2}
+:root[data-palette=sorbet][data-area=labs]{--blue:#F2D27C}
+:root[data-palette=sorbet][data-area=more]{--blue:#8EC5F0}
+:root[data-palette=sorbet] body{--accent-ink:#1A1622;--hero-ink:#1A1622;--accent-text:var(--blue)}
+:root[data-palette=harbor] body{--accent-text:#6CCFDD} :root[data-palette=ember] body{--accent-text:#F2A066}
 :root[data-palette=ledger] body{--accent-text:#6FD3A4} :root[data-palette=pine] body{--accent-text:#6FD69A} :root[data-palette=nightshade] body{--accent-text:#B99BFF} :root[data-palette=raven] body{--accent-text:#BFB4EC} :root[data-palette=crimson] body{--accent-text:#F27A8A}
 :root[data-palette] :is(input,select,textarea){background:var(--panel-2)}
 .pal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:4px 0 12px}
@@ -3137,6 +3151,7 @@ function render(){
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
   $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "bypay"].includes(view) ? "none" : "";
+  document.documentElement.dataset.area = {dashboard: "today", paychecks: "plan", goals: "progress", labs: "labs"}[groupOf(view)] || "more";
   $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === groupOf(view) || groupOf(b.dataset.view) === groupOf(view) || (view === "import" && b.dataset.view === (imp && imp.target !== "main" ? "history" : "transactions"))));
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
@@ -6209,7 +6224,7 @@ views.settings = () => {
   if (stTab === "app") body = `
     ${pnSection("Display")}
     <div class="grid g2 st-grid">
-      <div class="card st-card st-themes"><h2>Theme</h2><div class="pal-grid" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" class="pal ${curPalette() === k ? "on" : ""}" data-palette-set="${k}" aria-pressed="${curPalette() === k}"><div class="pal-prev" style="background:${P.sw[0]}"><i style="background:${P.sw[1]};width:70%"></i><div class="pp-row"><span class="pp-dot" style="background:${P.sw[2]}"></span><i style="background:${P.sw[1]};flex:1"></i></div></div><b>${P.name}</b><span>${P.desc}</span></button>`).join("")}</div>
+      <div class="card st-card st-themes"><h2>Theme</h2><div class="pal-grid" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" class="pal ${curPalette() === k ? "on" : ""}" data-palette-set="${k}" aria-pressed="${curPalette() === k}"><div class="pal-prev" style="background:${P.sw[0]}"><i style="background:${P.sw[1]};width:70%"></i><div class="pp-row">${P.multi ? P.multi.map(c => `<span class="pp-dot" style="background:${c}"></span>`).join("") : `<span class="pp-dot" style="background:${P.sw[2]}"></span>`}<i style="background:${P.sw[1]};flex:1"></i></div></div><b>${P.name}</b><span>${P.desc}</span></button>`).join("")}</div>
         <p class="note small" style="margin-bottom:0">Themes are saved on this device only.</p></div>
       <div class="card st-card st-themes"><h2>Font</h2><div class="pal-grid font-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="pal font-opt ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}"><span class="font-aa" ${F.fam ? `data-ff="${k}"` : ""}>Aa $1,284</span><b>${F.name}</b><span>${F.desc}</span></button>`).join("")}</div><p class="note small" style="margin:0">Saved on this device only. The fonts are built into Rampart, so they work offline.</p></div>
       <div class="card st-card"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
@@ -6381,7 +6396,7 @@ function avMenuHTML(){
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
       <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span><em>${APP_VERSION}</em></button>
     </div>
-    <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:linear-gradient(135deg,${P.sw[0]} 50%,${P.sw[2]} 50%)" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}</div>`;
+    <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:${P.multi ? `conic-gradient(${P.multi.map((c, i) => `${c} ${i * 20}% ${(i + 1) * 20}%`).join(",")})` : `linear-gradient(135deg,${P.sw[0]} 50%,${P.sw[2]} 50%)`}" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}</div>`;
 }
 function closeAvMenu(){ const m = $("#avMenu"); if (m) m.remove(); document.removeEventListener("keydown", avKey); }
 const avKey = e => { if (e.key === "Escape") closeAvMenu(); };
@@ -8554,6 +8569,9 @@ const PALETTES = {
   crimson: {name: "Crimson", desc: "Black and blood red", mode: "dark", sw: ["#0A0506", "#160C0F", "#A8233A"], meta: "#0A0506"},
   raven: {name: "Raven", desc: "Pure black, muted violet", mode: "dark", sw: ["#000000", "#0F0F12", "#56489A"], meta: "#000000"},
   ledger: {name: "Ledger", desc: "The original deep green", mode: "dark", sw: ["#0D1411", "#141D19", "#2E8B60"], meta: "#0D1411"},
+  harbor: {name: "Harbor", desc: "Midnight navy and teal", mode: "dark", sw: ["#070D14", "#0F1823", "#1C7C8C"], meta: "#070D14"},
+  ember: {name: "Ember", desc: "Warm charcoal and amber", mode: "dark", sw: ["#0E0A07", "#19120D", "#B4541A"], meta: "#0E0A07"},
+  sorbet: {name: "Sorbet", desc: "Pastels, a new color per area", mode: "dark", sw: ["#121119", "#1B1924", "#F4A58A"], meta: "#121119", multi: ["#F4A58A", "#8FD9B6", "#B9A7F2", "#F2D27C", "#8EC5F0"]},
 };
 // Themes that were retired, and the dark theme each one now opens as
 const PALETTE_RETIRED = {classic: "crimson", sage: "crimson", pine: "ledger", nightshade: "raven"};
