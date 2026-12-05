@@ -36,9 +36,9 @@ A backup is a dated snapshot file, such as `rampart-backup-2026-12-04.json`, tha
 
 Before anything big, like an update, a bank import or restoring a backup, Rampart quietly saves a copy of your data on this device and keeps the last six. If something goes wrong, roll back from **your menu → Safety copies**. Safety copies live on the same device, so they don't replace backups.
 
-## Sentinel files
+## Files from earlier versions
 
-Rampart used to be called Sentinel, and before that Pocketbook. Rampart opens save files and backups from both, and Sentinel can open Rampart's files.
+Rampart opens save files and backups made by every earlier version, so nothing you saved before gets left behind.
 
 ## What Rampart never does
 

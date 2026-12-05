@@ -57,14 +57,13 @@ If both devices changed things before syncing, the newer change wins. On the dev
 **Can I use someone else's relay?**
 You can, if you trust them to keep it running. They can't read your data without your phrase. But the guide assumes you run your own, so nobody else is involved.
 
-## Moving from Sentinel
-
-Rampart was called Sentinel (and before that, Pocketbook). Rampart opens Sentinel save files and backups:
+## Moving to a new phone or computer
 
 - **Save file:** on Rampart's welcome screen, choose **Open my save file**.
 - **Backup:** **Settings → Save & backup → Restore from backup…**
+- **Sync:** pair the new device with your phrase (see [Sync](sync.md)).
 
-Sentinel can also open files that Rampart saves, so you can go back if you need to.
+Rampart opens files saved by any earlier version.
 
 ## Updates
 

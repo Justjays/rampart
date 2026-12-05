@@ -37,7 +37,7 @@ You can also use **Install Rampart** in Rampart's own menu (tap your initial in 
 The first time you open Rampart, it offers three choices:
 
 - **Set up my money** takes about 2 minutes.
-- **Open my save file** is for when you've used Rampart (or Sentinel) before and have a save or backup file.
+- **Open my save file** is for when you've used Rampart before and have a save or backup file.
 - **Look around first** loads sample data so you can explore. Clear it anytime with **Start with my own money**.
 
 <p align="center"><img src="images/setup-welcome.png" width="260" alt="Welcome screen"></p>

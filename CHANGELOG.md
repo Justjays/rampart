@@ -114,4 +114,4 @@ What changed in each Rampart release. The same notes are in the app under **your
 
 ## Before 1.0
 
-Rampart started on November 14, 2026 as **Pocketbook**, was later called **Sentinel**, and reached version 4.8 in development before relaunching as Rampart 1.0 on December 1, 2026. Every one of those earlier releases is listed in the app's patch notes (your menu → What's new → See all patch notes).
+Rampart's first build was on November 14, 2026, and it was developed privately until the 1.0 relaunch on December 1, 2026. Every one of those earlier releases is listed in the app's patch notes (your menu → What's new → See all patch notes).

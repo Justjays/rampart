@@ -45,7 +45,7 @@ Both use two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_
 - **No linked bank accounts.** Bank data comes in only from files the user downloads.
 - **New features start in Labs.** Labs (`LAB_FEATURES` / `LAB_GROUPS` in the script) is where experimental features live until they've had a couple of weeks of real use without problems. Keep only a handful in Labs at a time.
 - **Plain language.** Labels say what they are ("Bills", "Savings"). Write for someone who isn't a finance person.
-- **Save files must keep opening.** Older Rampart, Sentinel and Pocketbook files have to keep loading. If you change the data shape, add to `migrate()` and `pkgShape()` rather than breaking old files.
+- **Save files must keep opening.** Files saved by every earlier version have to keep loading. If you change the data shape, add to `migrate()` and `pkgShape()` rather than breaking old files.
 - **Never** commit secrets, tokens, account IDs, personal data or real bank files.
 
 ## Releases
