@@ -1,5 +1,9 @@
 # Security
 
+## Status
+
+Rampart is early software, a few weeks old and written largely with AI assistance. It has **not been independently audited**. The protections below describe how it was designed and tested, not a guarantee. If you know this area, a review of `site/index.html` (especially file import, backup restore and sync) or `relay/worker.js` would be hugely appreciated.
+
 ## Reporting a problem
 
 If you find a security problem, please **report it privately** rather than in a public issue:

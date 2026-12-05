@@ -5,6 +5,8 @@
 <p align="center"><b>A free budget app that plans your money one paycheck at a time.</b><br>
 No accounts, no bank logins, no subscription. Your data stays on your own device.</p>
 
+> **Status: early.** Rampart is a few weeks old, built by one person with a lot of help from AI, and it has **not had an independent security review**. It's designed so that a bug can't expose anyone else's data (there's no server or database holding it), but please treat it as early software and keep backups. Security reviews are very welcome; see [SECURITY.md](SECURITY.md).
+
 <p align="center"><a href="https://rampart-mgy.pages.dev"><b>Open Rampart</b></a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a></p>
 
 ---
