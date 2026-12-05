@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XGlS8AfYsIVrN+HQ48DuixZuZAjZ/bKZsYWZhF1acTI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="9ef9a521c363">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-y6hHhnS8Cah8aZZwHllnpX/p9GVmMREqFAEvR9Cskq0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="f7c6e2394ea5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1960,6 +1960,17 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .ab-photo{width:132px;height:auto;flex:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
 @media (max-width:600px){ .ab-maker-top{flex-direction:column;text-align:center;gap:10px} .ab-photo{width:120px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
+
+.sec-hero .sec-ico{width:52px;height:52px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft,rgba(168,130,63,.14));color:var(--accent-text,var(--accent))} .sec-hero .sec-ico svg{width:28px;height:28px}
+.sec-status{border-left:3px solid var(--warn,#C9A35C)} .sec-status p{margin:4px 0 0;line-height:1.6;color:var(--muted)} .sec-status a{color:var(--accent-text,var(--accent))}
+.sec-shots{display:grid;gap:16px;grid-template-columns:1fr} @media (min-width:900px){.sec-shots{grid-template-columns:1fr 1fr}}
+.sec-shot{margin:0 !important;padding:14px !important;display:flex;flex-direction:column;gap:12px}
+.sec-shot figcaption{display:flex;align-items:center;gap:12px} .sec-shot figcaption b{display:block} .sec-shot figcaption small{display:block;color:var(--muted);font-size:13px}
+.sec-grade{flex:none;min-width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;background:#1F7A36;color:#fff}
+.sec-shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)} .sec-shot img{display:block;width:100%;height:auto}
+.sec-more{margin-top:16px !important} .sec-more p{margin:0 0 6px !important}
+.sec-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:start} @media (min-width:900px){.sec-grid{grid-template-columns:1fr 1fr}} .sec-grid .card{margin:0 !important}
+.sec-grp h4{margin:0 0 8px;font-size:16px} .sec-grp ul{margin:0;padding-left:18px} .sec-grp li{margin:0 0 7px;line-height:1.55;color:var(--muted)} .sec-grp li:last-child{margin-bottom:0} .sec-grp li b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -3164,7 +3175,7 @@ function render(){
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
-  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "bypay"].includes(view) ? "none" : "";
+  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay"].includes(view) ? "none" : "";
   $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === groupOf(view) || groupOf(b.dataset.view) === groupOf(view) || (view === "import" && b.dataset.view === (imp && imp.target !== "main" ? "history" : "transactions"))));
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
@@ -6292,7 +6303,7 @@ views.settings = () => {
     <div class="card st-card"><h2>Alerts</h2><label class="check"><input type="checkbox" id="alertsOn" ${S.alertsOn ? "checked" : ""}> Show a friendly reminder (once a day) for bills that are past their date or due within 3 days</label></div>
     ${pnSection("Security &amp; install")}${typeof securityCard === "function" ? securityCard().replace('style="margin-bottom:16px"', "") : ""}
     ${pnSection("About")}
-    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button></div></div>
+    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button></div></div>
     ${pnSection("Tips")}
     <div class="card st-card"><p class="note" style="margin:0">• Each browser (and each web address) keeps its own copy of your data. Your <b>save file</b> is what ties them together: open it anywhere and you're up to date.<br>
       • Press <b>N</b> anywhere to add a transaction quickly, or <b>/</b> to jump to Quick add.<br>• On the By paycheck page, use the ← → keys (or swipe on your phone) to move between paychecks.</p></div>`;
@@ -8582,7 +8593,7 @@ const catBadge = (catId, extra = "") => `<span class="cat-ico">${icon(catIconKey
 const billBadge = b => { let k = iconFor(b && b.name); if (k === "tag" && b && b.catId) k = iconFor(catName(b.catId)); return `<span class="cat-ico">${icon(k)}</span>`; };
 
 // ---- Page title icons, card header icons and empty-state pictures, added after each screen draws
-const PAGE_ICON = {bypay: "cash", dashboard: "home", transactions: "list", inbox: "inbox", paychecks: "cash", budget: "pie", bills: "receipt", calendar: "calendar", goals: "target", debtplan: "card", networth: "trend", year: "chart", reports: "chart", settings: "gear", labs: "flask", about: "info", patchnotes: "list", checkin: "check", history: "bank", import: "inbox"};
+const PAGE_ICON = {bypay: "cash", dashboard: "home", transactions: "list", inbox: "inbox", paychecks: "cash", budget: "pie", bills: "receipt", calendar: "calendar", goals: "target", debtplan: "card", networth: "trend", year: "chart", reports: "chart", settings: "gear", labs: "flask", about: "info", security: "shield", patchnotes: "list", checkin: "check", history: "bank", import: "inbox"};
 const CARD_ICON = [[/safe to spend|left to spend|left after bills/i, "wallet"], [/next payday|paycheck|pay rates|year-to-date pay|paystub/i, "cash"], [/bill|due date/i, "receipt"], [/spent|spending|purchase/i, "bag"], [/budget|needs, wants/i, "pie"],
   [/goal|wish list/i, "target"], [/debt|loan|card|credit/i, "card"], [/saving|emergency|retire|invest|growth/i, "piggy"], [/next 60 days|trend|net worth|chart|month by month|year by year/i, "trend"], [/needs you|alert|reminder|heads-up|insight/i, "bell"],
   [/calendar|upcoming|planned/i, "calendar"], [/theme|font|display/i, "sparkle"], [/backup|save|file|import|export/i, "inbox"], [/account|balance/i, "bank"], [/tax/i, "scale"], [/insurance/i, "shield"], [/kids/i, "kids"], [/car/i, "car"], [/settle|partner|shared/i, "people"], [/home/i, "home"], [/pto|time off/i, "clock"], [/check-?in|checkup|health|ready/i, "check"]];
@@ -8608,7 +8619,7 @@ const SIDENAV = [[null, [["dashboard", "Today", "home"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["bypay", "Paychecks", "cash"]]],
   ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"], ["year", "Year in review", "sparkle"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
-const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
+const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 function sideHTML(){
   const cur = SIDE_OF[view] || view, n = (() => { try { return inboxItems().length; } catch(e) { return 0; } })();
   return SIDENAV.map(([label, items]) => `${label ? `<div class="side-label">${label}</div>` : ""}${items.map(([v, l, ic]) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`).join("")}`).join("");
@@ -8675,10 +8686,62 @@ Object.assign(views, {
       </div>` : ""}
       <p class="note ab-ver">Rampart ${APP_VERSION} · build ${APP_BUILD}</p>`;
   },
+  security(){
+    const shot = (img, name, grade, what, alt) => `<figure class="card sec-shot"><figcaption><span class="sec-grade">${grade}</span><span><b>${name}</b><small>${what}</small></span></figcaption>
+      <a href="security/${img}.webp" target="_blank" rel="noopener" aria-label="Open the full ${esc(name)} result"><img src="security/${img}.webp" alt="${esc(alt)}" width="1000" height="${img === "observatory" ? 873 : 812}" loading="lazy" decoding="async"></a></figure>`;
+    const grp = (title, items) => `<div class="card ab-text sec-grp"><h4>${title}</h4><ul>${items.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
+    return `<div class="card ab-hero sec-hero"><span class="sec-ico">${icon("shield")}</span>
+        <div><h2>How Rampart keeps your money data safe</h2><p class="note" style="margin:2px 0 0">What's in place, what's been tested, and what outside scanners found.</p></div></div>
+      <div class="card sec-status"><b>Early, and honest about it.</b><p>Rampart is a few weeks old and was written largely with AI help. It has <b>not</b> had an independent security audit. Everything below is how it was designed and tested, not a guarantee. If you know this area, a review is welcome. See <a href="https://github.com/Justjays/rampart/security" target="_blank" rel="noopener">Report a problem</a> at the bottom.</p></div>
+      ${pnSection("Independent checks")}
+      <div class="sec-shots">
+        ${shot("securityheaders", "securityheaders.com", "A+", "Dec 5, 2026 · all 6 security headers present", "securityheaders.com report for rampart-mgy.pages.dev: grade A+, with Strict-Transport-Security, Content-Security-Policy, Permissions-Policy, Referrer-Policy, X-Content-Type-Options and X-Frame-Options all present")}
+        ${shot("observatory", "Mozilla Observatory", "A+", "Dec 5, 2026 · 135/100, 12 of 12 tests passed", "Mozilla Observatory scan of rampart-mgy.pages.dev: grade A+, score 135 out of 100, 12 of 12 tests passed")}
+      </div>
+      <div class="card ab-text sec-more"><p><b>GitHub CodeQL</b> reads Rampart's code for security mistakes every time it changes, and once a week.</p><p><b>Private reporting</b> is on, so anyone can report a problem to the maintainer without making it public first.</p></div>
+      ${pnSection("What's in place")}
+      <div class="sec-grid">
+        ${grp("Your data stays on your device", [
+          "No Rampart accounts, no bank logins and no Rampart database. Rampart is a single web page, and what you enter is stored in your browser.",
+          "Nothing is sent anywhere unless you turn on sync between your devices.",
+          "Save files can be password-protected: locked with AES-256-GCM, using a key made from your password with 250,000 rounds of PBKDF2. There's no reset or back door."])}
+        ${grp("Sync is locked before it leaves", [
+          "Your 16-character pairing phrase becomes a key on your device (600,000 rounds of PBKDF2, then HKDF). Your data is locked with AES-256-GCM before it's sent.",
+          "The relay only ever gets the locked copy. It never sees your phrase, the key or your data.",
+          "You run your own relay on your own Cloudflare account, so there's no shared server holding everyone's data.",
+          "The relay only accepts locked Rampart copies, up to 20 MB each, and holds a limited number of mailboxes.",
+          "Lost a device? <b>Make a new phrase</b> cuts it off."])}
+        ${grp("The page only runs its own code", [
+          "A strict security policy lets only Rampart's one built-in script run, matched by its exact fingerprint. Scripts from anywhere else are blocked.",
+          "Names, bank descriptions and file contents are always treated as text, so a booby-trapped bank file or backup can't run code.",
+          "Other websites can't show Rampart inside their pages, and the page can't send form data anywhere.",
+          "Camera, microphone, location, payments and USB are switched off for the page.",
+          "HTTPS only, with no fallback to plain HTTP. No cookies, no trackers and no ads."])}
+        ${grp("Bad files can't break your data", [
+          "Backups, save files and synced copies are cleaned and checked before they're used. If one is damaged or tampered with, it's refused and your data doesn't change.",
+          "Before an update, a bank import or a restore, Rampart saves an automatic safety copy and keeps the last six.",
+          "Exported spreadsheets can't run formulas hidden in text.",
+          "If a page ever fails to load, you get a short message and a way back instead of a blank screen."])}
+      </div>
+      ${pnSection("Tested and worked out")}
+      <div class="sec-grid">
+        ${grp("Before every release", [
+          "Automated browser tests click through the app on phone and desktop sizes: setup, paychecks, bills, sync, backups and imports.",
+          "Sync is tested end to end against a stand-in relay, including a wrong phrase and a relay that turns away the wrong key.",
+          "The build checks that the page's security fingerprint matches its script, so a mismatched page can't be published."])}
+        ${grp("Open to review", [
+          "The full code is public on GitHub under the AGPL license, so anyone can read and check it.",
+          "The code's history was checked for passwords, keys and personal information before it went public.",
+          "Updates are published automatically from the public code, and the Cloudflare keys live in GitHub's encrypted secrets, never in the code."])}
+      </div>
+      ${pnSection("Report a problem")}
+      <div class="card ab-text"><p>Found something? Please report it privately: open <a href="https://github.com/Justjays/rampart/security" target="_blank" rel="noopener">Rampart's Security page on GitHub</a> and choose <b>Report a vulnerability</b>. Only the maintainer sees it. Please don't include real financial data, and don't test against other people's sync relays.</p></div>
+      <p class="note ab-ver">Rampart ${APP_VERSION} · build ${APP_BUILD}</p>`;
+  },
 });
-Object.assign(TITLES, {patchnotes: "Patch notes", about: "About"});
-Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Rampart is, and where your data lives"});
-function footHTML(){ return `<span>Rampart ${APP_VERSION}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="labs">Labs</a><i>·</i><span class="muted">${typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Everything stays on this device"}</span>`; }
+Object.assign(TITLES, {patchnotes: "Patch notes", about: "About", security: "Security"});
+Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Rampart is, and where your data lives", security: "What protects your data, and how it was tested"});
+function footHTML(){ return `<span>Rampart ${APP_VERSION}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><a href="#" data-act="go" data-id="labs">Labs</a><i>·</i><span class="muted">${typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Everything stays on this device"}</span>`; }
 { const f = $("#appFoot"); if (f) f.innerHTML = footHTML(); }
 // ================= END ABOUT & PATCH NOTES =================
 
