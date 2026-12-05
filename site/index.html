@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJ3ydrhV+zO41R3ngO0i2g/vwVPpx2HtzHLOVFiF9zE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="8b88287e6f39">
+<meta name="rampart-build" content="423b8cad8cfb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -410,8 +410,8 @@ body.privacy :is(.t-big,.t-bh b,.t-br b,.t-side b,.ny-row b,.t-rec b,.ib-amt,.pc
 .ns-streak{text-align:center;padding:8px 14px;border-radius:14px;background:var(--accent-soft)}
 .ns-streak b{display:block;font-size:24px;letter-spacing:-0.03em;color:var(--accent)}
 .ns-streak span{font-size:11.5px;color:var(--muted);font-weight:500}
-.ns-dots{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
-.ns-dots i{aspect-ratio:1;border-radius:50%;background:var(--track)}
+.ns-dots{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;align-items:start;justify-items:center;overflow:hidden}
+.ns-dots i{display:block;width:100%;max-width:26px;height:auto;aspect-ratio:1/1;min-width:0;align-self:start;border-radius:50%;background:var(--track)}
 .ns-dots i.free{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
 .ns-dots i.spent{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint);opacity:.6}
 .ns-dots i.future,.ns-dots i.before{opacity:.45}
@@ -463,7 +463,7 @@ body.privacy :is(.t-big,.t-bh b,.t-br b,.t-side b,.ny-row b,.t-rec b,.ib-amt,.pc
 @media (max-width:600px){
   .fc-sum b{font-size:18px}
   .fc-wrap{height:150px}
-  .ns-dots{grid-template-columns:repeat(11,1fr)}
+  .ns-dots{grid-template-columns:repeat(11,minmax(0,1fr))}
   .yir .yir-big{grid-template-columns:1fr;gap:8px}
   .qa-row{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none}
   .qa-row::-webkit-scrollbar{display:none}
