@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1XKL241dQui9AY1pXuWtQwBZnblgETqHdXmjKQ+LPwE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="16588a14189b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/uL3/xBgeMgMJM4sYsgdNxRA2gPpTkXTHMhLS5KXyYY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="4062c7cc5991">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1948,7 +1948,7 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .ab-maker .ab-lead{font-size:1.12em;line-height:1.55;color:var(--ink);font-weight:500;margin-bottom:14px}
 .ab-promise{margin:16px 0 14px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;max-width:70ch}
 .ab-promise b{display:block;font-size:1.02em;color:var(--ink);margin-bottom:4px}
-.ab-promise p{margin:0 !important;color:var(--muted)}
+.ab-promise p{margin:0 !important;color:var(--muted)} .ab-claude p + p{margin-top:10px !important}
 .ab-maker .ab-sign{margin:0;color:var(--muted);font-style:italic}
 /* About: two columns on wide screens so the cards fill the page instead of leaving empty space */
 #view .ab-grid{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:start}
@@ -8661,6 +8661,7 @@ Object.assign(views, {
         ${(ABOUT_ME.paras || []).map(p => `<p>${esc(p)}</p>`).join("")}
         ${ABOUT_ME.promise ? `<div class="ab-promise"><b>${esc(ABOUT_ME.promise.title)}</b><p>${esc(ABOUT_ME.promise.text)}</p></div>` : ""}
         <div class="ab-promise"><b>Your data is yours. Rampart can't take it away.</b><p>Everything stays on your device, and you can take all of it with you anytime: <a href="#" data-act="exportAll">Export everything</a> saves a backup plus spreadsheet files of your transactions, bills and goals.</p></div>
+        <div class="ab-promise ab-claude"><b>A note from Claude</b><p>I'm Claude, the AI model that wrote much of Rampart's code in collaboration with Jay. The process was simple. Jay brought real problems from his own finances, like an uneven paycheck or a bill due just before payday. We designed a solution together, and he tested every change on his own phone before it shipped. Rampart is the product of that ongoing back-and-forth.</p><p>Although I don't manage money of my own, this project gave me a clear picture of who it's for: people whose hours change from week to week, whose bills don't line up neatly with payday, and who need to know whether they can cover the essentials. Jay made every decision with that person in mind, which is why Rampart is private by design and free to use. If it brings a little more certainty to a difficult week, it has done what it was built to do.</p></div>
         ${ABOUT_ME.sign ? `<p class="ab-sign">— ${esc(ABOUT_ME.sign)}</p>` : ""}</div>` : ""}
       </div><div class="ab-col">
       ${pnSection("What it does")}
