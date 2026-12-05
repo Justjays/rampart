@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FzF3zIuB/iNcCEYI5oQEWvo5TYazwori1vE0Eb4ifew='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="570085401809">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xIV/ibUwOfG+4+aTfUwhgTlSsWN0J8bb1msYmDz8JKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="0d349454b739">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1252,8 +1252,18 @@ body.has-subnav .subnav{display:block}
 .bp-prov.purchasepower{background:color-mix(in srgb,#3B82F6 16%,transparent);color:color-mix(in srgb,#1D4ED8 85%,var(--ink))}
 :root[data-theme=dark] .bp-prov.purchasepower{color:#93C5FD}
 .bl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 2px 10px;font-size:14px;color:var(--muted)} .bl-head > span:first-child{font-weight:700;color:var(--ink)} .bl-head b{color:var(--ink)} .bl-head a{margin-left:auto;font-size:13px;color:var(--accent-text,var(--accent))}
-.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px;align-items:stretch}
-.bl-card{margin:0 !important;padding:16px 18px !important;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:14px;margin-bottom:22px;align-items:stretch}
+.bl-card{margin:0 !important;padding:16px 18px !important;display:flex;flex-direction:column;gap:10px;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;box-sizing:border-box}
+.bl-card:hover{border-color:var(--accent-line)} .bl-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bl-card.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.bl-more{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bl-more em{font-style:normal;font-weight:700;color:var(--accent-text,var(--accent))} .bl-more em::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.bl-card.open .bl-more em::after{transform:translateY(1px) rotate(-135deg)} .bl-more.none{color:var(--faint)}
+.bl-nolim .bl-avail b{color:var(--muted)}
+.bl-panel{grid-column:1/-1;padding:16px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line)}
+.bl-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 12px;font-size:14px;color:var(--muted)} .bl-panel-head b{color:var(--ink)} .bl-panel-head > span:last-child{display:flex;gap:8px}
+.bl-panel .bnpl-grid{margin-bottom:0}
+@media (prefers-reduced-motion:no-preference){ .bl-panel{animation:blIn .18s ease-out} @keyframes blIn{from{opacity:0;transform:translateY(-4px)}} }
 .bl-top{display:flex;justify-content:space-between;align-items:center;gap:8px} .bl-pct{font-size:12.5px;color:var(--faint);font-weight:600}
 .bl-avail{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .bl-avail b{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .bl-avail span{font-size:13px;color:var(--muted)}
 .bl-bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden} .bl-bar i{display:block;height:100%;border-radius:inherit;background:var(--good)}
@@ -5040,44 +5050,55 @@ function bnplCard(pl){
       return `<button class="bp-pay ${p.txId ? "paid" : p === next ? "next" : ""} ${!p.txId && p.date < t ? "late" : ""}" data-act="payOb" data-id="${o.key}" title="${p.txId ? "Paid · tap to undo" : "Tap to mark paid"}"><span>${p.txId ? "✓" : i + 1}</span><b>${money(p.amount)}</b><em>${shortDate(p.date)}</em></button>`; }).join("")}</div>
     <div class="bp-foot"><button class="btn small" data-act="bnplEdit" data-id="${pl.id}">Edit</button><button class="btn small ghost" data-act="delPlan" data-id="${pl.id}" style="color:var(--bad)">Delete</button></div></div>`;
 }
+let bnplOpen = "";   // which app's purchases are opened under its card ("" = all closed)
+const bnplLeftOn = pl => pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0);
+const bnplNextDate = pl => (pl.payments.find(x => !x.txId) || {}).date || "";
 function bnplSection(){
   const all = S.plans.filter(p => p.bnpl), open = all.filter(p => p.payments.some(x => !x.txId)), closed = all.filter(p => !p.payments.some(x => !x.txId));
-  const owed = r2(open.reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
+  const owed = r2(open.reduce((a, pl) => a + bnplLeftOn(pl), 0));
   let html = pnSection(`Buy now, pay later${open.length ? ` <span class="muted">· ${money(owed)} left on ${open.length} purchase${open.length === 1 ? "" : "s"}</span>` : ""}`, `<button class="btn small primary" data-act="bnplAdd">+ Pay later purchase</button>`);
-  html += bnplLimitsHTML(open);
-  if (!all.length) return html + `<div class="card empty">Track things you bought with Afterpay, Sezzle, Purchase Power or similar: what it was, what it cost, and every payment left. Each payment shows up in your paycheck plan and calendar like a bill.<br><br><button class="btn primary" data-act="bnplAdd">+ Add a purchase</button></div>`;
-  html += `<div class="bp-cols">`;
-  for (const k of Object.keys(BNPL)) {
-    const list = open.filter(p => p.bnpl === k); if (!list.length) continue;
-    const left = r2(list.reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
-    const nx = list.flatMap(pl => pl.payments.filter(x => !x.txId)).sort(byDate)[0];
-    html += `<div class="bp-col"><div class="bp-group"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span>${list.length} purchase${list.length === 1 ? "" : "s"} · <b>${money(left)}</b> left${nx ? ` · next ${shortDate(nx.date)}` : ""}</span></div>${list.sort((a, b) => ((a.payments.find(x => !x.txId) || {}).date || "").localeCompare((b.payments.find(x => !x.txId) || {}).date || "")).map(bnplCard).join("")}</div>`;
-  }
-  html += `</div>`;
+  if (!all.length && !BNPL_LIMITED.some(bnplLim)) return html + `<div class="card empty">Track things you bought with Afterpay, Sezzle, Purchase Power or similar: what it was, what it cost, and every payment left. Each payment shows up in your paycheck plan and calendar like a bill. You can also add each app's spending limit to see what's still available.<br><br><button class="btn primary" data-act="bnplAdd">+ Add a purchase</button> <button class="btn" data-act="bnplLimits">Set limits</button></div>`;
+  html += bnplAppsHTML(open);
   if (closed.length) html += `<details class="bp-closed"><summary>Paid off <span>${closed.length}</span></summary><div class="bnpl-grid">${closed.map(bnplCard).join("")}</div></details>`;
   return html;
 }
 // What's still owed on each provider. Afterpay, Sezzle and Purchase Power count unpaid installments against your limit,
 // so available = limit − what's left to pay on open purchases.
-const bnplOwed = (k, open) => r2(open.filter(p => p.bnpl === k).reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
-function bnplLimitsHTML(open){
-  const set = BNPL_LIMITED.filter(k => bnplLim(k));
-  if (!set.length) return `<div class="card bl-empty"><div><b>Spending limits</b><p class="note">Add your Afterpay, Sezzle and Purchase Power limits to see how much of each you've used and what's still available.</p></div><button class="btn small primary" data-act="bnplLimits">Set limits</button></div>`;
-  let tl = 0, tu = 0;
-  const cards = BNPL_LIMITED.map(k => {
-    const lim = bnplLim(k), used = bnplOwed(k, open);
-    if (!lim) return `<button class="card bl-card bl-unset" data-act="bnplLimits"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span class="note">No limit set${used ? ` · ${money(used)} owed` : ""}</span><b>+ Add limit</b></button>`;
-    tl += lim; tu += used;
-    const avail = r2(lim - used), pct = Math.min(100, Math.round(used / lim * 100)), over = avail < 0, tight = !over && used / lim >= .8;
-    return `<div class="card bl-card ${over ? "over" : tight ? "tight" : ""}">
-      <div class="bl-top"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span class="bl-pct">${pct}% used</span></div>
-      <div class="bl-avail"><b>${money(Math.max(0, avail))}</b><span>${over ? `over by ${money(-avail)}` : "available"}</span></div>
-      <div class="bl-bar" role="img" aria-label="${pct}% of the ${esc(bnplLabel(k))} limit used"><i style="width:${pct}%"></i></div>
-      <div class="bl-rows"><span>Limit <b>${money(lim)}</b></span><span>Owed <b>${money(used)}</b></span><span>Purchases <b>${open.filter(p => p.bnpl === k).length}</b></span></div>
-    </div>`;
-  }).join("");
-  const ta = r2(tl - tu);
-  return `<div class="bl-head"><span>Spending limits</span><span><b>${money(Math.max(0, ta))}</b> available of ${money(tl)}${tu ? ` · ${money(tu)} owed` : ""}</span><a href="#" data-act="bnplLimits">Edit limits</a></div><div class="bl-grid">${cards}</div>`;
+const bnplOwed = (k, open) => r2(open.filter(p => p.bnpl === k).reduce((a, pl) => a + bnplLeftOn(pl), 0));
+// One card per app. Tap a card to open its purchases right underneath it.
+function bnplAppsHTML(open){
+  const keys = Object.keys(BNPL).filter(k => BNPL_LIMITED.includes(k) || open.some(p => p.bnpl === k));
+  if (bnplOpen && !keys.includes(bnplOpen)) bnplOpen = "";
+  let tl = 0, tu = 0, html = "";
+  for (const k of keys) {
+    const lim = bnplLim(k), used = bnplOwed(k, open), list = open.filter(p => p.bnpl === k).sort((a, b) => bnplNextDate(a).localeCompare(bnplNextDate(b)));
+    const isOpen = bnplOpen === k, nm = esc(bnplLabel(k)), n = list.length;
+    const more = n ? `<span class="bl-more">${n} purchase${n === 1 ? "" : "s"}<em>${isOpen ? "Hide" : "Show"}</em></span>` : `<span class="bl-more none">No open purchases</span>`;
+    const act = n ? `data-act="bnplToggle" data-id="${k}" aria-expanded="${isOpen}"` : `data-act="${lim || !BNPL_LIMITED.includes(k) ? "bnplAdd" : "bnplLimits"}"`;
+    if (lim) {
+      tl += lim; tu += used;
+      const avail = r2(lim - used), pct = Math.min(100, Math.round(used / lim * 100)), over = avail < 0, tight = !over && used / lim >= .8;
+      html += `<button class="card bl-card ${over ? "over" : tight ? "tight" : ""} ${isOpen ? "open" : ""}" ${act}>
+        <span class="bl-top"><span class="bp-prov ${k}">${nm}</span><span class="bl-pct">${pct}% used</span></span>
+        <span class="bl-avail"><b>${money(Math.max(0, avail))}</b><span>${over ? `over by ${money(-avail)}` : "available"}</span></span>
+        <span class="bl-bar" role="img" aria-label="${pct}% of the ${nm} limit used"><i style="width:${pct}%"></i></span>
+        <span class="bl-rows"><span>Limit <b>${money(lim)}</b></span><span>Owed <b>${money(used)}</b></span></span>${more}</button>`;
+    } else {
+      html += `<button class="card bl-card bl-nolim ${isOpen ? "open" : ""}" ${act}>
+        <span class="bl-top"><span class="bp-prov ${k}">${nm}</span></span>
+        <span class="bl-avail"><b>${money(used)}</b><span>owed</span></span>
+        <span class="note">${BNPL_LIMITED.includes(k) ? (n ? "No limit set" : "No limit set · tap to add one") : "Other pay later apps"}</span>${more}</button>`;
+    }
+    if (isOpen) {
+      const nx = list.flatMap(pl => pl.payments.filter(x => !x.txId)).sort(byDate)[0];
+      html += `<div class="bl-panel" role="region" aria-label="${nm} purchases">
+        <div class="bl-panel-head"><span><b>${nm}</b> · ${n} purchase${n === 1 ? "" : "s"} · ${money(used)} left${nx ? ` · next ${shortDate(nx.date)}` : ""}</span>
+          <span>${BNPL_LIMITED.includes(k) && !lim ? `<button class="btn small" data-act="bnplLimits">Set a limit</button>` : ""}<button class="btn small ghost" data-act="bnplToggle" data-id="${k}">Close</button></span></div>
+        <div class="bnpl-grid">${list.map(bnplCard).join("")}</div></div>`;
+    }
+  }
+  const head = tl ? `<span><b>${money(Math.max(0, r2(tl - tu)))}</b> available of ${money(tl)}${tu ? ` · ${money(tu)} owed` : ""}</span>` : `<span>Tap an app to see its purchases</span>`;
+  return `<div class="bl-head"><span>Your pay later apps</span>${head}<a href="#" data-act="bnplLimits">${tl ? "Edit limits" : "Set limits"}</a></div><div class="bl-grid">${html}</div>`;
 }
 // One line under the schedule: what this purchase leaves on that provider's limit.
 function bnplLimitNote(k, left, pl){
@@ -5096,7 +5117,7 @@ function bnplLimitsModal(){
     S.bnplLimits = out; S.bnplNames = names; save(); toast("Saved");
   }, "Save limits");
 }
-Object.assign(actions, { bnplLimits(){ bnplLimitsModal(); }, bnplAdd(){ bnplModal(); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
+Object.assign(actions, { bnplToggle(k){ bnplOpen = bnplOpen === k ? "" : k; render(); requestAnimationFrame(() => { const c = document.querySelector(`.bl-card[data-id="${k}"]`); if (c) { c.focus({preventScroll: true}); if (bnplOpen) c.scrollIntoView({block: "nearest", behavior: "smooth"}); } }); }, bnplLimits(){ bnplLimitsModal(); }, bnplAdd(){ bnplModal(); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
 // ================= END BUY NOW, PAY LATER =================
 // ================= BUDGET LINES & STARTER CATEGORIES (top bar preview) =================
 const CAT_TEMPLATES = [
