@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SLkWgzUPAp9v9ssACI6InuXAwuJajtcopNwsHFF7yI0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="f241104d1227">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0EEE5Afd+j1bH/4UwLrS9LPaSjKyu9gGZz7awG/s3vU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="f6f84b7c61e8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -560,6 +560,8 @@ body.privacy :is(.di-bal,.di-meta){filter:blur(7px)}
 .bank-submit{width:100%;height:50px;font-size:15.5px}
 .act-card h2{flex-wrap:wrap}
 .act-tabs{padding:3px;border-radius:12px;gap:2px}
+.bills-seg{display:inline-flex;margin:0 0 12px} .bills-seg button{min-width:88px;text-align:center}
+.bills-cal .cal-stats{margin-top:4px}
 .act-tabs button{all:unset;cursor:pointer;padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted)}
 .act-tabs button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
 .act-day{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding:18px 6px 8px;border-bottom:1px solid var(--line)}
@@ -3123,6 +3125,7 @@ const TITLES = {bypay:"Paychecks", transactions:"Transactions", import:"Import b
 function render(){
   if (view === "debtplan") view = "goals";
   if (view === "paychecks") view = "bypay";
+  if (view === "calendar") { view = "bills"; setBillsMode("calendar"); }   // Calendar now lives inside Bills (Dec 4)
   _tc = {}; try { syncAccts(); } catch(e) {}
   try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"]}, ha = HA[view], hb = $("#headAct");
     if (hb) { hb.style.display = ha ? "" : "none"; if (ha) { hb.dataset.act = ha[0]; hb.querySelector("span").textContent = ha[1]; } } } catch(e) {}
@@ -3138,7 +3141,7 @@ function render(){
   try { const sd = $("#sidenav"); if (sd) sd.innerHTML = sideHTML(); const sdd = $("#subnavD"); if (sdd) sdd.innerHTML = view === "settings" ? subnavHTML() : ""; } catch(e) {}
   try { const sn = subnavHTML(); ["#subnav", "#subnavM"].forEach(q => { const el = $(q); if (el) el.innerHTML = sn; }); document.body.classList.toggle("has-subnav", !!sn);
     const on = document.querySelector("#subnavM .sn-tab.on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2; } catch(e) {}
-  if (["dashboard", "budget", "reports", "calendar"].includes(view) && histFill(month)) $("#view").insertAdjacentHTML("afterbegin", `<div class="banner histsrc"><span>${monthLabel(month)} includes <b>${histTx(month).length}</b> transaction${histTx(month).length === 1 ? "" : "s"} from your <b>Bank History</b>. Ones you also logged yourself are only counted once, and transfers between your accounts aren't counted as spending.</span><button class="btn small" data-act="go" data-id="history">Bank History</button></div>`);
+  if ((["dashboard", "budget", "reports", "calendar"].includes(view) || (view === "bills" && billsMode === "calendar")) && histFill(month)) $("#view").insertAdjacentHTML("afterbegin", `<div class="banner histsrc"><span>${monthLabel(month)} includes <b>${histTx(month).length}</b> transaction${histTx(month).length === 1 ? "" : "s"} from your <b>Bank History</b>. Ones you also logged yourself are only counted once, and transfers between your accounts aren't counted as spending.</span><button class="btn small" data-act="go" data-id="history">Bank History</button></div>`);
   window.scrollTo(0, y);
   $$("#view table").forEach(t => { if (t.querySelector("tr.srow")) t.classList.add("stack"); });
   $$("#view table").forEach(t => { if (!t.parentElement.classList.contains("tscroll") && !t.parentElement.classList.contains("scrollbox")) { const w = document.createElement("div"); w.className = "tscroll"; t.before(w); w.appendChild(t); } });
@@ -4632,7 +4635,7 @@ Object.assign(actions, {
 
 // ================= TIDY: grouped pages + customizable dashboard =================
 const GROUPS = {
-  paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"], ["calendar", "Calendar"], ["bypay", "Paychecks"]]},
+  paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"], ["bypay", "Paychecks"]]},
   goals: {title: "Progress", tabs: [["goals", "Goals & Debts"], ["networth", "Net Worth"], ["reports", "Reports"], ["year", "Year in review"]]}
 };
 const GROUP_OF = {};
@@ -4661,6 +4664,11 @@ const budOpen = new Set();
 window.budToggle = el => { if (el.open) budOpen.add(el.dataset.cat); else budOpen.delete(el.dataset.cat); };
 const relMonth = ym => { const n = monthsBetween(thisMonth(), ym); return n === 0 ? "This month" : n === -1 ? "Last month" : n === 1 ? "Next month" : n < 0 ? `${-n} months ago` : `${n} months ahead`; };
 const chipMonth = ym => ym === thisMonth() ? "Now" : monthLabel(ym, {month: "short"}) + (ym.slice(0, 4) !== thisMonth().slice(0, 4) ? " ’" + ym.slice(2, 4) : "");
+// Bills has two views: the list, and a calendar of the month (paydays, bills, to-dos, spending). The last one you used is remembered.
+let billsMode = (() => { try { return localStorage.getItem("rampart-bills-mode") === "calendar" ? "calendar" : "list"; } catch(e) { return "list"; } })();
+function setBillsMode(m){ billsMode = m === "calendar" ? "calendar" : "list"; try { localStorage.setItem("rampart-bills-mode", billsMode); } catch(e) {} }
+const billsSeg = () => view !== "bills" ? "" : `<div class="seg act-tabs bills-seg" role="tablist" aria-label="Bills view">${[["list", "List"], ["calendar", "Calendar"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${billsMode === k}" class="${billsMode === k ? "on" : ""}" data-act="billsMode" data-id="${k}">${l}</button>`).join("")}</div>`;
+Object.assign(actions, { billsMode(m){ setBillsMode(m); render(); } });
 function monthStrip(figure){
   const lo = addMonths(month, -4), chips = [];
   for (let i = 0; i < 9; i++) {
@@ -4804,8 +4812,14 @@ bills(){
     : F.near.length ? `<span class="pn-warn soft">${F.near.length} due in the next 7 days · ${money(F.nearAmt)}</span>`
     : F.obs.length && !F.open.length ? `<span class="pn-ok">✓ Every ${mName} bill is paid</span>` : F.open.length ? `<span class="pn-ok">✓ Nothing due this week</span>` : `<span class="pn-ok muted-ok">No bills this month</span>`;
   const strip = monthStrip(ym => { const f = billFigures(ym), untracked = ym < thisMonth() && !f.paid.length; return {text: !f.obs.length || untracked ? "—" : f.open.length ? moneyShort(f.openAmt) : "Paid ✓", neg: !untracked && f.late.length > 0 && ym <= thisMonth(), bar: f.total ? f.paidAmt / f.total : 0, barCls: ""}; });
+  if (billsMode === "calendar" && view === "bills") return `<div class="paynav-head">
+      <div class="pn-sched"><b>Monthly bills</b> ${money(monthlyTotal)}${yearlyTotal ? ` · less often ≈ ${money(yearlyTotal / 12)}/mo` : ""}${payrollMonth ? ` · ${money(payrollMonth)} from paychecks` : ""}</div>${status}</div>
+    ${billsSeg()}
+    ${strip}
+    <div class="bills-cal">${calendarView()}</div>`;
   let html = `<div class="paynav-head">
       <div class="pn-sched"><b>Monthly bills</b> ${money(monthlyTotal)}${yearlyTotal ? ` · less often ≈ ${money(yearlyTotal / 12)}/mo` : ""}${payrollMonth ? ` · ${money(payrollMonth)} from paychecks` : ""}</div>${status}</div>
+    ${billsSeg()}
     ${strip}
     ${pnTitle(`<button class="btn small" data-act="addPlan">+ Payment plan</button>`)}
     <div class="card paycard monthcard ${month === thisMonth() ? "current" : ""}">
@@ -8333,7 +8347,7 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // ================= SIDEBAR (desktop) =================
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
 const SIDENAV = [[null, [["dashboard", "Today", "home"]]],
-  ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["calendar", "Calendar", "calendar"], ["bypay", "Paychecks", "cash"]]],
+  ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["bypay", "Paychecks", "cash"]]],
   ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"], ["year", "Year in review", "sparkle"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
 const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
