@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uc35eoLFOYi/2hiy8d7AIHY34tvBQHL7NtkwztG9eDM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="39b54d73a94d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5iVgzZdwVCvGfrVghEel5VgtWOpgfvVgdMn+SeD/+WY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="1bc133dead93">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8807,34 +8807,34 @@ Object.assign(actions, {
 function demoData(){
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], amt = (lo, hi) => r2(lo + rnd() * (hi - lo));
   const d = freshData(), C = n => (d.categories.find(c => c.name === n) || {}).id || "", t = todayISO(), ym = t.slice(0, 7);
-  const lim = {"Housing": 1150, "Groceries": 520, "Dining Out": 160, "Gas & Transportation": 180, "Utilities": 190, "Phone & Internet": 215, "Insurance": 138, "Health": 80, "Entertainment": 90, "Shopping": 120, "Subscriptions": 40, "Savings": 200, "Debt Payments": 465, "Other": 60};
+  const lim = {"Housing": 2450, "Groceries": 1100, "Dining Out": 400, "Gas & Transportation": 320, "Utilities": 260, "Phone & Internet": 280, "Insurance": 210, "Health": 150, "Entertainment": 200, "Shopping": 300, "Subscriptions": 60, "Savings": 1000, "Debt Payments": 955, "Other": 100};
   d.categories.forEach(c => c.budget = lim[c.name] || 0);
   d.accts.push({id: "democard", name: "Rewards Visa", type: "credit"});
   let anchor = t; while (parseISO(anchor).getDay() !== 5) anchor = addDays(anchor, -1);
-  d.pay = {freq: "biweekly", anchor, amount: 1840, d2: 15};
-  const bills = [["Rent", 1150, 1, "Housing"], ["Electric", 118.4, 12, "Utilities"], ["Water", 46.2, 18, "Utilities"], ["Internet", 80, 9, "Phone & Internet"], ["Phone", 135, 22, "Phone & Internet"], ["Car insurance", 138, 15, "Insurance"], ["Car loan", 389, 20, "Debt Payments"], ["Student loan", 76, 25, "Debt Payments"], ["Netflix", 15.49, 3, "Subscriptions"], ["Spotify", 11.99, 9, "Subscriptions"]];
+  d.pay = {freq: "biweekly", anchor, amount: 4650, d2: 15};
+  const bills = [["Mortgage", 2450, 1, "Housing"], ["Electric", 186.4, 12, "Utilities"], ["Water", 72.15, 18, "Utilities"], ["Internet", 90, 9, "Phone & Internet"], ["Phone", 190, 22, "Phone & Internet"], ["Car insurance", 210, 15, "Insurance"], ["Car loan", 615, 20, "Debt Payments"], ["Student loan", 340, 25, "Debt Payments"], ["Netflix", 22.99, 3, "Subscriptions"], ["Spotify", 16.99, 9, "Subscriptions"]];
   d.bills = bills.map(([name, amount, dueDay, c]) => ({id: uid(), name, amount, dueDay, catId: C(c), freq: "monthly", month: Number(ym.slice(5)), sub: /Netflix|Spotify/.test(name), paid: {}, arr: {}}));
   const tx = [], push = (date, type, amount, desc, catId, acct, extra) => { const x = {id: uid(), date, type, amount, desc, catId: type === "income" ? "" : catId, acct: acct || "checking", created: 0, ...(extra || {})}; tx.push(x); return x; };
   const start = addDays(t, -80);
   for (let m = addMonths(ym, -2); m <= ym; m = addMonths(m, 1)) for (const b of d.bills) { const due = `${m}-${pad(Math.min(b.dueDay, 28))}`; if (due >= start && due <= t && !(m === ym && due > addDays(t, -2) )) { const x = push(due, "expense", b.amount, b.name, b.catId, /Netflix|Spotify/.test(b.name) ? "democard" : "checking"); b.paid[m] = x.id; } }
   for (let day = start; day <= t; day = addDays(day, 1)) {
     const wd = parseISO(day).getDay();
-    if (daysBetween(anchor, day) % 14 === 0) { push(day, "income", 1840, "Paycheck", "", "checking", {payday: day}); }
-    if (wd === 6) push(day, "expense", amt(70, 150), pick(["Kroger", "Aldi", "Food Lion"]), C("Groceries"), rnd() < .5 ? "checking" : "democard");
-    if (wd === 2 && rnd() < .8) push(day, "expense", amt(32, 54), pick(["Shell", "Sheetz", "Exxon"]), C("Gas & Transportation"));
-    if ((wd === 5 || wd === 3) && rnd() < .7) push(day, "expense", amt(11, 48), pick(["Chipotle", "Panera", "Starbucks", "Local pizza place", "Taco Bell"]), C("Dining Out"), "democard");
-    if (rnd() < .07) push(day, "expense", amt(15, 90), pick(["Target", "Amazon", "Walmart"]), C("Shopping"), "democard");
-    if (rnd() < .04) push(day, "expense", amt(12, 45), pick(["Movie theater", "Steam", "Bowling"]), C("Entertainment"), "democard");
+    if (daysBetween(anchor, day) % 14 === 0) { push(day, "income", 4650, "Paycheck", "", "checking", {payday: day}); }
+    if (wd === 6) push(day, "expense", amt(160, 290), pick(["Kroger", "Whole Foods", "Costco", "Publix"]), C("Groceries"), rnd() < .5 ? "checking" : "democard");
+    if (wd === 2 && rnd() < .8) push(day, "expense", amt(48, 78), pick(["Shell", "Sheetz", "Exxon"]), C("Gas & Transportation"));
+    if ((wd === 5 || wd === 3) && rnd() < .7) push(day, "expense", amt(18, 115), pick(["Chipotle", "Panera", "Starbucks", "Local steakhouse", "Sushi bar"]), C("Dining Out"), "democard");
+    if (rnd() < .09) push(day, "expense", amt(30, 220), pick(["Target", "Amazon", "Nordstrom", "Home Depot"]), C("Shopping"), "democard");
+    if (rnd() < .05) push(day, "expense", amt(25, 140), pick(["Movie theater", "Concert tickets", "Golf course"]), C("Entertainment"), "democard");
   }
   const xfers = [];
-  for (let day = start; day <= t; day = addDays(day, 1)) if (daysBetween(anchor, day) % 14 === 0) xfers.push({id: uid(), date: day, amount: 100, from: "checking", to: "savings", created: 0});
+  for (let day = start; day <= t; day = addDays(day, 1)) if (daysBetween(anchor, day) % 14 === 0) xfers.push({id: uid(), date: day, amount: 500, from: "checking", to: "savings", created: 0});
   for (let m = addMonths(ym, -2); m < ym; m = addMonths(m, 1)) { const owed = r2(tx.filter(x => x.acct === "democard" && x.date.startsWith(m)).reduce((a, x) => a + x.amount, 0)); const day = `${addMonths(m, 1)}-05`; if (day <= t && owed) xfers.push({id: uid(), date: day, amount: owed, from: "checking", to: "democard", created: 0, desc: "Card payment"}); }
   tx.filter(x => x.acct === "democard" && !Object.values(d.bills).some(() => false)).slice(-4).forEach(x => { x.src = "bank"; x.review = true; });
   d.transactions = tx; d.xfers = xfers;
-  d.acctBal = {checking: {amount: 2140.32, at: Date.now()}, savings: {amount: 3150, at: Date.now()}, democard: {amount: -412.88, at: Date.now()}};
-  d.goals = [{id: uid(), type: "save", name: "Emergency fund", target: 3000, current: 850, date: `${addMonths(ym, 8)}-28`, log: []}, {id: uid(), type: "fund", name: "Holiday gifts", target: 400, current: 120, date: `${addMonths(ym, 1)}-15`, log: [], repeat: true},
-    {id: uid(), type: "debt", name: "Car loan", start: 18000, current: 11240, apr: 5.9, minPay: 389, log: []}, {id: uid(), type: "debt", name: "Student loan", start: 9000, current: 6120, apr: 4.5, minPay: 76, log: []}];
-  d.debtExtra = 50; d.demo = true; d.setupDone = true;
+  d.acctBal = {checking: {amount: 6840.55, at: Date.now()}, savings: {amount: 18250, at: Date.now()}, democard: {amount: -1846.2, at: Date.now()}};
+  d.goals = [{id: uid(), type: "save", name: "Emergency fund", target: 30000, current: 18250, date: `${addMonths(ym, 20)}-28`, log: []}, {id: uid(), type: "save", name: "Family vacation", target: 4000, current: 1500, date: `${addMonths(ym, 7)}-15`, log: []}, {id: uid(), type: "fund", name: "Holiday gifts", target: 1200, current: 900, date: `${addMonths(ym, 1)}-15`, log: [], repeat: true},
+    {id: uid(), type: "debt", name: "Car loan", start: 38000, current: 24310, apr: 6.4, minPay: 615, log: []}, {id: uid(), type: "debt", name: "Student loan", start: 42000, current: 28750, apr: 5.2, minPay: 340, log: []}];
+  d.debtExtra = 200; d.demo = true; d.setupDone = true;
   return d;
 }
 // ================= END RELEASE =================
