@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+wfOEGk5Af5GinRyuYCIJj/8BH6E40swSCIusy5ZrJI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="c5b424e8c25b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-WQWamu2BFjyUBoSbk81FOdXceEyO2xCo9c6vpL70zVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="da1474f39d2e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3676,6 +3676,15 @@ const actions = {
       .map(t => [t.date, t.type, t.desc, t.type === "income" ? "Income" : catName(t.catId), (t.type === "income" ? 1 : -1) * t.amount, t.note || ""])];
     download(`rampart-transactions-${todayISO()}.csv`, rows.map(r => r.map(q).join(",")).join("\r\n"), "text/csv");
   },
+  // Take everything with you (agenda 6J): a full backup, then readable spreadsheets
+  async exportAll(){
+    const q = v => { let x = String(v ?? ""); if (typeof v === "string" && /^[=+\-@\t\r]/.test(x)) x = "'" + x; return `"${x.replace(/"/g, '""')}"`; }, csv = rows => rows.map(r => r.map(q).join(",")).join("\r\n"), wait = () => new Promise(r => setTimeout(r, 700)), d = todayISO();
+    await actions.export(); await wait();
+    actions.exportCsv(); await wait();
+    await download(`rampart-bills-${d}.csv`, csv([["Bill", "Amount", "How often", "Due day", "Category", "Paused"], ...S.bills.map(b => [b.name, b.amount, b.freq || "monthly", b.day || "", catName(b.catId) || "", b.paused ? "yes" : ""])]), "text/csv"); await wait();
+    await download(`rampart-goals-and-debts-${d}.csv`, csv([["Name", "Type", "Saved or owed now", "Target", "Minimum payment", "Interest %"], ...S.goals.map(g => [g.name, g.type === "debt" ? "Debt" : "Goal", g.current ?? "", g.target ?? "", g.type === "debt" ? (g.minPay ?? "") : "", g.type === "debt" ? (g.apr ?? "") : ""])]), "text/csv");
+    toast("Saved your backup and spreadsheets of transactions, bills, and goals & debts");
+  },
   async reset(){ if (await ask("Erase ALL data? This can't be undone unless you have a backup.") && await ask("Really erase everything?")) { const keep = ACTIVE === "me" ? S.people : null, mn = ACTIVE === "me" ? S.meName : null; S = freshData(); if (keep) { S.people = keep; if (mn) S.meName = mn; } if (!keep || !keep.length) { try { await PhotoDB.clear(); } catch(e) {} } view = "dashboard"; save(); } }
 };
 
@@ -5142,13 +5151,13 @@ function needsYou(){
   for (const o of nagItems()) { const ge = graceEnd(o); out.push({tone: o.date < t && !(ge && t <= ge) ? "late" : "soon", text: `${esc(o.name)} · ${money(o.amount)}`, sub: ge && o.date < t ? obStatus(o).text : o.date < t ? `Was due ${shortDate(o.date)}` : `Due ${shortDate(o.date)}`, act: `data-act="payOb" data-id="${esc(o.key)}"`, btn: "Mark paid"}); }
   if (typeof inboxItems === "function") { const n = inboxItems().length; if (n) out.unshift({tone: "info", text: `${n} new transaction${n === 1 ? "" : "s"} to review`, sub: "Imported from your bank. Confirm or fix their categories", act: `data-act="go" data-id="inbox"`, btn: "Review"}); }
   const {byCat} = totals(ym);
-  for (const c of S.categories) { const a = catAvail(c, ym), sp = byCat[c.id] || 0; if (a > 0 && sp > a) out.push({tone: "late", text: `${esc(c.name)} is over by ${money(sp - a)}`, sub: `${money(sp)} spent of ${money(a)}`, act: `data-act="catTx" data-id="${c.id}"`, btn: "See why"}); }
+  for (const c of S.categories) { const a = catAvail(c, ym), sp = byCat[c.id] || 0; if (a > 0 && sp > a) out.push({tone: "late", text: `${esc(c.name)} is ${money(sp - a)} past its limit`, sub: `${money(sp)} spent of ${money(a)}. It happens: adjust the limit or move money if you need to`, act: `data-act="catTx" data-id="${c.id}"`, btn: "See why"}); }
   const unc = monthTx(ym).filter(x => x.type !== "income" && !x.catId && !x.hidden).length;
   if (unc) out.push({tone: "info", text: `${unc} uncategorized this month`, sub: "Sort them so your budget stays accurate", act: `data-act="catTx" data-id=""`, btn: "Sort"});
   for (const p of priceChanges().slice(0, 2)) out.push({tone: p.diff > 0 ? "soon" : "info", text: `${esc(p.name)} went ${p.diff > 0 ? "up" : "down"} ${money(Math.abs(p.diff))}`, sub: `Now ${money(p.last)} · usually ${money(p.avg)}`});
   const st = S.acctBal && S.acctBal.checking;
   if (!st) out.push({tone: "info", text: "Enter your checking balance", sub: "Today\u2019s numbers and the forecast start from it", act: `data-act="setAcct" data-id="checking"`, btn: "Enter"});
-  else if (balDays(st.at) >= (balAuto() ? 7 : 3)) out.push({tone: balDays(st.at) >= 7 ? "soon" : "info", text: "Your checking balance is getting old", sub: `Last updated ${balAge(st.at)}. Today\u2019s numbers are only as fresh as this one`, act: `data-act="setAcct" data-id="checking"`, btn: "Update"});
+  else if (balDays(st.at) >= (balAuto() ? 7 : 3)) out.push({tone: balDays(st.at) >= 7 ? "soon" : "info", text: "Want to refresh your checking balance?", sub: `Last updated ${balAge(st.at)}. A quick update keeps Today\u2019s numbers right`, act: `data-act="setAcct" data-id="checking"`, btn: "Update"});
   return out;
 }
 function todayHero(){
@@ -6230,7 +6239,7 @@ views.settings = () => {
       <div class="card st-card"><h2>Bank History</h2><p class="note">${hasHist ? "Your older bank records, kept as you imported them." : "Older bank records you imported before everything was in one list show up here."}</p><div class="st-btns"><button class="btn" data-act="go" data-id="history" ${hasHist ? "" : "disabled"}>Open Bank History</button></div></div>
     </div>
     ${pnSection("Take it with you")}
-    <div class="card st-card"><h2>Export</h2><p class="note">Download all transactions as a CSV you can open in Excel, Numbers or Google Sheets.</p><div class="st-btns"><button class="btn" data-act="exportCsv">Export transactions (CSV)</button></div></div>`;
+    <div class="card st-card"><h2>Export</h2><p class="note">Download all transactions as a CSV you can open in Excel, Numbers or Google Sheets, or take everything with you: a full backup plus spreadsheets of transactions, bills, and goals &amp; debts.</p><div class="st-btns"><button class="btn primary" data-act="exportAll">Export everything</button><button class="btn" data-act="exportCsv">Export transactions (CSV)</button></div></div>`;
   if (stTab === "rules") body = rulesView();
   if (stTab === "data") body = `
     ${pnSection("Your save file")}${saveFileCard().replace('style="margin-bottom:16px"', "")}
@@ -6282,7 +6291,7 @@ views.settings = () => {
     <div class="card st-danger-card">
       <div class="st-dz-head"><div class="st-ico bad">!</div><div><h2>Erase all data${who}</h2><p class="note" style="margin:4px 0 0">Deletes every account balance, bill, budget category, goal, debt and transaction${ACTIVE === "me" ? " in your profile" : ` in ${esc(activeName())}'s profile`}. Rampart goes back to the first-run setup. ${ACTIVE === "me" && (ROOT().people || []).length ? "People you've added stay, along with their own money." : ""}</p></div></div>
       <div class="st-dz-steps">
-        <div><span>1</span><div><b>Make a backup first</b><em>${S.lastBackup ? `Last backup ${new Date(S.lastBackup).toLocaleDateString()}` : "You haven't made a backup yet"}</em></div><button class="btn" data-act="export">Save backup file</button></div>
+        <div><span>1</span><div><b>Make a backup first</b><em>${S.lastBackup ? `Last backup ${new Date(S.lastBackup).toLocaleDateString()}` : "No backup yet"}</em></div><button class="btn" data-act="export">Save backup file</button></div>
         <div><span>2</span><div><b>Erase everything</b><em>You'll be asked twice. This can't be undone without a backup.</em></div><button class="btn danger" data-act="reset">Erase all data</button></div>
       </div></div>
     ${ACTIVE === "me" && (ROOT().people || []).length ? `<div class="card st-card" style="margin-top:16px"><h2>Remove a person</h2><p class="note">Deletes ${esc(ROOT().people[0].name)}'s profile and everything in it. Your own money isn't touched.</p><div class="st-btns"><button class="btn" style="color:var(--bad)" data-act="removeProfile" data-id="${ROOT().people[0].id}">Remove ${esc(ROOT().people[0].name)}…</button></div></div>` : ""}`;
@@ -6577,7 +6586,7 @@ function safetyBanners(){
   if (isIOS && !isStandalone() && /^https?:$/.test(location.protocol) && !(S.iosHintHidden && Date.now() - S.iosHintHidden < 14 * 864e5))
     html += `<div class="banner sf-banner"><span><b>Add Rampart to your Home Screen.</b> Tap <b>Share</b>, then <b>Add to Home Screen</b>. In a regular Safari tab, iPhone can clear saved website data after a week without visits; the Home Screen app keeps it.</span><button class="btn small" data-act="iosHintHide">Later</button></div>`;
   const nag = backupNag();
-  if (nag) html += `<div class="banner sf-banner"><span><b>${nag.days === null ? "Make your first backup." : `Your last backup was ${nag.days} days ago.`}</b> ${FS_OK ? "Choose a save file and Rampart keeps it up to date for you." : "This browser can't save to a file automatically, so save a backup file now and then (to iCloud Drive or Files)."}</span><span class="wn-btns">${FS_OK ? `<button class="btn small primary" data-act="chooseSaveFile">Choose save file</button>` : `<button class="btn small primary" data-act="export">Save backup</button>`}<button class="btn small" data-act="backupSnooze">Later</button></span></div>`;
+  if (nag) html += `<div class="banner sf-banner"><span><b>${nag.days === null ? "Want to make your first backup?" : `It's been ${nag.days} days since your last backup. Want a fresh one?`}</b> ${FS_OK ? "Choose a save file and Rampart keeps it up to date for you." : "This browser can't save to a file automatically, so save a backup file now and then (to iCloud Drive or Files)."}</span><span class="wn-btns">${FS_OK ? `<button class="btn small primary" data-act="chooseSaveFile">Choose save file</button>` : `<button class="btn small primary" data-act="export">Save backup</button>`}<button class="btn small" data-act="backupSnooze">Later</button></span></div>`;
   return html;
 }
 Object.assign(actions, {
@@ -8640,6 +8649,7 @@ Object.assign(views, {
         <div class="ab-maker-top">${ABOUT_PHOTO ? `<img class="ab-photo" src="${ABOUT_PHOTO}" alt="Illustrated portrait of the maker" width="420" height="594">` : ""}<p class="ab-lead">${esc(ABOUT_ME.lead)}</p></div>
         ${(ABOUT_ME.paras || []).map(p => `<p>${esc(p)}</p>`).join("")}
         ${ABOUT_ME.promise ? `<div class="ab-promise"><b>${esc(ABOUT_ME.promise.title)}</b><p>${esc(ABOUT_ME.promise.text)}</p></div>` : ""}
+        <div class="ab-promise"><b>Your data is yours. Rampart can't take it away.</b><p>Everything stays on your device, and you can take all of it with you anytime: <a href="#" data-act="exportAll">Export everything</a> saves a backup plus spreadsheet files of your transactions, bills and goals.</p></div>
         ${ABOUT_ME.sign ? `<p class="ab-sign">— ${esc(ABOUT_ME.sign)}</p>` : ""}</div>` : ""}
       </div><div class="ab-col">
       ${pnSection("What it does")}
