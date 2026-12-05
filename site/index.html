@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-WQWamu2BFjyUBoSbk81FOdXceEyO2xCo9c6vpL70zVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="da1474f39d2e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6+plmB3MOkRab9rd5Shr7s5OzVYi4uvbzjgCoiwsHmQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="d71555fbbfc0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -914,7 +914,7 @@ body{background:var(--bg)}
 .sw-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px} .show-sm{display:none} @media (max-width:700px){.show-sm{display:inline}}
 .sw-split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .sw-split div{display:flex;flex-direction:column;gap:2px;min-width:0} .sw-split span{font-size:12.5px;color:var(--muted)} .sw-split b{font-size:22px} .sw-split em{font-style:normal;font-size:12px;color:var(--faint)}
 .sw-bar{display:block;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:4px} .sw-bar u{display:block;height:100%;background:var(--accent)}
-.nowrap{white-space:nowrap} .lean-steps{margin:6px 0 0;padding-left:20px} .lean-steps li{margin:4px 0} .bc2{display:flex;flex-direction:column} .bc2-row{display:grid;grid-template-columns:1fr minmax(110px,150px) 84px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)} .bc2-row:first-child{border-top:0}
+.nowrap{white-space:nowrap} .qfav{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px;scrollbar-width:none} .qfav::-webkit-scrollbar{display:none} .qfav-chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap} .qfav-chip b{color:var(--muted);font-weight:600;margin-left:4px} .qfav-chip:hover{border-color:var(--accent)} .lean-steps{margin:6px 0 0;padding-left:20px} .lean-steps li{margin:4px 0} .bc2{display:flex;flex-direction:column} .bc2-row{display:grid;grid-template-columns:1fr minmax(110px,150px) 84px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)} .bc2-row:first-child{border-top:0}
 .bc2-row > div{display:flex;flex-direction:column;min-width:0} .bc2-row > div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bc2-diff{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:480px){.bc2-row{grid-template-columns:1fr 110px} .bc2-diff{grid-column:1/-1;text-align:left}}
 .pt-ask{display:flex;flex-direction:column;gap:12px;margin-bottom:18px} .pt-ask h2{margin:0 0 4px} .pt-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -5732,7 +5732,17 @@ function quickCommit(p){
   toast(`${p.kind === "income" ? "Deposit" : "Payment"} added: ${p.desc} ${money(p.amount)}${nb !== null ? ` · ${ACCTS[t.acct]} ${isCard(t.acct) ? "owed " + money(-nb) : money(nb)}` : ""}`, () => { S.transactions = S.transactions.filter(y => y !== t); save(); });
   return true;
 }
-const quickBarHTML = () => `<form class="qbar" id="qbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="qbarIn" placeholder="Quick add: kroger 54.20" aria-label="Quick add a transaction"><kbd class="qb-key">/</kbd><div class="qb-prev" id="qbarPrev">${quickPreview(null)}</div></form>`;
+const quickBarHTML = () => `<form class="qbar" id="qbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="qbarIn" placeholder="Quick add: kroger 54.20" aria-label="Quick add a transaction"><kbd class="qb-key">/</kbd><div class="qb-prev" id="qbarPrev">${quickPreview(null)}</div></form>${qfavHTML()}`;
+// Labs (agenda 6A): one-tap favorites under Quick add. A tap fills the box; Enter (or Add) saves, so nothing is added by accident.
+function qfavList(){
+  const from = addDays(todayISO(), -90), by = {};
+  S.transactions.filter(t => t.type !== "income" && !t.hidden && !yearOnly(t) && t.date >= from && t.desc).forEach(t => { const k = placeKey(t.desc); if (!k) return; const o = by[k] || (by[k] = {n: 0, last: t}); o.n++; if (t.date >= o.last.date) o.last = t; });
+  return Object.values(by).filter(o => o.n >= 2).sort((a, b) => b.n - a.n || b.last.date.localeCompare(a.last.date)).slice(0, 5).map(o => ({name: prettyName(o.last.desc) || o.last.desc, amount: o.last.amount}));
+}
+const qfavHTML = () => { if (!labLive("qfav")) return ""; const L = qfavList(); return L.length ? `<div class="qfav" aria-label="Quick-add favorites">${L.map(f => `<button type="button" class="qfav-chip" data-act="qfavFill" data-id="${esc(f.name.replace(/[\d.]+$/, "").trim())} ${f.amount.toFixed(2)}">${esc(f.name)} <b>${money(f.amount)}</b></button>`).join("")}</div>` : ""; };
+Object.assign(actions, { qfavFill(v){ const el = $("#qbarIn"); if (!el) return; el.value = v; el.dispatchEvent(new Event("input")); el.focus(); el.setSelectionRange(v.length, v.length); } });
+// Home Screen shortcut (manifest "Quick add"): open straight to Quick add
+try { if (new URLSearchParams(location.search).has("quick")) { history.replaceState(null, "", location.pathname); setTimeout(() => { if (needsSetup && needsSetup()) return; view = "dashboard"; render(); const el = $("#qbarIn"); if (el) { el.focus(); el.scrollIntoView({block: "center"}); } }, 300); } } catch(e) {}
 function bindQuickBar(){
   const f = $("#qbar"); if (!f) return;
   const inp = $("#qbarIn"), prev = $("#qbarPrev");
@@ -6667,6 +6677,7 @@ const LAB_FEATURES = [
   ["taxtags", "Tax-time tags", "Tag medical, charity, child care and other tax-related purchases, see totals and export them."],
   ["billsux", "Bills, cleaned up", "The Bills tab you know with a cleaner look: calmer buttons, status at a glance, tidier summary."],
   ["bypay", "By paycheck", "Each paycheck in one simple list: what's coming in, the bills it pays, and what's left."],
+  ["qfav", "Quick-add favorites", "One-tap buttons under Quick add for the things you buy most. A tap fills the box; press Enter to save."],
   ["costme", "Cost to be me", "What a month of your life costs, in dollars and in hours of work or paychecks."],
   ["swipe", "Swipe review", "Sort recent purchases one at a time into Needs, Wants or Savings &amp; debt, and see your split against 50/30/20."],
   ["cushion", "Days of cushion", "How many days your checking (and savings) would last at your usual spending, and whether it reaches payday."],
@@ -6678,7 +6689,7 @@ const LAB_FEATURES = [
 ];
 let labPickOpen = null, labListOpen = false; window.labPick = el => { labPickOpen = el.open; };
 // Labs holds a few tools at a time. Testing items (new looks and features being confirmed) sit in their own card at the bottom.
-const LAB_GROUPS = [["Pay and taxes", ["paid", "shift", "take", "tax", "ytd", "stub", "whsteady"]], ["Bills and spending", ["split", "swipe", "hikes", "back"]], ["Planning", ["costme", "cushion", "balcheck", "lean"]]];
+const LAB_GROUPS = [["Pay and taxes", ["paid", "shift", "take", "tax", "ytd", "stub", "whsteady"]], ["Bills and spending", ["qfav", "split", "swipe", "hikes", "back"]], ["Planning", ["costme", "cushion", "balcheck", "lean"]]];
 const LAB_TEST_GROUPS = [["Test UX features", ["billsux"]]];
 // Tools that only make sense when you're paid by the hour; hidden (not deleted) for salary
 const LAB_HOURLY_ONLY = ["paid", "shift", "hrs", "pto", "whsteady"];
@@ -6688,7 +6699,7 @@ const LAB_SALARY_DESC = {take: "See how many paychecks it would take to reach a 
 // "hrs" (Price in hours of work) lives on inside "What would it take?".
 const LAB_ARCHIVED = ["pto", "hrs", "side", "taxtags", "nws", "ins", "wish", "subs", "gifts", "kidc", "car", "settle", "credit", "cards", "saved", "insure", "loan", "accts", "run", "ret", "inv", "grow", "home"];
 const labLive = k => !!(LB().on && LB().on[k]) && !LAB_ARCHIVED.includes(k);
-const LAB_VIEWS = {costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), hrs: () => labHours(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), take: () => labTake() + `<div class="section-title" style="margin:26px 2px 12px">Price in hours of work</div>` + labHours(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
+const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Rampart installed, press and hold (or right-click) the Rampart icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), hrs: () => labHours(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), take: () => labTake() + `<div class="section-title" style="margin:26px 2px 12px">Price in hours of work</div>` + labHours(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
 let labTab = "take";
 
 // ---- Needs / Wants / Savings ----
