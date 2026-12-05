@@ -4,6 +4,17 @@
 
 Rampart is early software, a few weeks old and written largely with AI assistance. It has **not been independently audited**. The protections below describe how it was designed and tested, not a guarantee. If you know this area, a review of `site/index.html` (especially file import, backup restore and sync) or `relay/worker.js` would be hugely appreciated.
 
+## Independent checks
+
+These are outside tools anyone can run against Rampart. They check specific things; none of them is a full audit.
+
+- **securityheaders.com: A+** (Dec 5, 2026). All six security headers are present: Strict-Transport-Security, Content-Security-Policy, Permissions-Policy, Referrer-Policy, X-Content-Type-Options and X-Frame-Options.
+- **Mozilla Observatory: A+, 135/100, 12 of 12 tests passed** (Dec 5, 2026).
+- **GitHub CodeQL** scans every change and runs weekly. Its first scan (Dec 5, 2026) flagged 16 possible issues, and all were reviewed and fixed the same day:
+  - Three were real gaps, each blocked from running script by the Content-Security-Policy: an unvalidated profile color from a save file, two filter dropdowns whose values weren't checked, and an account menu that copied page markup back into the page.
+  - The rest were already safe and were rewritten so the scanner can verify them: the HTML-escaping helper, pairing-phrase generation (already unbiased: 248 = 8 × 31), tag stripping in Patch notes search, and the script-tag regex in `tools/build.py`.
+- **Private vulnerability reporting** is on (see below).
+
 ## Reporting a problem
 
 If you find a security problem, please **report it privately** rather than in a public issue:

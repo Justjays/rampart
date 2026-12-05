@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-y6hHhnS8Cah8aZZwHllnpX/p9GVmMREqFAEvR9Cskq0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="f7c6e2394ea5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJ3ydrhV+zO41R3ngO0i2g/vwVPpx2HtzHLOVFiF9zE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="8b88287e6f39">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1967,9 +1967,9 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .sec-shot{margin:0 !important;padding:14px !important;display:flex;flex-direction:column;gap:12px}
 .sec-shot figcaption{display:flex;align-items:center;gap:12px} .sec-shot figcaption b{display:block} .sec-shot figcaption small{display:block;color:var(--muted);font-size:13px}
 .sec-grade{flex:none;min-width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;background:#1F7A36;color:#fff}
-.sec-shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)} .sec-shot img{display:block;width:100%;height:auto}
+.sec-shot a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)} .sec-shot img{display:block;width:100%;height:auto;aspect-ratio:1000/860;object-fit:cover;object-position:top}
 .sec-more{margin-top:16px !important} .sec-more p{margin:0 0 6px !important}
-.sec-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:start} @media (min-width:900px){.sec-grid{grid-template-columns:1fr 1fr}} .sec-grid .card{margin:0 !important}
+.sec-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:stretch} @media (min-width:900px){.sec-grid{grid-template-columns:1fr 1fr}} .sec-grid .card{margin:0 !important}
 .sec-grp h4{margin:0 0 8px;font-size:16px} .sec-grp ul{margin:0;padding-left:18px} .sec-grp li{margin:0 0 7px;line-height:1.55;color:var(--muted)} .sec-grp li:last-child{margin-bottom:0} .sec-grp li b{color:var(--ink)}
 </style>
 </head>
@@ -2036,7 +2036,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const pad = n => String(n).padStart(2, "0");
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const fmtUSD = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
 const money = n => fmtUSD.format(n || 0);
 const r2 = x => Math.round(x * 100) / 100;
@@ -2116,6 +2116,7 @@ function load(){
 let S = load();
 let view = "dashboard", month = thisMonth();
 let txSearch = "", txCat = "", imp = null, flash = "";
+const optVal = v => /^[A-Za-z0-9_-]{0,64}$/.test(String(v)) ? String(v) : "";   // dropdown values are ids, months or years, never markup
 let _tc = {};
 const HKEY = "sentinel2-history";
 function loadH(){ try { const d = JSON.parse(localStorage.getItem(HKEY) || (cameFromV1 ? localStorage.getItem("pocketbook-history-v1") : null)); if (d && d.checking && d.savings) return d; } catch(e) {} return {checking: {rows: []}, savings: {rows: []}}; }
@@ -3104,13 +3105,13 @@ history(){
   const monthsWith = new Set(R.map(r => r.date.slice(0, 7))).size || 1;
   const trIn = r2(tr.filter(r => r.amount > 0).reduce((a, r) => a + r.amount, 0)), trOut = r2(-tr.filter(r => r.amount < 0).reduce((a, r) => a + r.amount, 0));
   html += `<div class="grid g4">
-    <div class="card stat"><div class="label">Money in</div><div class="val pos">${money(tIn)}</div><div class="sub">${histYear} · ${ins.length} ${ins.length === 1 ? "deposit" : "deposits"}</div></div>
+    <div class="card stat"><div class="label">Money in</div><div class="val pos">${money(tIn)}</div><div class="sub">${esc(histYear)} · ${ins.length} ${ins.length === 1 ? "deposit" : "deposits"}</div></div>
     <div class="card stat"><div class="label">Money out</div><div class="val">${money(tOut)}</div><div class="sub">${outs.length} ${outs.length === 1 ? "withdrawal" : "withdrawals"}</div></div>
     <div class="card stat"><div class="label">${net >= 0 ? "Kept" : "Difference"}</div><div class="val ${net >= 0 ? "pos" : ""}">${net >= 0 ? "" : "−"}${money(Math.abs(net))}</div><div class="sub">${net >= 0 ? "more came in than went out" : "more went out than came in"}</div></div>
     <div class="card stat"><div class="label">Average month</div><div class="val">${money(tOut / monthsWith)}</div><div class="sub">out · ${money(tIn / monthsWith)} in (${monthsWith} mo of data)</div></div></div>`;
   if (tr.length) html += `<p class="note" style="margin:10px 2px 0">Includes transfers between your own accounts: ${money(trIn)} moved in, ${money(trOut)} moved out (${tr.length} transfers).</p>`;
 
-  html += `<div style="margin-top:18px">${flowCard("hist", `Money flow · ${histYear}`, yearFlow(R), "")}</div>`;
+  html += `<div style="margin-top:18px">${flowCard("hist", `Money flow · ${esc(histYear)}`, yearFlow(R), "")}</div>`;
   const mIn = Array(12).fill(0), mOut = Array(12).fill(0);
   for (const r of real) { const m = Number(r.date.slice(5, 7)) - 1; if (r.amount > 0) mIn[m] += r.amount; else mOut[m] -= r.amount; }
   const mx = Math.max(1, ...mIn, ...mOut);
@@ -3131,7 +3132,7 @@ history(){
     <div class="card"><h2>Where money came from</h2>${sources.length ? plist(sources, "") : '<div class="empty">No deposits.</div>'}
     <h2 style="margin-top:18px">Biggest single payments</h2>${big.length ? `<table>${big.map(r => `<tr><td class="nw muted">${shortDate(r.date)}</td><td>${esc(r.desc)}</td><td class="num nw">${money(-r.amount)}</td></tr>`).join("")}</table>` : '<div class="empty">None.</div>'}</div></div>`;
 
-  html += `<div class="card" style="margin-top:16px"><h2>All ${name.toLowerCase()} transactions · ${histYear}</h2><div class="toolbar">
+  html += `<div class="card" style="margin-top:16px"><h2>All ${name.toLowerCase()} transactions · ${esc(histYear)}</h2><div class="toolbar">
     <input id="histSearch" placeholder="Search…" value="${esc(histSearch)}" style="flex:1;min-width:160px">
     <select id="histMonth"><option value="">All months</option>${MONTHS.map((m, i) => `<option value="${pad(i + 1)}" ${histMonth === pad(i + 1) ? "selected" : ""}>${m}</option>`).join("")}</select>
     <select id="histCat"><option value="">All categories</option><option value="__in" ${histCat === "__in" ? "selected" : ""}>Money in</option><option value="__transfer" ${histCat === "__transfer" ? "selected" : ""}>Transfers</option><option value="__none" ${histCat === "__none" ? "selected" : ""}>Uncategorized</option>${S.categories.map(c => `<option value="${c.id}" ${histCat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
@@ -3206,7 +3207,7 @@ function bindHistCats(){
 function bindViewInputs(){
   if (view === "transactions") bindBank();
   const s = $("#txSearch"); if (s) s.oninput = () => { txSearch = s.value; $("#txTable").innerHTML = txTable(); };
-  const c = $("#txCat"); if (c) c.onchange = () => { txCat = c.value; $("#txTable").innerHTML = txTable(); };
+  const c = $("#txCat"); if (c) c.onchange = () => { txCat = optVal(c.value); $("#txTable").innerHTML = txTable(); };
   $$("[data-budget]").forEach(inp => inp.onchange = () => { const k = cat(inp.dataset.budget); if (k) { k.budget = num(inp.value); save(); } });
   $$("[data-roll]").forEach(inp => inp.onchange = () => { const k = cat(inp.dataset.roll); if (!k) return; k.rollover = inp.checked; if (inp.checked) k.rollFrom = month; save(); });
   const f = $("#importFile"); if (f) f.onchange = () => importBackup(f.files[0]);
@@ -3216,9 +3217,9 @@ function bindViewInputs(){
   if (view === "history") {
     const uh = $("#useHist"); if (uh) uh.onchange = () => { S.useHist = uh.checked; save(); toast(uh.checked ? "Bank History now shows everywhere" : "Bank History is separate again"); };
     const hs = $("#histSearch"); if (hs) hs.oninput = () => { histSearch = hs.value; $("#histList").innerHTML = histListHTML(); bindHistCats(); };
-    const hy = $("#histYear"); if (hy) hy.onchange = () => { histYear = hy.value; render(); };
-    const hm = $("#histMonth"); if (hm) hm.onchange = () => { histMonth = hm.value; $("#histList").innerHTML = histListHTML(); bindHistCats(); };
-    const hc = $("#histCat"); if (hc) hc.onchange = () => { histCat = hc.value; $("#histList").innerHTML = histListHTML(); bindHistCats(); };
+    const hy = $("#histYear"); if (hy) hy.onchange = () => { histYear = optVal(hy.value); render(); };
+    const hm = $("#histMonth"); if (hm) hm.onchange = () => { histMonth = optVal(hm.value); $("#histList").innerHTML = histListHTML(); bindHistCats(); };
+    const hc = $("#histCat"); if (hc) hc.onchange = () => { histCat = optVal(hc.value); $("#histList").innerHTML = histListHTML(); bindHistCats(); };
     bindHistCats();
   }
   if (view === "import" && imp) {
@@ -5836,7 +5837,7 @@ function rootSnapshot(){ if (HOME) { const p = HOME.people.find(x => x.id === AC
 const PROFILE_COLORS = ["#8B5CF6", "#EC4899", "#0EA5E9", "#F97316"];
 const meName = () => ROOT().meName || "Me";
 const activeName = () => ACTIVE === "me" ? meName() : ((ROOT().people || []).find(p => p.id === ACTIVE) || {}).name || "Partner";
-const profileColor = id => { if (id === "me") return "var(--ink)"; const p = (ROOT().people || []).find(x => x.id === id); return p && p.color || PROFILE_COLORS[0]; };
+const profileColor = id => { if (id === "me") return "var(--ink)"; const p = (ROOT().people || []).find(x => x.id === id); return p && /^#[0-9A-Fa-f]{3,8}$/.test(String(p.color)) ? p.color : PROFILE_COLORS[0]; };
 function allProfiles(){ const R = rootSnapshot(); return [{id: "me", name: R.meName || "Me", data: R}, ...(R.people || []).map(p => ({id: p.id, name: p.name, data: p.data}))]; }
 const otherProfiles = () => allProfiles().filter(p => p.id !== ACTIVE && p.data);
 function switchProfile(id, quiet){
@@ -6459,7 +6460,7 @@ function avMenuHTML(){
   return `<div class="avm-head"><i class="av-i" style="background:${profileColor(ACTIVE)}">${esc((activeName() || "M").slice(0, 1).toUpperCase())}</i><div><b>${esc(activeName() || "Me")}</b><span>${people.length > 1 ? `${people.length} people in this save file` : "Just you"}</span></div><button type="button" class="btn small" data-act="avPeople">${people.length > 1 ? "Switch" : "Add partner"}</button></div>
     <div class="avm-file">${fileChipHTML()}</div>
     <div class="avm-list">
-      <button type="button" data-act="avGo" data-id="settings">${$("nav .navlegacy [data-view=settings] svg") ? $("nav .navlegacy [data-view=settings] svg").outerHTML : ""}<span>Settings and backups</span></button>
+      <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings and backups</span></button>
       <button type="button" data-act="avPrivacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>${priv ? "Show amounts" : "Hide amounts"}</span><em>${priv ? "On" : ""}</em></button>
       ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install Rampart</span><em>${installEvt ? "Ready" : ""}</em></button>`}
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
@@ -8287,8 +8288,8 @@ const syncLive = () => !!(SY.on && !SY.reset && SY.relay && SY.id && SY.k && !S.
 const SYNC_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I/L, so it's easy to read and type
 const syncNorm = p => String(p || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
 function syncNewPhrase(){
-  const out = [], r = crypto.getRandomValues(new Uint8Array(32));
-  for (let i = 0; out.length < 16; i++) { const v = r[i % 32] ^ crypto.getRandomValues(new Uint8Array(1))[0]; if (v < 248) out.push(SYNC_ABC[v % 31]); }
+  const out = [];
+  while (out.length < 16) for (const b of crypto.getRandomValues(new Uint8Array(32))) { const v = b & 31; if (v < SYNC_ABC.length && out.length < 16) out.push(SYNC_ABC[v]); }   // 0-31 evenly, 31 thrown away, so every letter is equally likely
   return out.join("").match(/.{4}/g).join("-");
 }
 const syncHex = u => [...new Uint8Array(u)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -8644,7 +8645,7 @@ const PN_ERAS = [["now", "Rampart 1.x · Dec 2026"], ["4", "Rampart 4 · Nov 23 
 function pnRelease(o, open){
   const items = L => L.map(x => typeof x === "string" ? `<li>${x}</li>` : `<li>${x.t}<ul>${x.sub.map(y => `<li>${y}</li>`).join("")}</ul></li>`).join("");
   const n = o.groups.reduce((a, g) => a + g.items.length, 0);
-  return `<details class="pn-relcard card" ${open ? "open" : ""} data-q="${esc((o.name + " " + o.title + " " + o.groups.map(g => g.h + " " + g.items.map(x => typeof x === "string" ? x : x.t + " " + x.sub.join(" ")).join(" ")).join(" ")).replace(/<[^>]+>/g, "").toLowerCase())}">
+  return `<details class="pn-relcard card" ${open ? "open" : ""} data-q="${esc((o.name + " " + o.title + " " + o.groups.map(g => g.h + " " + g.items.map(x => typeof x === "string" ? x : x.t + " " + x.sub.join(" ")).join(" ")).join(" ")).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").toLowerCase())}">
     <summary><span class="pnr-name">${esc(o.name)}</span>${o.title ? `<span class="pnr-title">${esc(o.title[0].toUpperCase() + o.title.slice(1))}</span>` : ""}<span class="pnr-date">${esc(o.date)}</span><span class="pnr-n">${n} change${n === 1 ? "" : "s"}</span></summary>
     <div class="pnr-body">${o.groups.map(g => `${g.h ? `<h4>${g.h}</h4>` : ""}<ul>${items(g.items)}</ul>`).join("")}</div></details>`;
 }
@@ -8698,18 +8699,21 @@ Object.assign(views, {
         ${shot("securityheaders", "securityheaders.com", "A+", "Dec 5, 2026 · all 6 security headers present", "securityheaders.com report for rampart-mgy.pages.dev: grade A+, with Strict-Transport-Security, Content-Security-Policy, Permissions-Policy, Referrer-Policy, X-Content-Type-Options and X-Frame-Options all present")}
         ${shot("observatory", "Mozilla Observatory", "A+", "Dec 5, 2026 · 135/100, 12 of 12 tests passed", "Mozilla Observatory scan of rampart-mgy.pages.dev: grade A+, score 135 out of 100, 12 of 12 tests passed")}
       </div>
-      <div class="card ab-text sec-more"><p><b>GitHub CodeQL</b> reads Rampart's code for security mistakes every time it changes, and once a week.</p><p><b>Private reporting</b> is on, so anyone can report a problem to the maintainer without making it public first.</p></div>
+      <div class="card ab-text sec-more"><p><b>GitHub CodeQL</b> reads Rampart's code for security mistakes every time it changes, and once a week.</p><p><b>First CodeQL scan (Dec 5, 2026):</b> it flagged 16 possible issues, and every one was reviewed and fixed the same day. Three were real gaps: a tampered backup could slip extra markup into a profile color, two filter menus trusted their values, and one menu copied page markup. The security policy would have stopped any script from running in each case, but all three are closed now. The rest were already safe and were rewritten so the scanner can verify them: the text escaping, how pairing phrases are drawn (every letter was already equally likely), Patch notes search, and the build check.</p><p><b>Private reporting</b> is on, so anyone can report a problem to the maintainer without making it public first.</p></div>
       ${pnSection("What's in place")}
       <div class="sec-grid">
         ${grp("Your data stays on your device", [
           "No Rampart accounts, no bank logins and no Rampart database. Rampart is a single web page, and what you enter is stored in your browser.",
           "Nothing is sent anywhere unless you turn on sync between your devices.",
-          "Save files can be password-protected: locked with AES-256-GCM, using a key made from your password with 250,000 rounds of PBKDF2. There's no reset or back door."])}
+          "Save files can be password-protected: locked with AES-256-GCM, using a key made from your password with 250,000 rounds of PBKDF2. There's no reset or back door.",
+          "<b>Hide amounts</b> blurs every balance and dollar figure on screen with one tap, for when someone is looking over your shoulder.",
+          "<b>Export everything</b> saves a full backup plus spreadsheets of your transactions, bills and goals, so you can take all of it with you anytime."])}
         ${grp("Sync is locked before it leaves", [
           "Your 16-character pairing phrase becomes a key on your device (600,000 rounds of PBKDF2, then HKDF). Your data is locked with AES-256-GCM before it's sent.",
           "The relay only ever gets the locked copy. It never sees your phrase, the key or your data.",
           "You run your own relay on your own Cloudflare account, so there's no shared server holding everyone's data.",
           "The relay only accepts locked Rampart copies, up to 20 MB each, and holds a limited number of mailboxes.",
+          "Every locked copy carries a built-in seal, so a copy that was changed on the way won't unlock and is thrown out.",
           "Lost a device? <b>Make a new phrase</b> cuts it off."])}
         ${grp("The page only runs its own code", [
           "A strict security policy lets only Rampart's one built-in script run, matched by its exact fingerprint. Scripts from anywhere else are blocked.",
@@ -8721,18 +8725,21 @@ Object.assign(views, {
           "Backups, save files and synced copies are cleaned and checked before they're used. If one is damaged or tampered with, it's refused and your data doesn't change.",
           "Before an update, a bank import or a restore, Rampart saves an automatic safety copy and keeps the last six.",
           "Exported spreadsheets can't run formulas hidden in text.",
-          "If a page ever fails to load, you get a short message and a way back instead of a blank screen."])}
+          "If a page ever fails to load, you get a short message and a way back instead of a blank screen.",
+          "Bank files go through a review step before anything is added, and transactions you already have are caught as duplicates."])}
       </div>
       ${pnSection("Tested and worked out")}
       <div class="sec-grid">
         ${grp("Before every release", [
           "Automated browser tests click through the app on phone and desktop sizes: setup, paychecks, bills, sync, backups and imports.",
           "Sync is tested end to end against a stand-in relay, including a wrong phrase and a relay that turns away the wrong key.",
-          "The build checks that the page's security fingerprint matches its script, so a mismatched page can't be published."])}
+          "The build checks that the page's security fingerprint matches its script, so a mismatched page can't be published.",
+          "Every build is checked for personal details, like names or account info, before it's published."])}
         ${grp("Open to review", [
           "The full code is public on GitHub under the AGPL license, so anyone can read and check it.",
           "The code's history was checked for passwords, keys and personal information before it went public.",
-          "Updates are published automatically from the public code, and the Cloudflare keys live in GitHub's encrypted secrets, never in the code."])}
+          "Updates are published automatically from the public code, and the Cloudflare keys live in GitHub's encrypted secrets, never in the code.",
+          "Every change is listed in the Patch notes, including the security fixes, so you can see what changed and when."])}
       </div>
       ${pnSection("Report a problem")}
       <div class="card ab-text"><p>Found something? Please report it privately: open <a href="https://github.com/Justjays/rampart/security" target="_blank" rel="noopener">Rampart's Security page on GitHub</a> and choose <b>Report a vulnerability</b>. Only the maintainer sees it. Please don't include real financial data, and don't test against other people's sync relays.</p></div>

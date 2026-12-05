@@ -16,7 +16,7 @@ head, sep, body = orig.partition("<script>")          # only ever touch the page
 head = re.sub(r'\n?<meta http-equiv="Content-Security-Policy"[^>]*>', '', head)
 head = re.sub(r'\n?<meta name="rampart-build"[^>]*>', '', head)
 s = head + sep + body
-scripts = re.findall(r'<script>(.*?)</script>', s, re.S)
+scripts = re.findall(r'<script\b[^>]*>(.*?)</script\s*>', s, re.S | re.I)   # any spelling of a script tag counts, so none can slip past the count
 assert len(scripts) == 1, f"expected 1 inline script, found {len(scripts)}"
 h = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode()
 csp = ("default-src 'self'; script-src 'sha256-" + h + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
