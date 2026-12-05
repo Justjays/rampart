@@ -1,0 +1,37 @@
+# Security
+
+## Reporting a problem
+
+If you find a security problem, please **report it privately** rather than in a public issue:
+
+1. Go to this repository's **Security** tab.
+2. Click **Report a vulnerability**. This opens a private advisory that only the maintainer can see.
+
+Include what you found, how to reproduce it, and what someone could do with it. You'll get a reply as soon as possible, and credit in the changelog if you'd like it.
+
+Please don't test against other people's sync relays, and never include anyone's real financial data in a report.
+
+## How Rampart protects your data, in plain words
+
+**No server holds your data.** Rampart is a static web page. Everything you enter is stored in your browser on your device. There are no Rampart accounts, and no Rampart database to break into.
+
+**The page only runs its own code.** A strict Content-Security-Policy allows only Rampart's single built-in script (matched by its SHA-256 fingerprint). It blocks scripts from anywhere else, blocks the page from being framed by other sites, and blocks forms from posting anywhere. Everything you type is escaped before it's shown, so a booby-trapped bank file or backup can't run code.
+
+**Damaged or tampered files can't break the app.** When you open a save file or backup, Rampart cleans and checks it first. If it doesn't load cleanly, Rampart puts your previous data back and tells you.
+
+**Password-protected save files.** If you set a password on your save file, it's locked with AES-256-GCM, using a key made from your password with PBKDF2 (SHA-256, 250,000 rounds). Without the password, the file can't be opened. There is no password reset, by design.
+
+**Sync is end-to-end encrypted.** When you turn on sync:
+- Your 16-character pairing phrase is turned into a key on your device (PBKDF2-SHA-256 with 600,000 rounds, then HKDF). The key is used to lock your data with AES-256-GCM **before it leaves the device**.
+- The relay receives only the locked copy, plus a mailbox ID and a separate access code, both also derived from the phrase in a way that can't be reversed. It never sees the phrase, the unlock key or your data.
+- The relay only accepts locked Rampart copies, caps each at 20 MB, and holds a limited number of mailboxes, so a stranger who finds a relay address can't read it or fill it with junk.
+- Anyone who has **both** your pairing phrase and your relay address could unlock your synced data. Keep the phrase private, and use **Make a new phrase** if a device is lost.
+
+**Your own relay.** Sync is bring-your-own-relay: each person runs the relay on their own Cloudflare account, so no shared server collects everyone's locked copies.
+
+## What's in scope
+
+- `site/` (the app) and `relay/` (the sync relay) in this repository
+- The official hosted app
+
+Problems in browsers, Cloudflare itself, or a device that's already compromised are out of scope, but tell us if they affect Rampart users and we'll document a workaround.

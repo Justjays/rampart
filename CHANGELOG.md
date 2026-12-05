@@ -1,0 +1,117 @@
+# Changelog
+
+What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
+
+## 1.3 — Dec 4, 2026
+*Hourly or salary, a new look, and Bills on a calendar*
+
+### New
+- **How do you get paid?** Setup now asks whether you're paid **by the hour** or a **salary**. By the hour asks for your rate, usual hours, overtime and holiday pay and a starting deductions %. Salary just asks for your take-home.
+- With **Salary**, logging a paycheck only asks what reached your bank. Pay rates, hours on paycheck cards and the hour-only Labs tools (Was I paid right?, Pick up a shift?) are hidden, and **What would it take?** answers in paychecks instead of hours.
+- Switch anytime in **Settings → Accounts & pay → How you're paid**. Switching only shows or hides things; hours, rates and logged paychecks are kept.
+- If you already had pay rates, you're set to By the hour automatically. Anyone else sees a one-time **How do you get paid?** card on Today.
+- **Bills has a List / Calendar switch.** Calendar shows the month with paydays, bills, plan payments, to-dos, no-spend days and daily spending, and Bills remembers which view you used last. The separate Calendar tab is gone, so Plan is Budget, Bills and Paychecks.
+
+### New in Labs
+- **Year-to-date pay** and **Paystub details** are back.
+- **Steadier deductions** learns your deductions from typical paychecks only, so one short paycheck doesn't pull your estimates down. It only changes your estimates if you tick the box inside it.
+- **Swipe review**: sort recent purchases one at a time into Needs, Wants or Savings & debt, and see your split next to 50/30/20.
+- **Something looks off**: possible duplicate charges, places you've never used before, and regular charges that went up in price.
+- **Cost to be me**: what a month of your life costs, in dollars and hours of work or paychecks.
+- **Days of cushion**: how long your checking and savings would last at your usual spending.
+- **Balance check-in**: update every account balance in one place.
+- **Lean-paycheck plan**: plan bills against your lowest likely paycheck and see which paychecks would come up short.
+- **Money coming back** is back: track refunds, reimbursements and money people owe you.
+
+### Changed
+- **A new look.** Pick **Light**, **Dim** (soft gray) or **Dark** (pure black, the default), then an accent: **Brass** (gold on buttons and highlights, the default) or **Mono** (black and white only, with color just for money in and past due).
+- The big card on Today is a dark slab in every theme, with a thin brass edge when Brass is on.
+- Crimson, Raven and Ledger are retired. If you were using one, Rampart opens in Dark with Brass.
+
+### Fixed
+- Icons in the Paychecks list sat off-center in their tiles. Every icon in the app was checked and is now centered.
+- In Light, the switches in Labs were hard to see when off.
+
+## 1.2 — Dec 4, 2026
+*Dark themes, and the original green is back*
+
+### New
+- **A portrait of the maker** on the About page.
+
+### Changed
+- **Rampart is dark-only now**, with three themes: **Crimson** (the new default), **Raven**, and **Ledger**, the original deep green from the early days.
+- Classic, Sage, Pine and Nightshade are retired, along with the light/dark/auto switch. If you were using one, Rampart opens on the closest match: Pine becomes Ledger, Nightshade becomes Raven, and the rest become Crimson.
+- No more white flash while Rampart opens.
+- The **Avant Garde** font no longer turns labels and buttons bold. It only has regular and bold built in, and in-between text now uses the regular weight.
+
+### Behind the scenes
+- Updates now publish automatically, so new versions reach you faster.
+
+## 1.1 — Dec 2–3, 2026
+*A new name, sync between devices and a security pass*
+
+### New
+- **A new name and logo.** The app is now Rampart, with the Battlement R logo on the app icon, sidebar, splash screen and About page. Your existing save files and backups open as before.
+- **Sync between devices** (Settings → Save & backup). Pair once with a 16-character phrase, and changes show up on your other device within seconds. Your data is locked on the device (AES-256) before it leaves, and goes only to a relay you own.
+- **Paychecks** is a new tab under Plan: each paycheck, the bills due before the next one and what's left, with the Due date balancer below. A **Move** link on each unpaid bill lets a different paycheck pay it; the due date stays the same.
+- **Closed accounts.** Tick "This account is closed" on an account's Edit screen. Its history stays in Activity, Reports and Year in review, but it leaves the Accounts page, your totals, net worth and the account lists for new transactions.
+- **Was I paid right?** (Labs) checks a paycheck against the hours you worked, and your pay stub if you have it, and names missing hours, a wrong rate or higher deductions.
+- **Pick up a shift?** (Labs) shows what extra shifts really bring home and what that could cover: a bill, a goal or your debt-free date.
+- **About the maker** on the About page.
+
+### Changed
+- **Debt plan** moved to the bottom of Goals & debts. Avalanche/Snowball and a debt group's tackle order are now one setting.
+- **Goals & debts cards** sit side by side and wrap onto the next line as you add more.
+- **Money health checkup** moved to the bottom of Reports.
+- **Labs** is down to five tools: Was I paid right?, Pick up a shift?, What would it take?, Tax estimator and Split a purchase, plus Bills, cleaned up for testing. PTO bank and the other retired tools are switched off; anything entered in them stays in your save file.
+- **Bills on the phone** are compact rows with a round tick to mark paid. Tap a bill for all its options in a sheet from the bottom.
+- **Phone bottom bar:** Today, Plan, +, Progress and More, shorter, with the + in the center. More opens your menu.
+- **Page tabs** are centered in the bar when they fit.
+- **Pages stretch with the window**, so wide screens no longer have empty space down the sides. The About page uses two columns on wide screens.
+
+### Security and reliability
+- Names, bank descriptions and file contents can never run as code, and the page only runs Rampart's own script.
+- A damaged or tampered backup, save file or synced copy is refused before it can touch your data, and nothing on your device changes.
+- If a page ever can't load, it shows a short message with ways back instead of going blank.
+- Exported spreadsheets can't run formulas hidden in text.
+- The sync relay only accepts locked Rampart copies (up to 20 MB) and holds a limited number of mailboxes.
+- Other websites can't show Rampart inside their own page.
+
+### Fixed
+- The "new version" banner could keep coming back after a refresh. It now only appears when a newer version is really available.
+- In Was I paid right? and Pick up a shift?, results update as you type, and Done on the phone keypad closes the keyboard.
+- Names with quote marks or other symbols show correctly everywhere.
+- The sample data's Emergency fund now appears.
+
+## 1.0.1 — Dec 1, 2026
+*Activity lives on Today*
+
+### Changed
+- **Activity is no longer a tab.** Today already covers adding transactions, your most recent ones, and new bank lines to review. For everything else (searching, older months, one account at a time, transfers, hidden items), tap **Search all activity** on Today's Recent card.
+- Plan is now By paycheck, Budget, Bills and Calendar.
+
+## 1.0 — Dec 1, 2026
+*The relaunch*
+
+### What Rampart 1.0 is
+- **Plan by paycheck:** every paycheck gets a job: its bills, your everyday budget, your goals, and what's left free to spend until the next one. Move a bill to another paycheck, carry leftovers forward, and compare planned vs. actual when it's over.
+- **Safe to spend** on Today: what's in checking, minus bills before payday and goal set-asides, with a 60-day forecast and "Can I afford it?".
+- **Paychecks from your hours:** log a paycheck with regular, overtime and holiday hours, confirm the deposit, and Rampart learns your real deductions.
+- **Bills that fit real life:** grace periods, paid ahead, payment arrangements, amounts that change month to month, paused subscriptions, buy now pay later, and payroll deductions.
+- **Budget, goals and debts:** category limits, savings goals and sinking funds, a debt payoff plan, net worth, reports and year in review.
+- **Bring in your bank's CSV** with rules that rename and sort, a review step, and duplicate protection. Balances only change when you update them.
+- **You and a partner** in one save file, with split bills.
+- **Your data stays yours:** everything lives on your device, in a save file you choose (optionally password-protected), with backups and automatic safety copies. Installs as an app and works offline.
+
+### New in this release
+- **About** and **Patch notes** at the bottom of every page. Patch notes cover every build back to the very first one.
+- **Activity moved into Plan**, next to By paycheck, Budget, Bills and Calendar. New bank lines to review show up on Today under Needs you, and Rules moved to Settings. The bottom bar is now Today, Plan, + and Progress.
+- **Version numbers start over at 1.0.** Save files and backups from the 4.x builds open normally.
+
+### Cleaned up
+- The Life planner is out of the app (about 200 KB of code and styles). Anything you entered there is still in your save file and backups, untouched, in case it comes back later.
+- Removed leftover code for features that were replaced, and checked every page on desktop and phone.
+
+## Before 1.0
+
+Rampart started on November 14, 2026 as **Pocketbook**, was later called **Sentinel**, and reached version 4.8 in development before relaunching as Rampart 1.0 on December 1, 2026. Every one of those earlier releases is listed in the app's patch notes (your menu → What's new → See all patch notes).
