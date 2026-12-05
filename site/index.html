@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yjy49OvGEjh7KLj1XLeLI+v0/U5VnJch1mFBDifNQkg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="777f4fb459aa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iorBJJwPQ+tU5nsM9u8Ywa9CuOrblCYoC8rl5SEDrDQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="1b5c6b541f28">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -914,7 +914,7 @@ body{background:var(--bg)}
 .sw-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px} .show-sm{display:none} @media (max-width:700px){.show-sm{display:inline}}
 .sw-split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .sw-split div{display:flex;flex-direction:column;gap:2px;min-width:0} .sw-split span{font-size:12.5px;color:var(--muted)} .sw-split b{font-size:22px} .sw-split em{font-style:normal;font-size:12px;color:var(--faint)}
 .sw-bar{display:block;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:4px} .sw-bar u{display:block;height:100%;background:var(--accent)}
-.nowrap{white-space:nowrap} .qfav{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px;scrollbar-width:none} .qfav::-webkit-scrollbar{display:none} .qfav-chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap} .qfav-chip b{color:var(--muted);font-weight:600;margin-left:4px} .qfav-chip:hover{border-color:var(--accent)} .lean-steps{margin:6px 0 0;padding-left:20px} .lean-steps li{margin:4px 0} .bc2{display:flex;flex-direction:column} .bc2-row{display:grid;grid-template-columns:1fr minmax(110px,150px) 84px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)} .bc2-row:first-child{border-top:0}
+.nowrap{white-space:nowrap} .qb-prev:has(> .qb-hint:only-child){justify-content:center} .qb-hint{flex:1 1 100%;text-align:center} .qfav{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px;scrollbar-width:none} .qfav::-webkit-scrollbar{display:none} .qfav-chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap} .qfav-chip b{color:var(--muted);font-weight:600;margin-left:4px} .qfav-chip:hover{border-color:var(--accent)} .lean-steps{margin:6px 0 0;padding-left:20px} .lean-steps li{margin:4px 0} .bc2{display:flex;flex-direction:column} .bc2-row{display:grid;grid-template-columns:1fr minmax(110px,150px) 84px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)} .bc2-row:first-child{border-top:0}
 .bc2-row > div{display:flex;flex-direction:column;min-width:0} .bc2-row > div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bc2-diff{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:480px){.bc2-row{grid-template-columns:1fr 110px} .bc2-diff{grid-column:1/-1;text-align:left}}
 .pt-ask{display:flex;flex-direction:column;gap:12px;margin-bottom:18px} .pt-ask h2{margin:0 0 4px} .pt-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -5715,7 +5715,7 @@ function quickParse(text){
   return {...out, kind: "expense", desc: byName ? byName.name : desc.replace(/\b[a-z]/g, c => c.toUpperCase()), catId: catId || ""};
 }
 function quickPreview(p){
-  if (!p) return `<span class="muted">Type a place and amount, then press Enter</span>`;
+  if (!p) return `<span class="muted qb-hint">Type a place and amount, then press Enter</span>`;
   if (p.error) return `<span class="muted">${p.error}</span>`;
   const when = p.date === todayISO() ? "Today" : shortDate(p.date);
   if (p.kind === "transfer") return `<span class="qp-kind x">Transfer</span><b>${money(p.amount)}</b><span>${esc(ACCTS[p.from])} → ${esc(ACCTS[p.to])}</span><span>${when}</span><kbd>Enter</kbd>`;
