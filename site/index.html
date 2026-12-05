@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iBo9iH27iWT8JRLl7NKzuwwIBC+M52yCEg2UxlMLRFA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="4cc87c9b9ad1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FzF3zIuB/iNcCEYI5oQEWvo5TYazwori1vE0Eb4ifew='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="570085401809">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1260,6 +1260,8 @@ body.has-subnav .subnav{display:block}
 .bl-card.tight .bl-bar i{background:var(--warn)} .bl-card.over .bl-bar i{background:var(--bad)} .bl-card.over .bl-avail span{color:var(--bad);font-weight:600}
 .bl-rows{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--faint)} .bl-rows span{display:flex;flex-direction:column;gap:1px} .bl-rows b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .bl-unset{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:18px;font:inherit;color:var(--muted);border:1.5px dashed var(--line) !important;background:transparent !important;justify-content:center} .bl-unset .bp-prov{align-self:flex-start} .bl-unset b{color:var(--accent-text,var(--accent));font-size:14px} .bl-unset:hover{border-color:var(--accent-line) !important}
+.bl-edit{display:grid;grid-template-columns:1.3fr 1fr;gap:10px} .bl-edit + .bl-edit{border-top:1px solid var(--line);padding-top:6px}
+@media (max-width:420px){ .bl-edit{grid-template-columns:1fr} }
 #bnplPrev .bad{color:var(--bad);font-weight:600}
 .bl-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px !important} .bl-empty p{margin:4px 0 0}
 @media (max-width:820px){ .bl-grid{grid-template-columns:1fr} }
@@ -2296,7 +2298,7 @@ function varEstimate(b, ym){
 const varNote = (b, ym) => { if (!b.variable) return ""; const h = billHistory(b); return b.paid[ym] || h[ym] !== undefined ? `Amount varies · ${b.paid[ym] ? "this is what you paid" : "you entered this month's amount"}` : `Amount varies · estimate from ${varEstimate(b, ym).how}`; };
 const isSub = b => b.sub || catName(b.catId) === "Subscriptions";
 function billOb(b, ym){ return {key:`b|${b.id}|${ym}`, kind:"bill", name:b.name, date:effDate(b, ym), amount:b.split ? r2(effAmount(b, ym) * shareOf(b)) : effAmount(b, ym), paid:!!b.paid[ym], onPlan:b.paid[ym] === "plan", arr:arrOf(b, ym), ym, ref:b}; }
-function planOb(pl, p, i){ return {key:`p|${pl.id}|${p.id}`, kind:"plan", name:`${pl.bnpl ? (BNPL[pl.bnpl] || "Pay later") + " · " : ""}${pl.name} (${i+1} of ${pl.payments.length})`, date:p.date, amount:p.amount, paid:!!p.txId, ym:p.date.slice(0,7), ref:pl, pay:p}; }
+function planOb(pl, p, i){ return {key:`p|${pl.id}|${p.id}`, kind:"plan", name:`${pl.bnpl ? bnplLabel(pl.bnpl) + " · " : ""}${pl.name} (${i+1} of ${pl.payments.length})`, date:p.date, amount:p.amount, paid:!!p.txId, ym:p.date.slice(0,7), ref:pl, pay:p}; }
 const byDate = (a, b) => a.date.localeCompare(b.date);
 // payroll deductions: taken out of each paycheck before it lands, so they're always "paid" and never touch checking
 function payrollOb(b, d){ return {key: `b|${b.id}|${d}`, kind: "bill", name: b.name, date: d, amount: b.amount, paid: true, auto: true, ym: d.slice(0, 7), ref: b}; }
@@ -3535,7 +3537,7 @@ const actions = {
   },
   addPlan(){ planModal(); },
   editPlan(id){ planModal(S.plans.find(p => p.id === id)); },
-  async delPlan(id){ const pl = S.plans.find(p => p.id === id); if (await ask(pl.bnpl ? `Delete the ${BNPL[pl.bnpl] || "pay later"} purchase "${pl.name}" and its payment schedule?` : `Delete the payment plan "${pl.name}"? (Payments already made stay in your transactions.)`)) { S.plans = S.plans.filter(p => p.id !== id); save(); } },
+  async delPlan(id){ const pl = S.plans.find(p => p.id === id); if (await ask(pl.bnpl ? `Delete the ${bnplLabel(pl.bnpl) || "pay later"} purchase "${pl.name}" and its payment schedule?` : `Delete the payment plan "${pl.name}"? (Payments already made stay in your transactions.)`)) { S.plans = S.plans.filter(p => p.id !== id); save(); } },
   editPlanPay(ids){
     const [pid, payId] = ids.split("|"), pl = S.plans.find(p => p.id === pid), p = pl.payments.find(x => x.id === payId);
     modal(`Change payment — ${pl.name}`, `<div class="row2"><div class="field"><label>Date</label><input name="date" type="date" required value="${p.date}"></div>
@@ -4912,7 +4914,7 @@ bills(){
       ${all.length || others.length ? `<table class="billtbl grouped">
         <tr class="bt-head"><th>Bill</th><th class="hide-sm">Category</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr>
         ${grp("Still to pay", toPay, row)}
-        ${others.length ? `<tr class="grp"><td colspan="6">Payment plans, pay-later &amp; payoffs <span>${others.length}</span></td></tr>${others.map(o => { const st = obStatus(o); return `<tr class="srow"><td class="c-name"><b class="nw">${esc(o.name)}</b><div class="arrnote">${o.kind === "payoff" ? "Paying this debt off in full" : o.ref && o.ref.bnpl ? "Buy now, pay later" : "Payment plan"}</div></td><td class="muted hide-sm">${o.kind === "payoff" ? "Debt" : o.ref && o.ref.bnpl ? bnplName(o.ref) : esc(catName(o.ref.catId))}</td><td class="num nw c-amt">${money(o.amount)}</td><td class="nw c-due">${shortDate(o.date)}</td><td class="c-st"><span class="pill ${st.cls}">${st.text}</span></td><td class="c-act"><div class="actions"><button class="btn small ${o.paid ? "" : "primary"}" data-act="payOb" data-id="${o.key}">${o.paid ? "Undo" : o.kind === "payoff" ? "Pay" : "Mark paid"}</button></div></td></tr>`; }).join("")}` : ""}
+        ${others.length ? `<tr class="grp"><td colspan="6">Payment plans, pay-later &amp; payoffs <span>${others.length}</span></td></tr>${others.map(o => { const st = obStatus(o); return `<tr class="srow"><td class="c-name"><b class="nw">${esc(o.name)}</b><div class="arrnote">${o.kind === "payoff" ? "Paying this debt off in full" : o.ref && o.ref.bnpl ? "Buy now, pay later" : "Payment plan"}</div></td><td class="muted hide-sm">${o.kind === "payoff" ? "Debt" : o.ref && o.ref.bnpl ? esc(bnplName(o.ref)) : esc(catName(o.ref.catId))}</td><td class="num nw c-amt">${money(o.amount)}</td><td class="nw c-due">${shortDate(o.date)}</td><td class="c-st"><span class="pill ${st.cls}">${st.text}</span></td><td class="c-act"><div class="actions"><button class="btn small ${o.paid ? "" : "primary"}" data-act="payOb" data-id="${o.key}">${o.paid ? "Undo" : o.kind === "payoff" ? "Pay" : "Mark paid"}</button></div></td></tr>`; }).join("")}` : ""}
         ${grp("Paid", paidL, row)}
         ${grp("Taken out of your paycheck", payroll, row)}
         ${grp("Not due this month", notDue, row)}
@@ -4979,7 +4981,9 @@ function endPauses(){ let ch = false; const ym = thisMonth(); for (const b of S.
 const BNPL = {sezzle: "Sezzle", afterpay: "Afterpay", purchasepower: "Purchase Power", other: "Other"};
 const BNPL_LIMITED = ["afterpay", "sezzle", "purchasepower"];
 const bnplLim = k => { const v = Number((S.bnplLimits || {})[k]); return Number.isFinite(v) && v > 0 ? v : 0; };   // providers that give you a spending limit
-const bnplName = pl => BNPL[pl.bnpl] || "Pay later";
+// Your own name for a provider (Settings → Spending limits), or the built-in one. Plain text: escape it before putting it in HTML.
+const bnplLabel = k => { const n = (S.bnplNames || {})[k]; return typeof n === "string" && n.trim() ? n.trim() : (BNPL[k] || "Pay later"); };
+const bnplName = pl => bnplLabel(pl.bnpl);
 function bnplSchedule(total, n, amt, first, every){
   const out = [];
   for (let i = 0; i < n; i++) { const a = i < n - 1 ? amt : r2(Math.max(0, total - amt * (n - 1))); out.push({id: uid(), date: every === "monthly" ? dayIn(addMonths(first.slice(0, 7), i), Number(first.slice(8))) : addDays(first, i * (Number(every) || 14)), amount: r2(a)}); }
@@ -4989,7 +4993,7 @@ function bnplModal(pl){
   const x = pl ? {provider: pl.bnpl, name: pl.name, total: r2(pl.payments.reduce((a, p) => a + p.amount, 0)), n: pl.payments.length, amt: pl.payments[0].amount, first: pl.payments[0].date, every: pl.every || "14", paid: pl.payments.filter(p => p.txId).length, catId: pl.catId, note: pl.note || ""}
     : {provider: "sezzle", name: "", total: "", n: 4, amt: "", first: todayISO(), every: "14", paid: 1, catId: (findCatByName("Shopping") || {}).id || "", note: ""};
   modal(pl ? `Edit ${esc(pl.name)}` : "Buy now, pay later purchase", `
-    <div class="field"><label>Paid with</label><div class="seg bnpl-prov">${Object.entries(BNPL).map(([k, l]) => `<label><input type="radio" name="provider" value="${k}" ${x.provider === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</div></div>
+    <div class="field"><label>Paid with</label><div class="seg bnpl-prov">${Object.keys(BNPL).map(k => `<label><input type="radio" name="provider" value="${k}" ${x.provider === k ? "checked" : ""}><span>${esc(bnplLabel(k))}</span></label>`).join("")}</div></div>
     <div class="field"><label>What did you buy?</label><input name="name" required placeholder="Work boots, car battery, phone case…" value="${esc(x.name)}"></div>
     <div class="row2"><div class="field"><label>Total cost</label><input name="total" inputmode="decimal" required value="${x.total ? Number(x.total).toFixed(2) : ""}" placeholder="0.00"></div>
       <div class="field"><label>Number of payments</label><div class="seg bnpl-n">${[4, 5, 6].map(n => `<label><input type="radio" name="n" value="${n}" ${Number(x.n) === n ? "checked" : ""}><span>${n}</span></label>`).join("")}<input name="nOther" inputmode="numeric" placeholder="other" value="${[4, 5, 6].includes(Number(x.n)) ? "" : x.n}" class="bnpl-nother"></div></div></div>
@@ -5010,7 +5014,7 @@ function bnplModal(pl){
     if (pl) pays.forEach((p, i) => { if (i >= paidN && old[i] && isMark(old[i].txId)) delete p.txId; if (i < paidN && !p.txId) p.txId = "m:" + p.date; });
     const rec = {name: fd.name.trim(), bnpl: fd.provider || "other", catId: fd.catId, note: (fd.note || "").trim(), every: fd.every, payments: pays};
     if (pl) Object.assign(pl, rec); else S.plans.push({id: uid(), ...rec});
-    save(); toast(pl ? "Saved" : `${BNPL[rec.bnpl]} purchase added`);
+    save(); toast(pl ? "Saved" : `${bnplLabel(rec.bnpl)} purchase added`);
   }, pl ? "Save" : "Add purchase");
   const f = $("#mform"), upd = e => {
     const total = num(f.total.value), n = Math.max(1, parseInt(f.nOther.value) || parseInt((f.querySelector("[name=n]:checked") || {}).value) || 4);
@@ -5029,7 +5033,7 @@ function bnplCard(pl){
   const t = todayISO(), total = r2(pl.payments.reduce((a, p) => a + p.amount, 0)), done = pl.payments.filter(p => p.txId), left = r2(total - done.reduce((a, p) => a + p.amount, 0));
   const next = pl.payments.find(p => !p.txId), late = next && next.date < t;
   return `<div class="card bnpl-card ${next ? "" : "done"}">
-    <div class="bp-top"><div><span class="bp-prov ${pl.bnpl}">${bnplName(pl)}</span><b class="bp-name">${esc(pl.name)}</b>${pl.note ? `<em class="bp-note">${esc(pl.note)}</em>` : ""}</div>
+    <div class="bp-top"><div><span class="bp-prov ${pl.bnpl}">${esc(bnplName(pl))}</span><b class="bp-name">${esc(pl.name)}</b>${pl.note ? `<em class="bp-note">${esc(pl.note)}</em>` : ""}</div>
       <div class="bp-left"><b class="${late ? "neg" : ""}">${next ? money(left) : "Paid off ✓"}</b><span>${next ? `left of ${money(total)}` : money(total)}</span></div></div>
     <div class="bp-meta">${done.length} of ${pl.payments.length} payments made · ${pl.payments.length - done.length} left${next ? ` · next <b class="${late ? "neg" : ""}">${money(next.amount)}</b> ${late ? `was due ${shortDate(next.date)}` : `on ${shortDate(next.date)}`}` : ""}</div>
     <div class="bp-pays">${pl.payments.map((p, i) => { const o = planOb(pl, p, i);
@@ -5047,7 +5051,7 @@ function bnplSection(){
     const list = open.filter(p => p.bnpl === k); if (!list.length) continue;
     const left = r2(list.reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
     const nx = list.flatMap(pl => pl.payments.filter(x => !x.txId)).sort(byDate)[0];
-    html += `<div class="bp-col"><div class="bp-group"><span class="bp-prov ${k}">${BNPL[k]}</span><span>${list.length} purchase${list.length === 1 ? "" : "s"} · <b>${money(left)}</b> left${nx ? ` · next ${shortDate(nx.date)}` : ""}</span></div>${list.sort((a, b) => ((a.payments.find(x => !x.txId) || {}).date || "").localeCompare((b.payments.find(x => !x.txId) || {}).date || "")).map(bnplCard).join("")}</div>`;
+    html += `<div class="bp-col"><div class="bp-group"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span>${list.length} purchase${list.length === 1 ? "" : "s"} · <b>${money(left)}</b> left${nx ? ` · next ${shortDate(nx.date)}` : ""}</span></div>${list.sort((a, b) => ((a.payments.find(x => !x.txId) || {}).date || "").localeCompare((b.payments.find(x => !x.txId) || {}).date || "")).map(bnplCard).join("")}</div>`;
   }
   html += `</div>`;
   if (closed.length) html += `<details class="bp-closed"><summary>Paid off <span>${closed.length}</span></summary><div class="bnpl-grid">${closed.map(bnplCard).join("")}</div></details>`;
@@ -5062,13 +5066,13 @@ function bnplLimitsHTML(open){
   let tl = 0, tu = 0;
   const cards = BNPL_LIMITED.map(k => {
     const lim = bnplLim(k), used = bnplOwed(k, open);
-    if (!lim) return `<button class="card bl-card bl-unset" data-act="bnplLimits"><span class="bp-prov ${k}">${BNPL[k]}</span><span class="note">No limit set${used ? ` · ${money(used)} owed` : ""}</span><b>+ Add limit</b></button>`;
+    if (!lim) return `<button class="card bl-card bl-unset" data-act="bnplLimits"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span class="note">No limit set${used ? ` · ${money(used)} owed` : ""}</span><b>+ Add limit</b></button>`;
     tl += lim; tu += used;
     const avail = r2(lim - used), pct = Math.min(100, Math.round(used / lim * 100)), over = avail < 0, tight = !over && used / lim >= .8;
     return `<div class="card bl-card ${over ? "over" : tight ? "tight" : ""}">
-      <div class="bl-top"><span class="bp-prov ${k}">${BNPL[k]}</span><span class="bl-pct">${pct}% used</span></div>
+      <div class="bl-top"><span class="bp-prov ${k}">${esc(bnplLabel(k))}</span><span class="bl-pct">${pct}% used</span></div>
       <div class="bl-avail"><b>${money(Math.max(0, avail))}</b><span>${over ? `over by ${money(-avail)}` : "available"}</span></div>
-      <div class="bl-bar" role="img" aria-label="${pct}% of the ${BNPL[k]} limit used"><i style="width:${pct}%"></i></div>
+      <div class="bl-bar" role="img" aria-label="${pct}% of the ${esc(bnplLabel(k))} limit used"><i style="width:${pct}%"></i></div>
       <div class="bl-rows"><span>Limit <b>${money(lim)}</b></span><span>Owed <b>${money(used)}</b></span><span>Purchases <b>${open.filter(p => p.bnpl === k).length}</b></span></div>
     </div>`;
   }).join("");
@@ -5079,15 +5083,17 @@ function bnplLimitsHTML(open){
 function bnplLimitNote(k, left, pl){
   const lim = bnplLim(k); if (!BNPL_LIMITED.includes(k) || !lim) return "";
   const open = S.plans.filter(p => p.bnpl && p !== pl && p.payments.some(x => !x.txId)), after = r2(lim - bnplOwed(k, open) - left);
-  return `<br><span class="${after < 0 ? "bad" : ""}">${after < 0 ? `This puts you ${money(-after)} over your ${BNPL[k]} limit of ${money(lim)}.` : `Leaves ${money(after)} of your ${money(lim)} ${BNPL[k]} limit available.`}</span>`;
+  return `<br><span class="${after < 0 ? "bad" : ""}">${after < 0 ? `This puts you ${money(-after)} over your ${esc(bnplLabel(k))} limit of ${money(lim)}.` : `Leaves ${money(after)} of your ${money(lim)} ${esc(bnplLabel(k))} limit available.`}</span>`;
 }
 function bnplLimitsModal(){
-    modal("Pay later spending limits", `<p class="note" style="margin-top:0">Enter the spending limit each app shows you. Rampart subtracts what you still owe on open purchases to show what's available. Leave a box empty if you don't use that app.</p>
-    ${BNPL_LIMITED.map(k => `<div class="field"><label>${BNPL[k]}</label><input name="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="No limit set" value="${bnplLim(k) || ""}"></div>`).join("")}
+    modal("Pay later apps and limits", `<p class="note" style="margin-top:0">Enter the spending limit each app shows you. Rampart subtracts what you still owe on open purchases to show what's available. Leave a limit empty if you don't use that app. Rename any of them to match what you call it.</p>
+    ${BNPL_LIMITED.map(k => `<div class="bl-edit"><div class="field"><label>Name</label><input name="nm_${k}" type="text" maxlength="30" autocomplete="off" placeholder="${esc(BNPL[k])}" value="${esc((S.bnplNames || {})[k] || "")}"></div><div class="field"><label>Spending limit</label><input name="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="No limit set" value="${bnplLim(k) || ""}"></div></div>`).join("")}
     <p class="note">Limits change over time, so update them here whenever the app raises or lowers yours.</p>`, fd => {
     const out = {};
     for (const k of BNPL_LIMITED) { const v = parseFloat(String(fd[k] || "").replace(/[$,\s]/g, "")); if (Number.isFinite(v) && v > 0) out[k] = r2(v); }
-    S.bnplLimits = out; save(); toast("Limits saved");
+    const names = {};
+    for (const k of BNPL_LIMITED) { const v = String(fd["nm_" + k] || "").replace(/\s+/g, " ").trim().slice(0, 30); if (v && v !== BNPL[k]) names[k] = v; }
+    S.bnplLimits = out; S.bnplNames = names; save(); toast("Saved");
   }, "Save limits");
 }
 Object.assign(actions, { bnplLimits(){ bnplLimitsModal(); }, bnplAdd(){ bnplModal(); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
@@ -6060,6 +6066,7 @@ function pkgShape(d){
     d.bills.forEach(b => { b.name = typeof b.name === "string" && b.name.trim() ? b.name : "Bill"; if (!fin(b.amount)) b.amount = 0; else b.amount = Number(b.amount); if (!isObj(b.paid)) b.paid = {}; });
     d.goals.forEach(g => { g.name = typeof g.name === "string" && g.name.trim() ? g.name : "Goal"; if (g.items !== undefined) list(g, "items"); });
     d.plans.forEach(p => { p.name = typeof p.name === "string" ? p.name : "Plan"; list(p, "payments"); p.payments = p.payments.filter(x => okDate(x.date) && fin(x.amount)); if (p.bnpl !== undefined && !Object.hasOwn(BNPL, p.bnpl)) p.bnpl = "other"; });
+    if (d.bnplNames !== undefined) { if (!isObj(d.bnplNames)) delete d.bnplNames; else for (const [k, v] of Object.entries(d.bnplNames)) if (!BNPL_LIMITED.includes(k) || typeof v !== "string" || !v.trim()) delete d.bnplNames[k]; else d.bnplNames[k] = v.trim().slice(0, 30); }
     if (d.bnplLimits !== undefined) { if (!isObj(d.bnplLimits)) delete d.bnplLimits; else for (const [k, v] of Object.entries(d.bnplLimits)) if (!BNPL_LIMITED.includes(k) || !fin(v) || Number(v) < 0) delete d.bnplLimits[k]; else d.bnplLimits[k] = r2(Number(v)); }
     for (const k of ["shifts", "pay", "labs", "payHours", "payMove"]) if (d[k] !== undefined && d[k] !== null && !isObj(d[k])) delete d[k];
     if (d.payType !== undefined && d.payType !== "hourly" && d.payType !== "salary") delete d.payType;
