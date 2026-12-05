@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJ3ydrhV+zO41R3ngO0i2g/vwVPpx2HtzHLOVFiF9zE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="423b8cad8cfb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iBo9iH27iWT8JRLl7NKzuwwIBC+M52yCEg2UxlMLRFA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="4cc87c9b9ad1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1249,7 +1249,21 @@ body.has-subnav .subnav{display:block}
 .bp-closed > summary{cursor:pointer;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:6px 2px;list-style:none}
 .bp-closed > summary span{color:var(--muted);margin-left:4px}
 .bp-closed[open] > summary{margin-bottom:10px}
-@media (max-width:520px){ .bnpl-grid,.bp-cols{grid-template-columns:1fr} .bnpl-card{padding:16px} }
+.bp-prov.purchasepower{background:color-mix(in srgb,#3B82F6 16%,transparent);color:color-mix(in srgb,#1D4ED8 85%,var(--ink))}
+:root[data-theme=dark] .bp-prov.purchasepower{color:#93C5FD}
+.bl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 2px 10px;font-size:14px;color:var(--muted)} .bl-head > span:first-child{font-weight:700;color:var(--ink)} .bl-head b{color:var(--ink)} .bl-head a{margin-left:auto;font-size:13px;color:var(--accent-text,var(--accent))}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px;align-items:stretch}
+.bl-card{margin:0 !important;padding:16px 18px !important;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bl-top{display:flex;justify-content:space-between;align-items:center;gap:8px} .bl-pct{font-size:12.5px;color:var(--faint);font-weight:600}
+.bl-avail{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .bl-avail b{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .bl-avail span{font-size:13px;color:var(--muted)}
+.bl-bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden} .bl-bar i{display:block;height:100%;border-radius:inherit;background:var(--good)}
+.bl-card.tight .bl-bar i{background:var(--warn)} .bl-card.over .bl-bar i{background:var(--bad)} .bl-card.over .bl-avail span{color:var(--bad);font-weight:600}
+.bl-rows{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--faint)} .bl-rows span{display:flex;flex-direction:column;gap:1px} .bl-rows b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bl-unset{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:18px;font:inherit;color:var(--muted);border:1.5px dashed var(--line) !important;background:transparent !important;justify-content:center} .bl-unset .bp-prov{align-self:flex-start} .bl-unset b{color:var(--accent-text,var(--accent));font-size:14px} .bl-unset:hover{border-color:var(--accent-line) !important}
+#bnplPrev .bad{color:var(--bad);font-weight:600}
+.bl-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px !important} .bl-empty p{margin:4px 0 0}
+@media (max-width:820px){ .bl-grid{grid-template-columns:1fr} }
+@media (max-width:520px){ .bnpl-grid,.bp-cols{grid-template-columns:1fr} .bnpl-card{padding:16px} .bl-empty{flex-direction:column;align-items:flex-start} }
 .pausepill{background:color-mix(in srgb,#64748B 16%,transparent);color:var(--muted)}
 tr.pausedrow td{color:var(--faint)}
 tr.pausedrow td b{color:var(--muted)}
@@ -4962,7 +4976,9 @@ function endPauses(){ let ch = false; const ym = thisMonth(); for (const b of S.
 // ================= END PAUSE =================
 // ================= BUY NOW, PAY LATER (Sezzle, Afterpay…) =================
 // Each purchase is a payment plan tagged with its provider, so its payments show up in the paycheck plan, calendar and Today.
-const BNPL = {sezzle: "Sezzle", afterpay: "Afterpay", other: "Other"};
+const BNPL = {sezzle: "Sezzle", afterpay: "Afterpay", purchasepower: "Purchase Power", other: "Other"};
+const BNPL_LIMITED = ["afterpay", "sezzle", "purchasepower"];
+const bnplLim = k => { const v = Number((S.bnplLimits || {})[k]); return Number.isFinite(v) && v > 0 ? v : 0; };   // providers that give you a spending limit
 const bnplName = pl => BNPL[pl.bnpl] || "Pay later";
 function bnplSchedule(total, n, amt, first, every){
   const out = [];
@@ -5002,7 +5018,7 @@ function bnplModal(pl){
     const amt = num(f.amt.value);
     if (total > 0 && amt > 0 && f.first.value && amt * (n - 1) < total + .005) {
       const sc = bnplSchedule(total, n, amt, f.first.value, f.every.value), pd = parseInt(f.paid.value) || 0;
-      $("#bnplPrev").innerHTML = `<b>${n} payments</b>: ${sc.map((p, i) => `<span class="${i < pd ? "pp-done" : ""}">${shortDate(p.date)} ${money(p.amount)}</span>`).join(" · ")}<br>${pd ? `${pd} already paid · ` : ""}${money(r2(sc.slice(pd).reduce((a, p) => a + p.amount, 0)))} left · last payment ${longDate(sc.at(-1).date)}`;
+      $("#bnplPrev").innerHTML = `<b>${n} payments</b>: ${sc.map((p, i) => `<span class="${i < pd ? "pp-done" : ""}">${shortDate(p.date)} ${money(p.amount)}</span>`).join(" · ")}<br>${pd ? `${pd} already paid · ` : ""}${money(r2(sc.slice(pd).reduce((a, p) => a + p.amount, 0)))} left · last payment ${longDate(sc.at(-1).date)}${bnplLimitNote((f.querySelector("[name=provider]:checked") || {}).value, r2(sc.slice(pd).reduce((a, p) => a + p.amount, 0)), pl)}`;
     } else $("#bnplPrev").textContent = "Enter the total to see the payment schedule.";
   };
   f.querySelectorAll("input,select").forEach(el => { el.addEventListener("input", upd); el.addEventListener("change", upd); });
@@ -5023,8 +5039,9 @@ function bnplCard(pl){
 function bnplSection(){
   const all = S.plans.filter(p => p.bnpl), open = all.filter(p => p.payments.some(x => !x.txId)), closed = all.filter(p => !p.payments.some(x => !x.txId));
   const owed = r2(open.reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
-  let html = pnSection(`Buy now, pay later${open.length ? ` <span class="muted">· ${money(owed)} left on ${open.length} purchase${open.length === 1 ? "" : "s"}</span>` : ""}`, `<button class="btn small primary" data-act="bnplAdd">+ Sezzle / Afterpay purchase</button>`);
-  if (!all.length) return html + `<div class="card empty">Track things you bought with Sezzle, Afterpay or similar: what it was, what it cost, and every payment left. Each payment shows up in your paycheck plan and calendar like a bill.<br><br><button class="btn primary" data-act="bnplAdd">+ Add a purchase</button></div>`;
+  let html = pnSection(`Buy now, pay later${open.length ? ` <span class="muted">· ${money(owed)} left on ${open.length} purchase${open.length === 1 ? "" : "s"}</span>` : ""}`, `<button class="btn small primary" data-act="bnplAdd">+ Pay later purchase</button>`);
+  html += bnplLimitsHTML(open);
+  if (!all.length) return html + `<div class="card empty">Track things you bought with Afterpay, Sezzle, Purchase Power or similar: what it was, what it cost, and every payment left. Each payment shows up in your paycheck plan and calendar like a bill.<br><br><button class="btn primary" data-act="bnplAdd">+ Add a purchase</button></div>`;
   html += `<div class="bp-cols">`;
   for (const k of Object.keys(BNPL)) {
     const list = open.filter(p => p.bnpl === k); if (!list.length) continue;
@@ -5036,7 +5053,44 @@ function bnplSection(){
   if (closed.length) html += `<details class="bp-closed"><summary>Paid off <span>${closed.length}</span></summary><div class="bnpl-grid">${closed.map(bnplCard).join("")}</div></details>`;
   return html;
 }
-Object.assign(actions, { bnplAdd(){ bnplModal(); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
+// What's still owed on each provider. Afterpay, Sezzle and Purchase Power count unpaid installments against your limit,
+// so available = limit − what's left to pay on open purchases.
+const bnplOwed = (k, open) => r2(open.filter(p => p.bnpl === k).reduce((a, pl) => a + pl.payments.filter(x => !x.txId).reduce((b, x) => b + x.amount, 0), 0));
+function bnplLimitsHTML(open){
+  const set = BNPL_LIMITED.filter(k => bnplLim(k));
+  if (!set.length) return `<div class="card bl-empty"><div><b>Spending limits</b><p class="note">Add your Afterpay, Sezzle and Purchase Power limits to see how much of each you've used and what's still available.</p></div><button class="btn small primary" data-act="bnplLimits">Set limits</button></div>`;
+  let tl = 0, tu = 0;
+  const cards = BNPL_LIMITED.map(k => {
+    const lim = bnplLim(k), used = bnplOwed(k, open);
+    if (!lim) return `<button class="card bl-card bl-unset" data-act="bnplLimits"><span class="bp-prov ${k}">${BNPL[k]}</span><span class="note">No limit set${used ? ` · ${money(used)} owed` : ""}</span><b>+ Add limit</b></button>`;
+    tl += lim; tu += used;
+    const avail = r2(lim - used), pct = Math.min(100, Math.round(used / lim * 100)), over = avail < 0, tight = !over && used / lim >= .8;
+    return `<div class="card bl-card ${over ? "over" : tight ? "tight" : ""}">
+      <div class="bl-top"><span class="bp-prov ${k}">${BNPL[k]}</span><span class="bl-pct">${pct}% used</span></div>
+      <div class="bl-avail"><b>${money(Math.max(0, avail))}</b><span>${over ? `over by ${money(-avail)}` : "available"}</span></div>
+      <div class="bl-bar" role="img" aria-label="${pct}% of the ${BNPL[k]} limit used"><i style="width:${pct}%"></i></div>
+      <div class="bl-rows"><span>Limit <b>${money(lim)}</b></span><span>Owed <b>${money(used)}</b></span><span>Purchases <b>${open.filter(p => p.bnpl === k).length}</b></span></div>
+    </div>`;
+  }).join("");
+  const ta = r2(tl - tu);
+  return `<div class="bl-head"><span>Spending limits</span><span><b>${money(Math.max(0, ta))}</b> available of ${money(tl)}${tu ? ` · ${money(tu)} owed` : ""}</span><a href="#" data-act="bnplLimits">Edit limits</a></div><div class="bl-grid">${cards}</div>`;
+}
+// One line under the schedule: what this purchase leaves on that provider's limit.
+function bnplLimitNote(k, left, pl){
+  const lim = bnplLim(k); if (!BNPL_LIMITED.includes(k) || !lim) return "";
+  const open = S.plans.filter(p => p.bnpl && p !== pl && p.payments.some(x => !x.txId)), after = r2(lim - bnplOwed(k, open) - left);
+  return `<br><span class="${after < 0 ? "bad" : ""}">${after < 0 ? `This puts you ${money(-after)} over your ${BNPL[k]} limit of ${money(lim)}.` : `Leaves ${money(after)} of your ${money(lim)} ${BNPL[k]} limit available.`}</span>`;
+}
+function bnplLimitsModal(){
+    modal("Pay later spending limits", `<p class="note" style="margin-top:0">Enter the spending limit each app shows you. Rampart subtracts what you still owe on open purchases to show what's available. Leave a box empty if you don't use that app.</p>
+    ${BNPL_LIMITED.map(k => `<div class="field"><label>${BNPL[k]}</label><input name="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="No limit set" value="${bnplLim(k) || ""}"></div>`).join("")}
+    <p class="note">Limits change over time, so update them here whenever the app raises or lowers yours.</p>`, fd => {
+    const out = {};
+    for (const k of BNPL_LIMITED) { const v = parseFloat(String(fd[k] || "").replace(/[$,\s]/g, "")); if (Number.isFinite(v) && v > 0) out[k] = r2(v); }
+    S.bnplLimits = out; save(); toast("Limits saved");
+  }, "Save limits");
+}
+Object.assign(actions, { bnplLimits(){ bnplLimitsModal(); }, bnplAdd(){ bnplModal(); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
 // ================= END BUY NOW, PAY LATER =================
 // ================= BUDGET LINES & STARTER CATEGORIES (top bar preview) =================
 const CAT_TEMPLATES = [
@@ -6005,7 +6059,8 @@ function pkgShape(d){
     d.categories.forEach(c => { c.name = typeof c.name === "string" && c.name.trim() ? c.name : "Category"; if (c.budget !== undefined && !fin(c.budget)) c.budget = 0; });
     d.bills.forEach(b => { b.name = typeof b.name === "string" && b.name.trim() ? b.name : "Bill"; if (!fin(b.amount)) b.amount = 0; else b.amount = Number(b.amount); if (!isObj(b.paid)) b.paid = {}; });
     d.goals.forEach(g => { g.name = typeof g.name === "string" && g.name.trim() ? g.name : "Goal"; if (g.items !== undefined) list(g, "items"); });
-    d.plans.forEach(p => { p.name = typeof p.name === "string" ? p.name : "Plan"; list(p, "payments"); p.payments = p.payments.filter(x => okDate(x.date) && fin(x.amount)); });
+    d.plans.forEach(p => { p.name = typeof p.name === "string" ? p.name : "Plan"; list(p, "payments"); p.payments = p.payments.filter(x => okDate(x.date) && fin(x.amount)); if (p.bnpl !== undefined && !Object.hasOwn(BNPL, p.bnpl)) p.bnpl = "other"; });
+    if (d.bnplLimits !== undefined) { if (!isObj(d.bnplLimits)) delete d.bnplLimits; else for (const [k, v] of Object.entries(d.bnplLimits)) if (!BNPL_LIMITED.includes(k) || !fin(v) || Number(v) < 0) delete d.bnplLimits[k]; else d.bnplLimits[k] = r2(Number(v)); }
     for (const k of ["shifts", "pay", "labs", "payHours", "payMove"]) if (d[k] !== undefined && d[k] !== null && !isObj(d[k])) delete d[k];
     if (d.payType !== undefined && d.payType !== "hourly" && d.payType !== "salary") delete d.payType;
     if (isObj(d.labs)) { if (!isObj(d.labs.on)) d.labs.on = {}; for (const [k, v] of Object.entries(d.labs)) if (k !== "on" && v !== null && typeof v !== "object") delete d.labs[k]; }
