@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xIV/ibUwOfG+4+aTfUwhgTlSsWN0J8bb1msYmDz8JKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0d349454b739">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-n183DGphRY0F6WiZDvAGRxJ3pjT3XnDtveG6I+ekA3k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="3c58b5fbc373">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -876,7 +876,7 @@ body{background:var(--bg)}
 .qbar input{border:0 !important;background:transparent !important;box-shadow:none !important;font-size:16px;padding:6px 0;min-height:36px;width:100%}
 .qb-key,.qb-prev kbd{font:600 11.5px Inter,sans-serif;padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--faint)}
 .qb-prev{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;min-height:24px;padding-top:6px;border-top:1px dashed var(--line)}
-.qb-prev > span:not(.qp-kind):not(.muted){color:var(--muted)}
+.qb-prev > span:not(.qp-kind):not(.muted){color:var(--muted)} .qb-prev > span.qp-bnpl{color:var(--good);font-weight:600}
 .qp-kind{font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--track)}
 .qp-kind.in{background:var(--pill-paid-bg);color:var(--pill-paid)} .qp-kind.x{background:color-mix(in srgb,var(--chart-2) 14%,transparent);color:var(--chart-2)}
 .ci-steps{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
@@ -5805,7 +5805,23 @@ function quickParse(text){
     if (c) catId = c.id;
   }
   if (rule && rule.rename) desc = rule.rename;
-  return {...out, kind: "expense", desc: byName ? byName.name : desc.replace(/\b[a-z]/g, c => c.toUpperCase()), catId: catId || ""};
+  const bp = qaBnpl(desc, out.amount, out.date);
+  if (bp && bp.pay) return {...out, kind: "expense", desc: `${bnplLabel(bp.pl.bnpl)}: ${bp.pl.name}`, catId: bp.pl.catId && S.categories.some(c => c.id === bp.pl.catId) ? bp.pl.catId : catId || "", planId: bp.pl.id, payId: bp.pay.id, payN: bp.n, payOf: bp.pl.payments.length};
+  return {...out, kind: "expense", desc: byName ? byName.name : desc.replace(/\b[a-z]/g, c => c.toUpperCase()), catId: catId || "", bnplMiss: bp ? bp.k : ""};
+}
+// "sezzle 162.50 today": find the unpaid pay-later installment this is paying, so Quick add can check it off.
+// Matches the app by name (or your own name for it), then an unpaid payment for the same amount (within a cent).
+// If you also typed the purchase name ("sezzle tv 162.50"), that purchase wins. Otherwise the earliest-due one.
+function qaBnpl(text, amount, date){
+  const low = " " + String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ", has = w => { const x = String(w || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); return x.length >= 2 && low.includes(" " + x + " "); };
+  const k = Object.keys(BNPL).filter(k => k !== "other").find(k => has(BNPL[k]) || has(bnplLabel(k)) || (k === "afterpay" && has("ap")) || (k === "purchasepower" && has("purchasepower")));
+  if (!k) return null;
+  const cand = [];
+  for (const pl of S.plans) if (pl.bnpl === k) pl.payments.forEach((x, i) => { if (!x.txId && Math.abs(x.amount - amount) < .015) cand.push({pl, pay: x, n: i + 1}); });
+  if (!cand.length) return {k};
+  const named = cand.filter(c => c.pl.name && has(c.pl.name));
+  const pick = (named.length ? named : cand).sort((a, b) => a.pay.date.localeCompare(b.pay.date) || Math.abs(daysBetween(a.pay.date, date)) - Math.abs(daysBetween(b.pay.date, date)))[0];
+  return {k, ...pick};
 }
 function quickPreview(p){
   if (!p) return "";
@@ -5813,13 +5829,22 @@ function quickPreview(p){
   const when = p.date === todayISO() ? "Today" : shortDate(p.date);
   if (p.kind === "transfer") return `<span class="qp-kind x">Transfer</span><b>${money(p.amount)}</b><span>${esc(ACCTS[p.from])} → ${esc(ACCTS[p.to])}</span><span>${when}</span><kbd>Enter</kbd>`;
   if (p.kind === "income") return `<span class="qp-kind in">Deposit</span><b class="pos">+${money(p.amount)}</b><span>${esc(p.desc)}</span><span>${esc(ACCTS[p.acct])}</span><span>${when}</span><kbd>Enter</kbd>`;
-  return `<span class="qp-kind out">Payment</span><b>${money(p.amount)}</b><span>${esc(p.desc)}</span><span class="${p.catId ? "" : "neg"}">${p.catId ? esc(catName(p.catId)) : "Uncategorized"}</span><span>${esc(ACCTS[p.acct])}</span><span>${when}</span><kbd>Enter</kbd>`;
+  if (p.payId) return `<span class="qp-kind out">Payment</span><b>${money(p.amount)}</b><span>${esc(p.desc)}</span><span class="qp-bnpl">Checks off payment ${p.payN} of ${p.payOf}</span><span>${esc(ACCTS[p.acct])}</span><span>${when}</span><kbd>Enter</kbd>`;
+  return `<span class="qp-kind out">Payment</span><b>${money(p.amount)}</b><span>${esc(p.desc)}</span>${p.bnplMiss ? `<span class="muted">No unpaid ${esc(bnplLabel(p.bnplMiss))} payment of ${money(p.amount)}, so this is a regular payment</span>` : ""}<span class="${p.catId ? "" : "neg"}">${p.catId ? esc(catName(p.catId)) : "Uncategorized"}</span><span>${esc(ACCTS[p.acct])}</span><span>${when}</span><kbd>Enter</kbd>`;
 }
 function quickCommit(p){
   if (!p || p.error) return false;
   if (p.kind === "transfer") { const x = {id: uid(), date: p.date, amount: p.amount, from: p.from, to: p.to, created: Date.now()}; S.xfers.push(x); save(); toast(`Moved ${money(p.amount)} to ${ACCTS[p.to]}`, () => { S.xfers = S.xfers.filter(y => y !== x); save(); }); return true; }
   const t = {id: uid(), date: p.date, type: p.kind === "income" ? "income" : "expense", amount: p.amount, desc: p.desc, catId: p.kind === "income" ? "" : p.catId, acct: p.acct};
   if (p.payday && S.pay) { const pd = payDates(3).concat([nextPayday()]).filter(Boolean).find(d => Math.abs(daysBetween(d, p.date)) <= 3 && !S.transactions.some(x => x.type === "income" && x.payday === d)); if (pd) t.payday = pd; }
+  if (p.payId) {   // pay-later installment: log it and check that payment off, like tapping it on Bills
+    const pl = S.plans.find(v => v.id === p.planId), x = pl && pl.payments.find(v => v.id === p.payId);
+    if (x && !x.txId) {
+      t.billPay = true; x.txId = t.id; S.transactions.push(t); save();
+      toast(`${bnplLabel(pl.bnpl)} payment ${p.payN} of ${p.payOf} checked off: ${pl.name} ${money(p.amount)}`, () => { if (x.txId === t.id) delete x.txId; S.transactions = S.transactions.filter(y => y !== t); save(); });
+      return true;
+    }
+  }
   S.transactions.push(t); save();
   const nb = acctBalance(t.acct);
   toast(`${p.kind === "income" ? "Deposit" : "Payment"} added: ${p.desc} ${money(p.amount)}${nb !== null ? ` · ${ACCTS[t.acct]} ${isCard(t.acct) ? "owed " + money(-nb) : money(nb)}` : ""}`, () => { S.transactions = S.transactions.filter(y => y !== t); save(); });
