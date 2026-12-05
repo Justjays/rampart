@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-n183DGphRY0F6WiZDvAGRxJ3pjT3XnDtveG6I+ekA3k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="3c58b5fbc373">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ypXmp0PnDyXUCxXqjQxE281h26kVfOZAPY624ejXrrQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="7ef82e17e70e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5284,7 +5284,7 @@ dashboard(){
   const ny = needsYou(), ym = thisMonth(), {byCat} = totals(ym);
   const cats = S.categories.map(c => ({c, s: byCat[c.id] || 0, a: catAvail(c, ym)})).filter(r => r.s > 0).sort((x, y) => y.s - x.s).slice(0, 5);
   const recent = [...monthTx(ym)].filter(x => !x.hidden).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 6);
-  return (S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + (cameFromV1 && !S.v2Welcomed ? `<div class="banner"><span><b>Welcome to Rampart.</b> Your data from the earlier version in this browser was copied over. The earlier version is untouched.</span><button class="btn small" data-act="v2Welcomed">Got it</button></div>` : "") + whatsNewBanner() + safetyBanners() + payTypeCard()
+  return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + (cameFromV1 && !S.v2Welcomed ? `<div class="banner"><span><b>Welcome to Rampart.</b> Your data from the earlier version in this browser was copied over. The earlier version is untouched.</span><button class="btn small" data-act="v2Welcomed">Got it</button></div>` : "") + whatsNewBanner() + safetyBanners() + payTypeCard()
   + quickBarHTML() + todayHero() + `
   <div class="t-grid">
     ${forecastCard()}
@@ -6131,6 +6131,7 @@ function pkgVerify(){
 }
 let pkgWarned = false;
 async function applyPackage(d){
+  if (PREVIEW) { notify("Turn off the sample data preview first (Back to my data), then try again."); throw new Error("preview on"); }
   let prev = null; try { prev = await buildPackage(); } catch(e) {}
   try { await applyPackageRaw(pkgShape(pkgClean(d))); pkgVerify(); }
   catch (e) {
@@ -6412,7 +6413,7 @@ views.settings = () => {
     <div class="card st-card"><h2>Alerts</h2><label class="check"><input type="checkbox" id="alertsOn" ${S.alertsOn ? "checked" : ""}> Show a friendly reminder (once a day) for bills that are past their date or due within 3 days</label></div>
     ${pnSection("Security &amp; install")}${typeof securityCard === "function" ? securityCard().replace('style="margin-bottom:16px"', "") : ""}
     ${pnSection("About")}
-    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button></div></div>
+    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
     ${pnSection("Tips")}
     <div class="card st-card"><p class="note" style="margin:0">• Each browser (and each web address) keeps its own copy of your data. Your <b>save file</b> is what ties them together: open it anywhere and you're up to date.<br>
       • Press <b>N</b> anywhere to add a transaction quickly, or <b>/</b> to jump to Quick add.<br>• On the By paycheck page, use the ← → keys (or swipe on your phone) to move between paychecks.</p></div>`;
@@ -8982,8 +8983,34 @@ Object.assign(actions, {
   setupSkip(){ S.setupDone = true; save(); },
   setupDone(v){ setupStep = 0; setupDraft = null; S.setupDone = true; view = v || "dashboard"; save(); window.scrollTo(0, 0); },
   loadDemo(){ S = migrate(demoData()); _tc = {}; save(); view = "dashboard"; toast("Exploring with sample data"); },
-  async clearDemo(){ if (!await ask("Clear the sample data and set up your own?", "Clear sample data")) return; S = freshData(); setupStep = 0; setupDraft = null; _tc = {}; save(); view = "dashboard"; render(); }
+  previewToggle(){ PREVIEW ? previewOff() : previewOn(); },
+  async clearDemo(){ if (PREVIEW) return previewOff(); if (!await ask("Clear the sample data and set up your own?", "Clear sample data")) return; S = freshData(); setupStep = 0; setupDraft = null; _tc = {}; save(); view = "dashboard"; render(); }
 });
+// ---------- Sample data preview ----------
+// Shows the sample household without touching your real data. Your data (and other profiles and history) waits in memory,
+// and nothing is written to this browser while the preview is on, except display settings like the theme.
+// Sync and file saving are already off whenever sample data is showing. Turning it off, or reloading, brings your data back.
+let PREVIEW = null;
+const previewKeyOk = k => k === PALETTE_KEY || k === ACCENT_KEY || k === "rampart-bills-mode" || /theme/i.test(String(k));
+try {
+  const set = Storage.prototype.setItem, del = Storage.prototype.removeItem;
+  Storage.prototype.setItem = function(k, v){ if (PREVIEW && this === localStorage && !previewKeyOk(k)) return; return set.call(this, k, v); };
+  Storage.prototype.removeItem = function(k){ if (PREVIEW && this === localStorage && !previewKeyOk(k)) return; return del.call(this, k); };
+} catch(e) {}
+function previewOn(){
+  if (PREVIEW) return;
+  if (!hasAnyData()) { actions.loadDemo(); return; }   // nothing to protect: the normal sample data start
+  try { persistQuiet(); } catch(e) {}
+  PREVIEW = {S, H, HOME, ACTIVE, view};
+  HOME = null; ACTIVE = "me"; H = {checking: {rows: []}, savings: {rows: []}};
+  S = migrate(demoData()); _tc = {}; view = "dashboard"; save();
+  toast("Showing sample data. Your own data is safe and unchanged.");
+}
+function previewOff(){
+  if (!PREVIEW) return;
+  ({S, H, HOME, ACTIVE} = PREVIEW); view = PREVIEW.view || "dashboard"; PREVIEW = null; _tc = {};
+  render(); toast("Back to your data");
+}
 function demoData(){
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)], amt = (lo, hi) => r2(lo + rnd() * (hi - lo));
   const d = freshData(), C = n => (d.categories.find(c => c.name === n) || {}).id || "", t = todayISO(), ym = t.slice(0, 7);
