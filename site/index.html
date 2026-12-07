@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ak8L1BsRllikZDge4qiE+9A7i+P5iDAVJaVdjo03JS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="2077d3f534b6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-InDS4lOjxZw6+eZLvzTLWEdv+Y7T6hXbgn5y/aeSFfM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="9b0b8210ca9c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5405,24 +5405,44 @@ function needsYou(){
   else if (balDays(st.at) >= (balAuto() ? 7 : 3)) out.push({tone: balDays(st.at) >= 7 ? "soon" : "info", text: "Want to refresh your checking balance?", sub: `Last updated ${balAge(st.at)}. A quick update keeps Today\u2019s numbers right`, act: `data-act="setAcct" data-id="checking"`, btn: "Update"});
   return out;
 }
-// Home (1.5.1 mockup): the next paychecks and the bills each one covers, in the same style as the Bills timeline.
+// Home (1.5.1 rework): the next two paydays, what each covers and what's left, with real status and Mark paid.
 function homeTimeline(){
   if (!S.pay) return "";
   const t = todayISO(), ym = thisMonth(), nxt = addMonths(ym, 1);
   const pds = [...paydaysIn(ym), ...paydaysIn(nxt)].filter(d => d >= addDays(t, -1)).sort().slice(0, 2);
   if (!pds.length) return "";
-  const items = [...obsForMonth(ym), ...obsForMonth(nxt)].filter(o => !o.onPlan && !o.auto && !o.paid && o.amount > 0)
-    .map(o => ({d: o.date, amt: o.amount, name: o.name, late: o.date < t, soon: o.date >= t && o.date <= addDays(t, 7)}))
-    .filter(x => x.d <= addDays(pds[pds.length - 1], 40)).sort((x, y) => x.d.localeCompare(y.d));
+  const horizon = addDays(pds[pds.length - 1], 40);
+  const obs = [...obsForMonth(ym), ...obsForMonth(nxt)].filter(o => !o.onPlan && !o.auto && o.amount > 0 && o.date <= horizon);
+  const seen = new Set(), list = obs.filter(o => !seen.has(o.key) && seen.add(o.key)).sort((x, y) => x.date.localeCompare(y.date));
   const segs = pds.map((pd, i) => ({pd, end: pds[i + 1] || "9999-12-31", list: []}));
-  items.forEach(it => { const g = segs.find(sg => it.d >= sg.pd && it.d < sg.end) || segs[0]; if (it.d >= segs[0].pd) g.list.push(it); });
+  list.forEach(o => { const g = segs.find(sg => o.date >= sg.pd && o.date < sg.end); if (g) g.list.push(o); });
+  const row = o => { const st = obStatus(o), late = !o.paid && o.date < t;
+    return `<div class="btile srow hm-row ${o.paid ? "paidrow" : ""}" data-tone="${late ? "late" : st.cls === "soon" ? "soon" : o.paid ? "paid" : ""}"><div class="bt-top"><span class="cat-ico">${icon(iconFor(o.name))}</span><div class="c-name"><b>${esc(o.name)}</b><span class="bt-sub">${esc(catName(o.ref && o.ref.catId))}</span></div></div>
+      <div class="bt-fig"><span class="c-amt">${money(o.amount)}</span><span class="c-due">${shortDate(o.date)}</span></div>
+      <div class="c-st"><span class="pill ${st.cls}">${st.text}</span></div>
+      <div class="c-act"><div class="actions"><button class="btn small ${o.paid ? "" : "primary"}" data-act="payOb" data-id="${o.key}">${o.paid ? "Undo" : "Mark paid"}</button></div></div></div>`; };
   const out = segs.map(sg => {
-    const left = r2(sg.list.reduce((a, x) => a + x.amt, 0)), pay = paycheckAmount(sg.pd);
-    return `<div class="tl-seg"><div class="tl-head ${sg.pd <= t ? "past" : ""}"><span class="tl-dot">${icon("cash")}</span><div class="tl-h"><b>Payday · ${longDate(sg.pd)}</b><small>${sg.list.length ? `Covers ${sg.list.length} bill${sg.list.length === 1 ? "" : "s"}` : "No bills before the next payday"}</small></div><span class="tl-in">+${money(pay)}</span></div>
-      ${sg.list.length ? `<div class="btiles as-list tl-list">${sg.list.map(x => `<div class="btile srow" data-tone="${x.late ? "late" : x.soon ? "soon" : ""}"><div class="bt-top"><span class="cat-ico">${icon(iconFor(x.name))}</span><div class="c-name"><b>${esc(x.name)}</b></div></div><div class="bt-fig"><span class="c-amt">${money(x.amt)}</span><span class="c-due">${shortDate(x.d)}</span></div></div>`).join("")}</div>
-      <div class="tl-foot">${money(left)} still to pay · ${money(r2(pay - left))} left of this paycheck</div>` : ""}</div>`;
+    const pay = paycheckAmount(sg.pd), open = sg.list.filter(o => !o.paid), left = r2(open.reduce((a, o) => a + o.amount, 0)), free = r2(pay - left);
+    return `<div class="tl-seg"><div class="tl-head ${sg.pd <= t ? "past" : ""}"><span class="tl-dot">${icon("cash")}</span><div class="tl-h"><b>Payday · ${longDate(sg.pd)}</b><small>${sg.list.length ? `Covers ${sg.list.length} bill${sg.list.length === 1 ? "" : "s"}${sg.end.startsWith("9999") ? "" : ` until ${shortDate(sg.end)}`}` : "No bills before the next payday"}</small></div><span class="tl-in">+${money(pay)}</span></div>
+      ${sg.list.length ? `<div class="btiles as-list tl-list">${sg.list.slice(0, 6).map(row).join("")}</div>${sg.list.length > 6 ? `<div class="tl-foot"><a href="#" data-act="go" data-id="bills">${sg.list.length - 6} more in Bills</a></div>` : ""}<div class="tl-foot">${left ? `${money(left)} still to pay · ${money(free)} free from this paycheck` : "✓ All paid"}</div>` : ""}</div>`;
   }).join("");
   return pnSection("Coming up, by payday") + `<div class="tl">${out}</div>`;
+}
+// Home summary (1.5.1 rework): one card in the Bills summary style: checking, bills before payday, what's free.
+function homeSummary(){
+  const sts = safeToSpend(), np = nextPayday(), ym = thisMonth(), {spent} = totals(ym);
+  const avail = S.categories.reduce((a, c) => a + Math.max(0, catAvail(c, ym)), 0);
+  const bal = sts ? Math.max(0, sts.bal) : 0, due = sts ? sts.due : 0, free = sts ? Math.max(0, r2(sts.bal + sts.payIn - due)) : 0;
+  const tot = Math.max(bal + sts?.payIn || 0, due + free, 1);
+  const openLeft = obsForMonth(ym).filter(o => !o.paid && !o.onPlan && !o.auto).length;
+  return `<div class="card paycard monthcard current home-sum">
+    <div class="payhead"><div><div class="payday">In checking</div><div class="muted small">${np ? `Next payday ${longDate(np)}${S.pay ? ` · ${money(paycheckAmount(np))}` : ""}` : "Set up paychecks to plan by payday"}</div></div>
+      <div class="payright"><div class="payamt ${sts && sts.bal < 0 ? "neg" : ""}">${sts ? money(sts.bal) : "—"}</div><span class="muted small">${sts ? `<a href="#" class="t-link ${balStale() ? "stale" : ""}" data-act="setAcct" data-id="checking">Update balance</a>` : `<a href="#" data-act="setAcct" data-id="checking">Enter my balance</a>`}</span></div></div>
+    ${sts ? `<div class="paysplit">${psBar([["ps-bills", due, "Bills before payday"], ["ps-free", free, "Free to spend"]], tot)}
+      <div class="ps-rows">${psRow("ps-bills", "Bills due before payday", due, sts.count ? `${sts.count} bill${sts.count === 1 ? "" : "s"}` : "none")}${psRow("ps-free", "Free to spend", free, "after those bills, until payday")}</div>
+      ${sts.past ? `<p class="t-pay" style="margin:10px 0 0">${sts.pastCount} past due · ${money(sts.past)}. <a href="#" data-act="go" data-id="bills">Mark it paid in Bills</a></p>` : ""}</div>` : ""}
+    <div class="ms-spend" style="margin-top:14px"><div class="ms-line"><span><b>${money(spent)}</b> spent this month${avail ? ` of <b>${money(avail)}</b>` : ""}</span><span class="muted">${openLeft} bill${openLeft === 1 ? "" : "s"} left</span></div>${avail ? `<div class="bar"><i class="${barClass(spent / avail)}" style="width:${Math.min(100, spent / avail * 100)}%"></i></div>` : ""}</div>
+  </div>`;
 }
 function todayHero(){
   const sts = safeToSpend(), np = nextPayday(), ym = thisMonth(), {spent} = totals(ym);
@@ -5456,14 +5476,15 @@ dashboard(){
   const cats = S.categories.map(c => ({c, s: byCat[c.id] || 0, a: catAvail(c, ym)})).filter(r => r.s > 0).sort((x, y) => y.s - x.s).slice(0, 5);
   const recent = [...monthTx(ym)].filter(x => !x.hidden).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 6);
   return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + (cameFromV1 && !S.v2Welcomed ? `<div class="banner"><span><b>Welcome to Rampart.</b> Your data from the earlier version in this browser was copied over. The earlier version is untouched.</span><button class="btn small" data-act="v2Welcomed">Got it</button></div>` : "") + whatsNewBanner() + safetyBanners() + payTypeCard()
-  + quickBarHTML() + todayHero() + homeTimeline() + `
+  + quickBarHTML() + homeSummary() + homeTimeline() + `
   <div class="t-grid">
     ${forecastCard()}
     <div class="card t-needs"><h2>Needs you <span class="muted small-h">${ny.length ? ny.length + (ny.length === 1 ? " thing" : " things") : ""}</span></h2>
       ${ny.length ? ny.map(n => `<div class="ny-row ${n.tone}"><i></i><div><b>${n.text}</b><span>${n.sub}</span></div>${n.btn ? `<button class="btn small" ${n.act}>${n.btn}</button>` : ""}</div>`).join("") : `<div class="empty">You're all caught up. ✓</div>`}
       ${checkinDue() ? "" : `<div class="ci-mini"><span>${S.checkinStreak > 1 ? `${S.checkinStreak}-week check-in streak · ` : ""}Next check-in ${shortDate(addDays(S.lastCheckin, 7))}</span><a href="#" data-act="startCheckin">Do one now</a></div>`}</div>
   </div>
-  <div class="grid g2" style="margin-top:18px">
+  ${pnSection("Spending and activity")}
+  <div class="grid g2">
     <div class="card"><h2>Where it's going <span class="muted small-h">${monthLabel(ym, {month: "long"})}</span></h2>
       ${cats.length ? cats.map(({c, s, a}) => `<div class="catrow clickrow" data-act="catTx" data-id="${c.id}" role="button" tabindex="0"><div>${esc(c.name)}</div><div class="bar"><i class="${a ? barClass(s / a) : "acc"}" style="width:${Math.min(100, a ? s / a * 100 : 100)}%"></i></div><div class="amt">${money(s)}${a ? ` <span class="muted">/ ${money(a)}</span>` : ""}</div></div>`).join("") : `<div class="empty">No spending yet this month.</div>`}</div>
     <div class="card"><h2>Recent <a href="#" class="btn small" data-act="go" data-id="transactions">Search all activity</a></h2>
