@@ -2,6 +2,16 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.1 — Dec 7, 2026
+*A new look for Bills*
+
+### Changed
+- **Bills are cards now.** Each bill has its own card with an icon, the amount, the due date and its status, laid out in a grid like Goals & debts. Cards for bills that are past due or due soon are tinted so they stand out.
+- **Grouped by what needs doing:** Still to pay, Paid, Payment plans & pay-later, Taken out of your paycheck, Not due this month and Paused, each with how many and how much.
+- **Mark paid and Edit are right on the card.** The **•••** button holds everything else: Payment arrangement, Pause and Delete. Marking a bill paid still only marks it paid; it never changes a balance.
+- **On the phone**, bills sit two to a row. Tap the round tick to mark one paid, or tap the card for all its options.
+- **Subscriptions are cards too**, with what each costs a month and a year, its share of your subscriptions, and Pause or Resume on the card.
+
 ## 1.5 — Dec 7, 2026
 *Six Labs tools join the app*
 
