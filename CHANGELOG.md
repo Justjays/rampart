@@ -3,15 +3,15 @@
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
 ## 1.5.1 — Dec 7, 2026
-*A new look for Bills*
+*Bills, laid out by payday*
 
 ### Changed
-- **Bills has a new look, in two styles.** Pick **List** (each group is one rounded panel of rows, like the iPhone Settings app) or **Cards** (a grid, like Goals & debts) with the switch next to + Payment plan. Bills remembers the one you picked.
-- **Bills are cards now.** Each bill has its own card with an icon, the amount, the due date and its status, laid out in a grid like Goals & debts. Cards for bills that are past due or due soon are tinted so they stand out.
-- **Grouped by what needs doing:** Still to pay, Paid, Payment plans & pay-later, Taken out of your paycheck, Not due this month and Paused, each with how many and how much.
-- **Mark paid and Edit are right on the card.** The **•••** button holds everything else: Payment arrangement, Pause and Delete. Marking a bill paid still only marks it paid; it never changes a balance.
-- **On the phone**, bills sit two to a row. Tap the round tick to mark one paid, or tap the card for all its options.
-- **Subscriptions are cards too**, with what each costs a month and a year, its share of your subscriptions, and Pause or Resume on the card.
+- **Bills is laid out by payday.** This month's bills run in date order, and each payday is a marker with what's coming in. Under it you see which bills that paycheck covers, what's still to pay and what's left of the paycheck.
+- **A Today line** shows where you are in the month, so what's behind you and what's coming up are easy to tell apart.
+- **Cleaner rows.** Each bill has an icon, its category, status, amount and due date in one slim row. Past-due bills get a red edge, and bills due soon are tinted.
+- **Mark paid and Edit are on each row.** The **•••** button holds Payment arrangement, Pause and Delete. Marking a bill paid still only marks it paid; it never changes a balance.
+- **On the phone**, tap the round tick to mark a bill paid, or tap the bill for all its options.
+- Bills taken out of your paycheck, bills not due this month and paused bills sit below the timeline in the same style.
 
 ## 1.5 — Dec 7, 2026
 *Six Labs tools join the app*
