@@ -2,6 +2,42 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.4 — Dec 7, 2026
+*A new icon, pay-later limits, a Security page and a full polish*
+
+### New
+- **Security page** (footer and Settings → App & display): what protects your data, how it's tested, and the A+ results from securityheaders.com and Mozilla Observatory.
+- **Pay-later spending limits.** Set a limit for Afterpay, Sezzle and Purchase Power (now a pay-later option too). Bills shows what's available, owed and % used, in amber near the limit and red when over, and adding a purchase shows how much of the limit it leaves.
+- **Name your pay-later apps.** Rename Afterpay, Sezzle or Purchase Power, and the new name shows everywhere: limit cards, purchases, Bills and the calendar.
+- **Tap a pay-later card** to open its purchases right below it. Tap again or Close to hide them.
+- **Quick add checks off pay-later payments.** Type "sezzle 162.50 today" and Rampart logs the payment and marks the matching installment paid. Undo reverses both.
+- **Preview sample data** (Settings → App & display) shows a sample household while your own data waits safely in the background. Nothing is saved, sync and file saving stay off, and reloading always brings your data back.
+- **Quick-add favorites** in Labs: one-tap buttons under Quick add for the places you buy from most.
+- **A note from Claude** and a **Free. Always.** promise on the About page.
+
+### Changed
+- **A new app icon:** black with a brass edge and a white Battlement R. The logo inside the app matches.
+- **About and Security, rewritten** to be shorter and more direct. Same facts, less filler.
+- **Quick add is one line**, with a single example, and the preview only shows while you type.
+- **Sample data** is a new household to explore.
+- **Goals & debts** and **Net worth** are written the same way on the phone tabs as in the sidebar.
+- Reminders are worded more calmly.
+
+### Polish
+- Every page was checked on desktop and phone so cards line up and match.
+- About's two columns end at the same height, and Debt plan's rows line up edge to edge.
+- Spending bars on Today and Year in review start and end in the same place. On phones they sit under the name and amount, full width.
+- Big numbers shrink to fit their tile instead of being cut off (Net worth, Year in review, Labs).
+- Reports' By category shows all five columns, including the 3-month average. Wide tables scroll sideways on phones.
+- The Text size switch fits on phones, and the cards in Settings without icons now have them.
+
+### Security and reliability
+- GitHub's CodeQL scanner now checks the code on every change. Its first scan flagged 16 possible issues, and all were fixed the same day.
+- Profile colors and filter menu values from a save file are checked before they're used.
+
+### Fixed
+- No-spend days dots could stretch into ovals in Safari. They're round again.
+
 ## 1.3 — Dec 4, 2026
 *Hourly or salary, a new look, and Bills on a calendar*
 
