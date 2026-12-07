@@ -6,6 +6,7 @@ What changed in each Rampart release. The same notes are in the app under **your
 *A new look for Bills*
 
 ### Changed
+- **Bills has a new look, in two styles.** Pick **List** (each group is one rounded panel of rows, like the iPhone Settings app) or **Cards** (a grid, like Goals & debts) with the switch next to + Payment plan. Bills remembers the one you picked.
 - **Bills are cards now.** Each bill has its own card with an icon, the amount, the due date and its status, laid out in a grid like Goals & debts. Cards for bills that are past due or due soon are tinted so they stand out.
 - **Grouped by what needs doing:** Still to pay, Paid, Payment plans & pay-later, Taken out of your paycheck, Not due this month and Paused, each with how many and how much.
 - **Mark paid and Edit are right on the card.** The **•••** button holds everything else: Payment arrangement, Pause and Delete. Marking a bill paid still only marks it paid; it never changes a balance.
