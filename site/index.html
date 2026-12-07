@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Z4D8RzO0JDR2LF95TZ+W+ISOpIZIjg91IJPYjTMhErc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0ad30553e44f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ak8L1BsRllikZDge4qiE+9A7i+P5iDAVJaVdjo03JS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="2077d3f534b6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5405,6 +5405,25 @@ function needsYou(){
   else if (balDays(st.at) >= (balAuto() ? 7 : 3)) out.push({tone: balDays(st.at) >= 7 ? "soon" : "info", text: "Want to refresh your checking balance?", sub: `Last updated ${balAge(st.at)}. A quick update keeps Today\u2019s numbers right`, act: `data-act="setAcct" data-id="checking"`, btn: "Update"});
   return out;
 }
+// Home (1.5.1 mockup): the next paychecks and the bills each one covers, in the same style as the Bills timeline.
+function homeTimeline(){
+  if (!S.pay) return "";
+  const t = todayISO(), ym = thisMonth(), nxt = addMonths(ym, 1);
+  const pds = [...paydaysIn(ym), ...paydaysIn(nxt)].filter(d => d >= addDays(t, -1)).sort().slice(0, 2);
+  if (!pds.length) return "";
+  const items = [...obsForMonth(ym), ...obsForMonth(nxt)].filter(o => !o.onPlan && !o.auto && !o.paid && o.amount > 0)
+    .map(o => ({d: o.date, amt: o.amount, name: o.name, late: o.date < t, soon: o.date >= t && o.date <= addDays(t, 7)}))
+    .filter(x => x.d <= addDays(pds[pds.length - 1], 40)).sort((x, y) => x.d.localeCompare(y.d));
+  const segs = pds.map((pd, i) => ({pd, end: pds[i + 1] || "9999-12-31", list: []}));
+  items.forEach(it => { const g = segs.find(sg => it.d >= sg.pd && it.d < sg.end) || segs[0]; if (it.d >= segs[0].pd) g.list.push(it); });
+  const out = segs.map(sg => {
+    const left = r2(sg.list.reduce((a, x) => a + x.amt, 0)), pay = paycheckAmount(sg.pd);
+    return `<div class="tl-seg"><div class="tl-head ${sg.pd <= t ? "past" : ""}"><span class="tl-dot">${icon("cash")}</span><div class="tl-h"><b>Payday · ${longDate(sg.pd)}</b><small>${sg.list.length ? `Covers ${sg.list.length} bill${sg.list.length === 1 ? "" : "s"}` : "No bills before the next payday"}</small></div><span class="tl-in">+${money(pay)}</span></div>
+      ${sg.list.length ? `<div class="btiles as-list tl-list">${sg.list.map(x => `<div class="btile srow" data-tone="${x.late ? "late" : x.soon ? "soon" : ""}"><div class="bt-top"><span class="cat-ico">${icon(iconFor(x.name))}</span><div class="c-name"><b>${esc(x.name)}</b></div></div><div class="bt-fig"><span class="c-amt">${money(x.amt)}</span><span class="c-due">${shortDate(x.d)}</span></div></div>`).join("")}</div>
+      <div class="tl-foot">${money(left)} still to pay · ${money(r2(pay - left))} left of this paycheck</div>` : ""}</div>`;
+  }).join("");
+  return pnSection("Coming up, by payday") + `<div class="tl">${out}</div>`;
+}
 function todayHero(){
   const sts = safeToSpend(), np = nextPayday(), ym = thisMonth(), {spent} = totals(ym);
   const avail = S.categories.reduce((a, c) => a + Math.max(0, catAvail(c, ym)), 0);
@@ -5437,7 +5456,7 @@ dashboard(){
   const cats = S.categories.map(c => ({c, s: byCat[c.id] || 0, a: catAvail(c, ym)})).filter(r => r.s > 0).sort((x, y) => y.s - x.s).slice(0, 5);
   const recent = [...monthTx(ym)].filter(x => !x.hidden).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 6);
   return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + (cameFromV1 && !S.v2Welcomed ? `<div class="banner"><span><b>Welcome to Rampart.</b> Your data from the earlier version in this browser was copied over. The earlier version is untouched.</span><button class="btn small" data-act="v2Welcomed">Got it</button></div>` : "") + whatsNewBanner() + safetyBanners() + payTypeCard()
-  + quickBarHTML() + todayHero() + `
+  + quickBarHTML() + todayHero() + homeTimeline() + `
   <div class="t-grid">
     ${forecastCard()}
     <div class="card t-needs"><h2>Needs you <span class="muted small-h">${ny.length ? ny.length + (ny.length === 1 ? " thing" : " things") : ""}</span></h2>
