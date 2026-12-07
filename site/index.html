@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-FAXTwXs29s3PsYxz13nHEtD4NX7B6XrUvmhcRvY2Vb8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="c7b90082ded3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jVScVSYnEFrg0t/FaJ4KhEWCFRRRA/ljmh3jrXbjL2U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="6f90be222628">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2058,6 +2058,25 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
   .as-list.subtiles .bar{display:none}
   .as-list.subtiles .c-act .btn{height:30px}
 }
+
+/* ---- Bills timeline (1.5.1 test): bills in date order, split by payday ---- */
+.tl{display:flex;flex-direction:column;gap:18px}
+.tl-head{display:flex;align-items:center;gap:12px;margin:0 2px 10px}
+.tl-dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pill-paid-bg);color:var(--pill-paid);flex:0 0 auto}
+.tl-dot svg{width:19px;height:19px}
+.tl-dot.muted{background:var(--panel-2);color:var(--muted)}
+.tl-h{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.tl-h b{font-size:17px;letter-spacing:-.015em}
+.tl-h small{font-size:13px;color:var(--muted)}
+.tl-in{font-size:17px;font-weight:700;color:var(--good);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-head.past .tl-dot{background:var(--panel-2);color:var(--muted)} .tl-head.past .tl-in{color:var(--muted)}
+.tl-foot{margin:8px 4px 0;font-size:13px;color:var(--muted);text-align:right}
+.tl-today{position:relative;display:flex;align-items:center;padding:6px 18px 6px 68px;font-size:12px;font-weight:700;color:var(--accent-text,var(--accent));letter-spacing:.02em}
+.tl-today::before{content:"";position:absolute;left:58px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--accent)}
+.tl-today::after{content:"";flex:1;height:1.5px;margin-left:10px;background:var(--accent);opacity:.55}
+.tl-list .tl-today + .btile::before{display:none}
+.tl-list > .btile:first-child::before{display:none}
+@media (max-width:760px){ .tl-today{padding-left:52px} .tl-today::before{left:42px} .tl-h b{font-size:16px} .tl-in{font-size:16px} }
 
 /* ---- Phone tidy-ups: Goals & debts ---- */
 @media (max-width:600px){
@@ -4881,9 +4900,10 @@ const chipMonth = ym => ym === thisMonth() ? "Now" : monthLabel(ym, {month: "sho
 let billsMode = (() => { try { return localStorage.getItem("rampart-bills-mode") === "calendar" ? "calendar" : "list"; } catch(e) { return "list"; } })();
 function setBillsMode(m){ billsMode = m === "calendar" ? "calendar" : "list"; try { localStorage.setItem("rampart-bills-mode", billsMode); } catch(e) {} }
 // 1.5.1 test: bills as cards or as an iPhone-style grouped list; the last one you picked is remembered.
-let billsStyle = (() => { try { return localStorage.getItem("rampart-bills-style") === "cards" ? "cards" : "list"; } catch(e) { return "list"; } })();
-const billsStyleSeg = () => `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Bills style">${[["list", "List"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${billsStyle === k}" class="${billsStyle === k ? "on" : ""}" data-act="billsStyle" data-id="${k}">${l}</button>`).join("")}</div>`;
-Object.assign(actions, { billsStyle(k){ billsStyle = k === "cards" ? "cards" : "list"; try { localStorage.setItem("rampart-bills-style", billsStyle); } catch(e) {} render(); } });
+const BSTYLES = ["timeline", "list", "cards"];
+let billsStyle = (() => { try { const v = localStorage.getItem("rampart-bills-style"); return BSTYLES.includes(v) ? v : "timeline"; } catch(e) { return "timeline"; } })();
+const billsStyleSeg = () => `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Bills style">${[["timeline", "Timeline"], ["list", "List"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${billsStyle === k}" class="${billsStyle === k ? "on" : ""}" data-act="billsStyle" data-id="${k}">${l}</button>`).join("")}</div>`;
+Object.assign(actions, { billsStyle(k){ billsStyle = BSTYLES.includes(k) ? k : "timeline"; try { localStorage.setItem("rampart-bills-style", billsStyle); } catch(e) {} render(); } });
 const billsSeg = () => view !== "bills" ? "" : `<div class="seg act-tabs bills-seg" role="tablist" aria-label="Bills view">${[["list", "List"], ["calendar", "Calendar"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${billsMode === k}" class="${billsMode === k ? "on" : ""}" data-act="billsMode" data-id="${k}">${l}</button>`).join("")}</div>`;
 Object.assign(actions, { billsMode(m){ setBillsMode(m); render(); } });
 function monthStrip(figure){
@@ -5043,7 +5063,27 @@ bills(){
   const addTile = `<button type="button" class="btile bt-add" data-act="addBill"><span class="bt-plus">+</span><span>Add bill</span></button>`;
   let addUsed = false;
   const grp = (label, list, fn, note, add) => { if (!list.length) return ""; const withAdd = add && !addUsed; if (withAdd) addUsed = true;
-    return pnSection(`${label} <span class="muted">· ${list.length}${note ? ` · ${note}` : ""}</span>`) + `<div class="btiles ${billsStyle === "list" ? "as-list" : ""}">${list.map(fn).join("")}${withAdd ? addTile : ""}</div>`; };
+    return pnSection(`${label} <span class="muted">· ${list.length}${note ? ` · ${note}` : ""}</span>`) + `<div class="btiles ${billsStyle !== "cards" ? "as-list" : ""}">${list.map(fn).join("")}${withAdd ? addTile : ""}</div>`; };
+  // Timeline: the month's bills in date order, split by payday, so each paycheck shows what it has to cover.
+  const timeline = () => {
+    const items = [...occ.map(b => ({d: dueOf(b), paid: !!b.paid[month], amt: billOb(b, month).amount, html: row(b)})), ...others.map(o => ({d: o.date, paid: !!o.paid, amt: o.amount, html: otherRow(o)}))].sort((x, y) => x.d.localeCompare(y.d));
+    const pds = S.pay ? paydaysIn(month) : [], segs = [{pd: null, items: []}, ...pds.map(pd => ({pd, items: []}))];
+    items.forEach(it => { let k = 0; pds.forEach((pd, i) => { if (it.d >= pd) k = i + 1; }); segs[k].items.push(it); });
+    const isNow = month === thisMonth(), todayRow = `<div class="tl-today" role="presentation"><span>Today · ${shortDate(t)}</span></div>`;
+    let todayDone = !isNow;
+    const out = segs.map((g, i) => {
+      if (!g.pd && !g.items.length) return "";
+      const open = g.items.filter(x => !x.paid), left = r2(open.reduce((a, x) => a + x.amt, 0)), next = pds[i] || null;
+      const head = g.pd ? `<div class="tl-head ${g.pd <= t ? "past" : ""}"><span class="tl-dot">${icon("cash")}</span><div class="tl-h"><b>Payday · ${longDate(g.pd)}</b><small>${g.items.length ? `Covers ${g.items.length} bill${g.items.length === 1 ? "" : "s"}${next ? ` until ${shortDate(next)}` : " to the end of the month"}` : "No bills before the next payday"}</small></div><span class="tl-in">+${money(paycheckAmount(g.pd))}</span></div>`
+        : `<div class="tl-head first"><span class="tl-dot muted">${icon("wallet")}</span><div class="tl-h"><b>${pds.length ? "Before the first payday" : monthLabel(month)}</b><small>${pds.length ? "Paid from last month's money" : "Set up paychecks to see what each one covers"}</small></div></div>`;
+      let rows = "";
+      g.items.forEach(it => { if (!todayDone && it.d >= t) { rows += todayRow; todayDone = true; } rows += it.html; });
+      const lastSeg = i === segs.length - 1 || segs.slice(i + 1).every(x => !x.pd && !x.items.length);
+      if (!todayDone && (lastSeg || (pds[i] && pds[i] > t))) { rows += todayRow; todayDone = true; }
+      return `<div class="tl-seg">${head}${g.items.length || rows ? `<div class="btiles as-list tl-list">${rows}</div>` : ""}${g.items.length ? `<div class="tl-foot">${open.length ? `${money(left)} still to pay` : "✓ All paid"}${g.pd && open.length ? ` · ${money(r2(paycheckAmount(g.pd) - left))} left of this paycheck` : ""}</div>` : ""}</div>`;
+    }).join("");
+    return pnSection(`This month, by payday <span class="muted">· ${items.length} bills</span>`, `<button class="btn small" data-act="addBill">+ Add bill</button>`) + `<div class="tl">${out}</div>`;
+  };
   const status = F.late.length && month <= thisMonth() ? `<span class="pn-warn">⚠ ${F.late.length === 1 ? `${esc(F.late[0].name)} is past due` : `${F.late.length} bills are past due`}</span>`
     : F.near.length ? `<span class="pn-warn soft">${F.near.length} due in the next 7 days · ${money(F.nearAmt)}</span>`
     : F.obs.length && !F.open.length ? `<span class="pn-ok">✓ Every ${mName} bill is paid</span>` : F.open.length ? `<span class="pn-ok">✓ Nothing due this week</span>` : `<span class="pn-ok muted-ok">No bills this month</span>`;
@@ -5071,7 +5111,10 @@ bills(){
           ${psRow("ps-bills", "Later this month", F.laterAmt, F.later.length ? `${F.later.length} bill${F.later.length === 1 ? "" : "s"}` : "")}
         </div></div>` : ""}
     </div>
-    ${all.length || others.length ? `
+    ${all.length || others.length ? billsStyle === "timeline" ? timeline() + `
+      ${grp("Taken out of your paycheck", payroll, row)}
+      ${grp("Not due this month", notDue, row)}
+      ${grp("Paused", pausedL, pausedRow)}` : `
       ${grp("Still to pay", toPay, row, toPay.length ? sumOf(toPay) : "", true)}
       ${grp("Payment plans &amp; pay-later", others, otherRow, money(r2(others.reduce((s, o) => s + o.amount, 0))))}
       ${grp("Paid", paidL, row, sumOf(paidL), true)}
@@ -5103,7 +5146,7 @@ bills(){
       <div class="bt-fig"><span class="c-amt">${money(m)}<small>/mo</small></span><span class="c-due">${money(m * 12)}/yr</span></div>
       ${paused ? "" : `<div class="bar"><i class="acc" style="width:${subMonthly ? m / subMonthly * 100 : 0}%"></i></div>`}
       <div class="c-act"><div class="actions">${paused ? `<button class="btn small primary" data-act="resumeBill" data-id="${b.id}">Resume</button>` : `<button class="btn small" data-act="pauseBill" data-id="${b.id}">Pause</button>`}</div></div></div>`; };
-  html += subsAll.length ? `<div class="btiles subtiles ${billsStyle === "list" ? "as-list" : ""}">${subs.sort((x, y) => y.amount / freqN(y) - x.amount / freqN(x)).map(b => subTile(b)).join("")}${subsP.map(b => subTile(b, true)).join("")}</div>
+  html += subsAll.length ? `<div class="btiles subtiles ${billsStyle !== "cards" ? "as-list" : ""}">${subs.sort((x, y) => y.amount / freqN(y) - x.amount / freqN(x)).map(b => subTile(b)).join("")}${subsP.map(b => subTile(b, true)).join("")}</div>
     <p class="note sub-note">Bills in the Subscriptions category, or marked “This is a subscription,” show up here.${subs.length ? ` Anything you'd cancel to save ${money(subMonthly * 12)} a year?` : ""}</p>`
     : `<div class="card"><div class="empty">No subscriptions tracked. When adding a bill, tick “This is a subscription” (or use the Subscriptions category).</div></div>`;
   return html + bnplSection();
