@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-InDS4lOjxZw6+eZLvzTLWEdv+Y7T6hXbgn5y/aeSFfM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="9b0b8210ca9c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3k5AXFnOc3Y0EqAeJQ/o+u62ma280fVU6Pu352QsCt4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="cf896e9e106c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2056,6 +2056,14 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .tl-list .tl-today + .btile::before{display:none}
 .tl-list > .btile:first-child::before{display:none}
 @media (max-width:760px){ .tl-today{padding-left:52px} .tl-today::before{left:42px} .tl-h b{font-size:16px} .tl-in{font-size:16px} }
+
+/* Paychecks (1.5.1 test): each paycheck's bills as the same slim rows used on Home and Bills */
+.bp-card .bp-in{font-size:15px}
+.bp-list{margin-top:6px}
+.bp-card .bp-row.bp-left{display:flex;justify-content:space-between;align-items:baseline;text-align:left;margin-top:12px;padding:12px 4px 0;border-top:1px solid var(--line);font-size:14px}
+.bp-card .bp-left span{color:var(--muted)} .bp-card .bp-left b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.bp-list .btile .c-name b{font-size:15px}
+.bp-list .bt-sub a.bp-move{color:var(--accent-text,var(--accent));font-weight:600}
 
 /* ---- Phone tidy-ups: Goals & debts ---- */
 @media (max-width:600px){
@@ -8337,7 +8345,8 @@ function labByPay(){
       ${!logged && hoursOn() && !isDefaultHours(plannedHours(p.start)) ? (() => { const h = plannedHours(p.start); return `<p class="note small" style="margin:0 0 6px">Planned: ${+h.reg || 0} regular${+h.ot ? ` + ${+h.ot} overtime` : ""}${+h.hol ? ` + ${+h.hol} holiday` : ""} hrs${h.note ? ` · ${esc(h.note)}` : ""}</p>`; })() : ""}
       ${logged && logged.hours && !isSalary() ? `<p class="note small" style="margin:0 0 6px">${hoursText(logged.hours)}${logged.gross ? ` · ${money(logged.gross)} before deductions` : ""}</p>` : ""}
       <div class="bp-row bp-in"><span>Coming in${logged ? "" : " (expected)"}</span><b class="pos">+${money(pay)}</b></div>
-      ${obs.length ? obs.map(o => `<div class="bp-row ${o.paid ? "paid" : ""}"><span>${billBadge(o.kind === "bill" && o.ref ? o.ref : {name: o.name})}${esc(o.name)} <em class="${isCur && o.date < p.start && !o.paid ? "late" : ""}">${isCur && o.date < p.start && !o.paid ? "past due" : shortDate(o.date)}${o.paid ? " · paid" : ""}</em>${!past && !o.paid && !o.shared && (o.kind === "bill" || o.kind === "plan") ? ` <a href="#" class="bp-move" data-act="payMove" data-id="${esc(o.key)}">${o.moved ? "Moved here · change" : "Move"}</a>` : ""}</span><b>−${money(o.amount)}</b></div>`).join("") : `<div class="bp-row"><span class="muted">No bills due</span><b></b></div>`}${moved ? `<div class="bp-row"><span class="muted small">${moved} unpaid bill${moved === 1 ? "" : "s"} carried to the ${curP ? shortDate(curP.start) : "current"} paycheck</span><b></b></div>` : ""}
+      ${obs.length ? `<div class="btiles as-list tl-list bp-list">${obs.map(o => { const late = isCur && o.date < p.start && !o.paid, st = o.paid ? "paid" : late ? "late" : "";
+        return `<div class="btile srow ${o.paid ? "paidrow" : ""}" data-tone="${st}"><div class="bt-top"><span class="cat-ico">${icon(iconFor(o.name, o.kind === "bill" && o.ref ? catName(o.ref.catId) : ""))}</span><div class="c-name"><b>${esc(o.name)}</b><span class="bt-sub">${late ? "Past due" : shortDate(o.date)}${o.paid ? " · paid" : ""}${!past && !o.paid && !o.shared && (o.kind === "bill" || o.kind === "plan") ? ` · <a href="#" class="bp-move" data-act="payMove" data-id="${esc(o.key)}">${o.moved ? "Moved here · change" : "Move"}</a>` : ""}</span></div></div><div class="bt-fig"><span class="c-amt">−${money(o.amount)}</span></div></div>`; }).join("")}</div>` : `<div class="tl-foot" style="text-align:left">No bills due</div>`}${moved ? `<div class="tl-foot" style="text-align:left">${moved} unpaid bill${moved === 1 ? "" : "s"} carried to the ${curP ? shortDate(curP.start) : "current"} paycheck</div>` : ""}
       <div class="bp-row bp-left"><span>Left</span><b class="${left < 0 ? "neg" : ""}">${money(left)}</b></div></div>`; }).join("") +
     `<p style="text-align:center;margin:14px 0 0"><a href="#" data-act="labByPayMore">${byPayAll ? "Show fewer" : "Show more paychecks"}</a></p>`;
 }
