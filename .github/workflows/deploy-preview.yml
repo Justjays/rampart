@@ -1,0 +1,26 @@
+# Publishes work-in-progress branches (claude/**) to a separate test link on Cloudflare Pages:
+# https://test.rampart-mgy.pages.dev. The live site is not touched.
+name: Deploy test preview
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["site/**", ".github/workflows/deploy-preview.yml"]
+  workflow_dispatch:
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the app's security stamp is current
+        run: python3 tools/build.py --check
+      - name: Deploy to the test link
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=rampart --branch=test --commit-dirty=true
