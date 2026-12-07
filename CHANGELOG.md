@@ -2,6 +2,22 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5 — Dec 7, 2026
+*Six Labs tools join the app*
+
+### New
+- **Quick-add favorites are on Today for everyone.** One-tap buttons under Quick add for the places you buy from most. A tap fills the box; press Enter to save.
+- **Check all accounts** (Today, next to Update balance, and Settings → Accounts → Update balances): type every account balance in one place and see what's different from Rampart's numbers.
+- **Something looks off** (Reports): possible duplicate charges, places you've never used before, and regular charges that went up in price.
+- **Days of cushion** (Reports): how many days your checking, and your savings, would last at your usual spending, and whether that reaches payday.
+- **Cost to be me** (Reports): what a month of your life costs, in dollars and in hours of work or paychecks.
+- **Year-to-date pay** (Plan → Paychecks): take-home, pay before deductions, deductions and hours so far this year, month by month.
+
+### Changed
+- **Labs is smaller.** The six tools above moved into the app. Steadier deductions, Split a purchase, Swipe review and Bills, cleaned up are put away for now. Anything you entered in them is kept in your save file.
+- Labs now has Was I paid right?, Pick up a shift?, What would it take?, Tax estimator, Paystub details, Money coming back and Lean-paycheck plan.
+- If you had Steadier deductions turned on, paycheck estimates go back to the average of your last 4 paychecks.
+
 ## 1.4 — Dec 7, 2026
 *A new icon, pay-later limits, a Security page and a full polish*
 

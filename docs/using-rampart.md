@@ -15,8 +15,8 @@ Tap your initial in the top corner to open **your menu**: profiles, your save fi
 
 Your money at a glance:
 
-- **In checking:** your checking balance and the bills due before your next payday. Tap **Update balance** whenever you check your bank app.
-- **Quick add:** type something like `kroger 54.20` or `paycheck 1650` and press Enter.
+- **In checking:** your checking balance and the bills due before your next payday. Tap **Update balance** whenever you check your bank app. With more than one account, **Check all accounts** lets you type every balance in one place.
+- **Quick add:** type something like `kroger 54.20` or `paycheck 1650` and press Enter. The buttons under it are your favorites, the places you buy from most: tap one to fill the box.
 - **Next payday**, **Spent this month** and **Bills left this month**.
 - **Next 60 days:** a chart of where your checking balance is headed, with the lowest point marked. **Can I afford it?** shows what a purchase would do to it.
 - **Needs you:** things worth a look, like new bank transactions to review or a bill that's past due.
@@ -50,6 +50,7 @@ Each paycheck in one simple list: what's coming in, the bills it has to cover, a
   - **Salary:** just enter what reached your bank.
 - **Change hours** (hourly) or **Extra or less pay** (salary) plans a single upcoming paycheck, like a bonus or unpaid time off.
 - **Due date balancer**, at the bottom, shows how your bills land between paychecks and which due date to move to even things out.
+- **Year-to-date pay**, below that: take-home, pay before deductions, deductions, and overtime and holiday hours so far this year, month by month.
 
 ## Progress
 
@@ -68,7 +69,7 @@ What you own minus what you owe. Balances from your accounts fill in automatical
 ### Reports
 <p align="center"><img src="images/reports-phone.png" width="260" alt="Reports"></p>
 
-How this month compares with last month, spending by category, and a **Money health checkup**: a monthly report card on your emergency fund, debt, savings, bills on time, paychecks and how fresh your balances are.
+How this month compares with last month, spending by category, **Something looks off** (possible duplicate charges, places you've never used before, and regular charges that went up in price), **Days of cushion** (how many days your checking and savings would last at your usual spending), **Cost to be me** (what a month of your life costs, in dollars and in hours of work or paychecks), and a **Money health checkup**: a monthly report card on your emergency fund, debt, savings, bills on time, paychecks and how fresh your balances are.
 
 ### Year in review
 Your year in money: what you earned, spent and kept, your top categories and places, and your biggest purchase.
@@ -86,23 +87,13 @@ Current Labs tools:
 - **Pick up a shift?** (hourly): what an extra shift really brings home, and what it could cover.
 - **What would it take?** How many overtime hours, extra shifts or paychecks it would take to reach a goal or pay off a debt. On salary it answers in paychecks.
 - **Tax estimator:** this year's federal and state income tax, and whether you're on track for a refund or a bill.
-- **Year-to-date pay:** take-home, pay before deductions, deductions, and overtime and holiday hours so far this year.
 - **Paystub details:** enter the lines from your paystub to see where your pay goes.
-- **Steadier deductions** (hourly): learns your deductions from typical paychecks only, so one short paycheck doesn't throw off your estimates. It only changes your estimates if you tick the box under **Use it for your estimates**.
 
 **Bills and spending**
-- **Split a purchase:** split one purchase across several categories.
-- **Swipe review:** sort recent purchases one at a time into Needs, Wants or Savings & debt, and see your split next to the 50/30/20 rule. On a phone, swipe right for Need or left for Want.
-- **Something looks off:** possible duplicate charges, places you've never used before, and regular charges that went up in price (with what that costs you a year).
 - **Money coming back:** refunds, returns, reimbursements and money people owe you, so nothing slips through.
 
 **Planning**
-- **Cost to be me:** what a month of your life costs, in dollars and in hours of work (or paychecks on salary).
-- **Days of cushion:** how many days your checking, and your savings, would last at your usual spending, and whether that reaches payday.
-- **Balance check-in:** update every account balance in one place and see what's different from Rampart's numbers.
 - **Lean-paycheck plan:** plan your bills against your lowest likely paycheck (your "floor"), see which upcoming paychecks would come up short, and give money above the floor a job.
-
-**Testing:** new looks being tried out, like **Bills, cleaned up**.
 
 Tools marked *hourly* are hidden when you're set to Salary. They come back if you switch.
 
