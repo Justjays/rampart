@@ -2,6 +2,13 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.7.1 — Dec 8, 2026
+*A proper header on Home*
+
+### Changed
+- **On a computer, Home opens with the Rampart logo,** large, with the name and today's date beside your buttons. Life's Today page gets the same header with the orange Life logo.
+- The sidebar keeps just the small logo tile at the top. Phones are unchanged.
+
 ## 1.7 — Dec 8, 2026
 *Life joins Rampart*
 
