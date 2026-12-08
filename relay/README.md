@@ -48,9 +48,9 @@ That's it. From now on, changes on either device show up on the other within a f
 
 The same relay can send bill reminders to your phone. There's nothing extra to set up: it makes its own signing key the first time a device turns notifications on.
 
-In Rampart, go to **Settings → App & display → Reminders → Phone notifications**, check the relay address, and tap **Turn on notifications**, then **Send a test**. On iPhone this only works in the Home Screen app (iOS 16.4 or later).
+In Rampart, open **More → Phone notifications**, check the relay address, and tap **Turn on notifications**, then **Send a test**. On iPhone this only works in the Home Screen app (iOS 16.4 or later).
 
-What the relay keeps for each device: its push sign-up from Apple or your browser, and a list of times with a count ("2 bills, tomorrow"). No bill names or amounts. Each device counts toward `MAX_BOXES` separately from sync mailboxes.
+What the relay keeps for each device: its push sign-up from Apple or your browser, and a list of times with a count ("2 bills, tomorrow"). If you choose to see bill names and amounts, that wording is locked on your phone with a key that never leaves it; the relay stores and forwards it but can't read it. Each device counts toward `MAX_BOXES` separately from sync mailboxes.
 
 ## Optional: use your own domain
 

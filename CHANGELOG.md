@@ -2,6 +2,15 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6.1 — Dec 8, 2026
+*Reminders, your way*
+
+### New
+- **Bill names and amounts in notifications.** Like "Electric $142.00 is due tomorrow." They're locked on your phone with a key that never leaves it, so your relay passes them along without being able to read them. Prefer less? Pick Bill names only, or Just how many.
+- **Pick the time.** Remind me at any hour from 6 AM to 10 PM.
+- **Pick when.** 3 days before, the day before, on the day, and the day after if a bill still isn't marked paid. Bills in a grace period don't get the past-due one.
+- **Preview my next reminder** sends your next real reminder right now, worded exactly as it will be.
+
 ## 1.6 — Dec 8, 2026
 *Bill reminders on your phone*
 

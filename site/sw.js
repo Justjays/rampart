@@ -1,8 +1,8 @@
 // Rampart offline support: keeps a copy of the app so it opens without internet.
-const CACHE = "rampart-1-6";
+const CACHE = "rampart-1-6-1";
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "rampart-push").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
@@ -13,10 +13,21 @@ self.addEventListener("fetch", e => {
   e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; })
     .catch(() => caches.match(key).then(r => r || caches.match("./"))));
 });
-// Phone notifications: bill reminders sent by your relay ("A bill is due tomorrow"). Tapping one opens Rampart.
+// Phone notifications: bill reminders sent by your relay. If the app chose names and amounts, the wording arrives locked
+// with this device's own key (kept in the "rampart-push" cache), and is unlocked here. Otherwise, or if that fails,
+// the relay's generic wording ("A bill is due tomorrow") shows.
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(x) {
+  try {
+    const r = await (await caches.open("rampart-push")).match(new URL("./__push-key", self.registration.scope).href); if (!r) return null;
+    const k = await crypto.subtle.importKey("raw", unb64(await r.text()), "AES-GCM", false, ["decrypt"]), u = unb64(x);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: u.slice(0, 12)}, k, u.slice(12)));
+  } catch(err) { return null; }
+}
 self.addEventListener("push", e => {
   let m = {}; try { m = e.data ? e.data.json() : {}; } catch(err) { m = {body: e.data ? e.data.text() : ""}; }
-  e.waitUntil(self.registration.showNotification(m.title || "Rampart", {body: m.body || "You have a bill coming up.", tag: m.tag || "bills", icon: "icon-192.png", badge: "icon-192.png", data: {url: "./"}}));
+  e.waitUntil((m.x ? unlock(m.x) : Promise.resolve(null)).then(text => self.registration.showNotification(m.title || "Rampart",
+    {body: text || m.body || "You have a bill coming up.", tag: m.tag || "bills", icon: "icon-192.png", badge: "icon-192.png", data: {url: "./"}})));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

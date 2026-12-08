@@ -10,11 +10,12 @@
 //
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
 //   GET  /v1/push-key       -> {"key": "..."}: the relay's public key, which the device needs to sign up for pushes
-//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "today"|"tomorrow", "n": <count>}]}
-//   POST /v1/push/<id>/test -> sends one test notification now (?in=<seconds> schedules it instead, up to 10 minutes)
+//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "3days"|"tomorrow"|"today"|"late", "n": <count>, "x"?: <locked wording>}]}
+//   POST /v1/push/<id>/test -> sends one test notification now (?in=<seconds> schedules it, up to 10 minutes; ?next=1 sends the next real reminder now)
 //   DELETE /v1/push/<id>    -> forgets this device
-// The relay only learns WHEN to ping and how many bills: never names or amounts. It wakes itself (a Durable Object alarm)
-// at the next reminder time and sends a generic "A bill is due tomorrow". The signing key is made on first use and kept here.
+// The relay only learns WHEN to ping and how many bills. If the device wants names and amounts shown, it sends that
+// wording locked ("x") with its own key, which the relay never has; the phone unlocks it when the push arrives.
+// It wakes itself (a Durable Object alarm) at the next reminder time; the readable fallback is "A bill is due tomorrow". The signing key is made on first use and kept here.
 //
 // Abuse limits: the relay holds at most MAX_BOXES mailboxes (set MAX_BOXES in wrangler.toml to change it), each at
 // most 20 MB, and only accepts locked Rampart copies. A stranger who finds the address can't read anything, and
@@ -134,10 +135,14 @@ async function sendPush(env, sub, msg) {
     Authorization: `vapid t=${head}.${claims}.${sig}, k=${pub}`, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "normal" } });
   return r.status;
 }
+const KINDS = ["3days", "tomorrow", "today", "late"];
+// What the relay sends. "x" is the full wording, locked by the device with a key the relay never sees; the phone unlocks it.
+const msgFor = r => ({ title: "Rampart", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}) });
 const words = r => {
   const n = Math.max(1, Math.min(99, Number(r.n) || 1));
   if (r.t === "test") return "Scheduled test: bill reminders are working.";
-  return r.t === "today" ? (n === 1 ? "A bill is due today." : `${n} bills are due today.`) : (n === 1 ? "A bill is due tomorrow." : `${n} bills are due tomorrow.`);
+  const when = { today: "due today", tomorrow: "due tomorrow", "3days": "due in 3 days", late: "past due" }[r.t] || "due soon";
+  return n === 1 ? `A bill is ${when}.` : `${n} bills are ${when}.`;
 };
 
 export class Push {
@@ -154,7 +159,8 @@ export class Push {
       let host = ""; try { const u = new URL(sub.endpoint); host = u.protocol === "https:" ? u.hostname : ""; } catch (e) {}
       if (!PUSH_HOSTS.test(host) || !sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string") return reply({ error: "subscription" }, 400);
       const now = Date.now(), list = (Array.isArray(body.reminders) ? body.reminders : [])
-        .map(r => ({ at: Number(r.at), t: r.t === "today" ? "today" : "tomorrow", n: Math.max(1, Math.min(99, Number(r.n) || 1)) }))
+        .map(r => ({ at: Number(r.at), t: KINDS.includes(r.t) ? r.t : "tomorrow", n: Math.max(1, Math.min(99, Number(r.n) || 1)),
+          ...(typeof r.x === "string" && r.x.length <= 1500 && /^[A-Za-z0-9+/=]+$/.test(r.x) ? { x: r.x } : {}) }))
         .filter(r => r.at > now - 60e3 && r.at < now + 400 * 864e5).sort((a, b) => a.at - b.at).slice(0, 120);
       for (const r of (meta && meta.list || [])) if (r.t === "test" && r.at > now) list.push(r);   // keep a pending scheduled test
       list.sort((a, b) => a.at - b.at);
@@ -172,7 +178,12 @@ export class Push {
         await s.put("meta", meta); await s.setAlarm(meta.list[0].at);
         return reply({ ok: true, at });
       }
-      const st = await sendPush(this.env, meta.sub, { title: "Rampart", body: "Notifications are on. Bill reminders will show up like this.", tag: "test" });
+      let msg = { title: "Rampart", body: "Notifications are on. Bill reminders will show up like this.", tag: "test" };
+      if (url.searchParams.get("next")) {   // preview: the next real reminder, sent now, worded exactly as it will be
+        const nx = meta.list.find(r => r.t !== "test"); if (!nx) return reply({ error: "none" }, 404);
+        msg = msgFor(nx);
+      }
+      const st = await sendPush(this.env, meta.sub, msg);
       if (st === 404 || st === 410) { await this.forget(id); return reply({ error: "gone" }, 410); }
       return st >= 200 && st < 300 ? reply({ ok: true }) : reply({ error: "push", status: st }, 502);
     }
@@ -185,7 +196,7 @@ export class Push {
     const now = Date.now(), due = meta.list.filter(r => r.at <= now + 30e3), rest = meta.list.filter(r => r.at > now + 30e3);
     const last = due[due.length - 1];   // if several piled up (phone off, relay asleep), send only the newest one
     if (last && now - last.at < 12 * 3600e3) {
-      const st = await sendPush(this.env, meta.sub, { title: "Rampart", body: words(last), tag: "bills" });
+      const st = await sendPush(this.env, meta.sub, msgFor(last));
       if (st === 404 || st === 410) { await this.forget(meta.id || ""); return; }
     }
     meta.list = rest; await s.put("meta", meta);
