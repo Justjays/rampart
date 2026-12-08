@@ -1,6 +1,6 @@
 # Rebuilds site/foods-usda.json (the food list Life searches) from the USDA's FoodData Central.
 # Run it by hand from the Actions tab, or by pushing a change to tools/usda/ on a claude/** branch.
-# It uploads the new file as an artifact to review and commit; it never changes the site by itself.
+# It commits the new file to the same branch (never to main), so it can be checked on the test link first.
 name: Build USDA food data
 on:
   workflow_dispatch:
@@ -11,12 +11,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
+      - if: github.ref_name == 'main'
+        run: echo "Run this on a claude/** branch, not main" && exit 1
       - run: python3 tools/usda/build_foods.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: foods-usda
-          path: site/foods-usda.json
-          retention-days: 7
+      - name: Commit the new file to this branch
+        run: |
+          if git diff --quiet -- site/foods-usda.json && git ls-files --error-unmatch site/foods-usda.json >/dev/null 2>&1; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/foods-usda.json
+          git commit -m "Food data: rebuild from USDA FoodData Central"
+          git push origin HEAD:${GITHUB_REF_NAME}
