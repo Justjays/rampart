@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C1JiYo+FNidy7ZHbo2gmQstceWjbw9pasAKaBxUZf5I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="1adecb372070">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6v4lI5DB097u3OEZMcC0nIcSjnvA9OqQ/DNg5E+0HMw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="051e9385a4ac">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -500,6 +500,7 @@ code.rtext{text-transform:uppercase;font:600 12.5px/1 ui-monospace,SFMono-Regula
 .nwtbl tr.nwgroup:first-child td{padding-top:4px}
 .acctname{color:var(--ink);font-weight:600}
 .nwval{width:150px}
+.nw-hero{padding:22px 24px} .nw-hero .label{font-size:13px;color:var(--muted)} .nw-big{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px} .nw-big.neg{color:var(--bad)} .nw-sub{color:var(--muted);font-size:14px;margin-top:4px} .nw-bar{margin-top:18px;height:10px;border-radius:999px;overflow:hidden;display:flex} .nw-bar i{display:block;height:100%} .nw-legend{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap} .nw-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px} .nw-legend .ps-free{background:var(--pos,#4ADE80)} .nw-legend .ps-bills{background:var(--faint)} .nw-legend b{color:var(--ink);font-weight:600;margin-left:4px} .nw-list{display:flex;flex-direction:column;gap:8px}
 @media (max-width:600px){ .nwval{width:120px} }
 .debts-grid .debtcard{grid-column:1/-1}
 .dg-name{font-size:17px !important}
@@ -3294,26 +3295,39 @@ goals(){
 
 networth(){
   const debtsTotal = r2(S.goals.filter(g => g.type === "debt").reduce((a, g) => a + g.current, 0));
-  const snaps = [...S.snapshots].sort((a, b) => a.date.localeCompare(b.date)), last = snaps.at(-1), prev = snaps.at(-2);
+  const snaps = [...S.snapshots].sort((a, b) => a.date.localeCompare(b.date)), last = snaps.at(-1);
   const lastVal = id => last && last.vals[id] !== undefined ? last.vals[id] : null;
   const live = liveNW(), has = last || live.tr.rows.length || debtsTotal, before = snaps.filter(x => x.date < todayISO() && (x.withAccts || !live.tr.rows.length)).at(-1);
-  let html = `<div class="grid g4">
-    <div class="card stat hero"><div class="label">Net worth</div><div class="val ${has && live.net < 0 ? "neg" : ""}">${has ? money(live.net) : "—"}</div><div class="sub">${has ? "today" : "update balances to start"}</div></div>
-    <div class="card stat"><div class="label">Assets</div><div class="val pos">${has ? money(live.assets) : "—"}</div><div class="sub">what you own</div></div>
-    <div class="card stat"><div class="label">Liabilities</div><div class="val">${has ? money(live.liab) : "—"}</div><div class="sub">what you owe</div></div>
-    <div class="card stat"><div class="label">Change</div><div class="val ${before ? (live.net - before.net < 0 ? "neg" : "pos") : ""}">${before ? (live.net - before.net >= 0 ? "+" : "") + money(live.net - before.net) : "—"}</div><div class="sub">${before ? "since " + shortDate(before.date) : "since last update"}</div></div></div>
-  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>What you own &amp; owe <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small primary" data-act="addAcct">+ Add item</button></span></h2>
-    ${S.accounts.length || debtsTotal || live.tr.rows.length ? `<table class="nwtbl"><tr><th>Item</th><th class="num">Value today</th><th></th></tr>
-      ${["asset", "liability"].map(kind => { const list = S.accounts.filter(a => a.kind === kind); return list.length ? `<tr class="nwgroup"><td colspan="3">${kind === "asset" ? "Own" : "Owe"}</td></tr>` + list.map(a => `<tr><td><a href="#" data-act="editAcct" data-id="${a.id}" class="acctname">${esc(a.name)}</a></td>
-        <td class="num"><input class="inline-input nwval" data-acct="${a.id}" inputmode="decimal" value="${lastVal(a.id) === null ? "" : lastVal(a.id).toFixed(2)}" placeholder="Enter value" aria-label="Value of ${esc(a.name)}"></td>
-        <td class="num"><button class="btn small ghost" data-act="delAcct" data-id="${a.id}" title="Remove" style="min-width:0">✕</button></td></tr>`).join("") : ""; }).join("")}
-      ${live.tr.rows.map(r => `<tr><td>${esc(r.name)} <span class="arrnote">${r.kind === "asset" ? "own" : "owe"} · from Activity, updates automatically</span></td><td class="num">${money(r.v)}</td><td></td></tr>`).join("")}
-      ${debtsTotal ? `<tr><td>Debts from Goals page <span class="arrnote">updates automatically</span></td><td class="num">${money(debtsTotal)}</td><td></td></tr>` : ""}</table>
-      <p class="note" style="margin:12px 0 0">Type a value and press Enter (or tap away) — it's saved for today${S.accounts.length ? `. <a href="#" data-act="updateBal">Record values for another date</a>` : ""}.</p>`
-    : `<div class="empty">Add the things you own (checking, savings, your car's value) and anything you owe that isn't on the Goals page — with what each is worth today.<br><br><button class="btn primary" data-act="addAcct">+ Add your first item</button></div>`}</div>
-  <div class="card"><h2>Net worth over time</h2>${lineChart(snaps.map(s => ({d: s.date, v: s.net})))}</div></div>`;
-  if (snaps.length) html += `<div class="card" style="margin-top:16px"><h2>History</h2><table><tr><th>Date</th><th class="num">Assets</th><th class="num">Liabilities</th><th class="num">Net worth</th><th></th></tr>
-    ${[...snaps].reverse().map(s => `<tr><td class="nw">${shortDate(s.date)}</td><td class="num">${money(s.assets)}</td><td class="num">${money(s.liab)}</td><td class="num"><b>${money(s.net)}</b></td><td class="num"><button class="btn small ghost" data-act="delSnap" data-id="${s.date}">✕</button></td></tr>`).join("")}</table></div>`;
+  const chg = before ? r2(live.net - before.net) : null;
+  const share = live.assets + live.liab > 0 ? live.assets / (live.assets + live.liab) * 100 : 100;
+  const owned = S.accounts.filter(a => a.kind === "asset"), owed = S.accounts.filter(a => a.kind !== "asset");
+  const acctRow = a => { const v = lastVal(a.id); return `<details class="drow">
+      <summary><div class="d-name"><b>${esc(a.name)}</b><span class="d-meta">${a.kind === "asset" ? "Own" : "Owe"} · ${v === null ? "no value yet" : "value today"}</span></div><div class="d-amt">${v === null ? "—" : money(v)}</div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Value today</span><input class="inline-input nwval" data-acct="${a.id}" inputmode="decimal" value="${v === null ? "" : v.toFixed(2)}" placeholder="Enter value" aria-label="Value of ${esc(a.name)}"></div><div><span>Counts as</span>${a.kind === "asset" ? "Something you own" : "Something you owe"}</div></div>
+        <div class="d-acts"><button class="btn small" data-act="editAcct" data-id="${a.id}">Edit</button><button class="btn small ghost" data-act="delAcct" data-id="${a.id}">Remove</button></div></div></details>`; };
+  const autoRow = r => `<details class="drow"><summary><div class="d-name"><b>${esc(r.name)}</b><span class="d-meta">${r.kind === "asset" ? "Own" : "Owe"} · from Activity, updates automatically</span></div><div class="d-amt">${money(r.v)}</div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Source</span>Your account balance on the Activity page</div></div></div></details>`;
+  const debtRow = `<details class="drow"><summary><div class="d-name"><b>Debts from Goals page</b><span class="d-meta">Owe · updates automatically</span></div><div class="d-amt">${money(debtsTotal)}</div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Source</span>Your debts on Goals &amp; debts</div></div></div></details>`;
+  const histRow = s => `<details class="drow"><summary><div class="d-name"><b>${shortDate(s.date)}</b><span class="d-meta">Own ${money(s.assets)} · Owe ${money(s.liab)}</span></div><div class="d-amt">${money(s.net)}</div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Own</span>${money(s.assets)}</div><div><span>Owe</span>${money(s.liab)}</div><div><span>Net worth</span>${money(s.net)}</div></div>
+        <div class="d-acts"><button class="btn small ghost" data-act="delSnap" data-id="${s.date}">Delete this update</button></div></div></details>`;
+  const hasItems = S.accounts.length || debtsTotal || live.tr.rows.length;
+  let html = `<div class="card nw-hero">
+      <div class="label">Net worth today</div>
+      <div class="nw-big ${has && live.net < 0 ? "neg" : ""}">${has ? money(live.net) : "—"}</div>
+      <div class="nw-sub">${has ? (chg === null ? "No earlier update to compare yet" : `${chg >= 0 ? "+" : ""}${money(chg)} since ${shortDate(before.date)}`) : "Update balances to start"}</div>
+      ${has ? `<div class="ps-bar nw-bar"><i class="ps-free" style="width:${share}%"></i><i class="ps-bills" style="width:${100 - share}%"></i></div>
+      <div class="nw-legend"><span><i class="ps-free"></i>Own <b>${money(live.assets)}</b></span><span><i class="ps-bills"></i>Owe <b>${money(live.liab)}</b></span></div>` : ""}
+    </div>
+    <div class="grid g2" style="margin-top:16px"><div class="card"><h2>What you own &amp; owe <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small primary" data-act="addAcct">+ Add item</button></span></h2>
+    ${hasItems ? `
+      ${owned.length || live.tr.rows.some(r => r.kind === "asset") ? `<h3 class="pc-sub">Own</h3><div class="nw-list">${owned.map(acctRow).join("")}${live.tr.rows.filter(r => r.kind === "asset").map(autoRow).join("")}</div>` : ""}
+      ${owed.length || debtsTotal || live.tr.rows.some(r => r.kind === "liability") ? `<h3 class="pc-sub">Owe</h3><div class="nw-list">${owed.map(acctRow).join("")}${live.tr.rows.filter(r => r.kind === "liability").map(autoRow).join("")}${debtsTotal ? debtRow : ""}</div>` : ""}
+      <p class="note" style="margin:12px 0 0">Open an item and type its value. It's saved for today${S.accounts.length ? `. <a href="#" data-act="updateBal">Record values for another date</a>` : ""}.</p>`
+    : `<div class="empty">Add the things you own (checking, savings, your car's value) and anything you owe that isn't on the Goals page, with what each is worth today.<br><br><button class="btn primary" data-act="addAcct">+ Add your first item</button></div>`}</div>
+    <div class="card"><h2>Net worth over time</h2>${lineChart(snaps.map(s => ({d: s.date, v: s.net})))}</div></div>`;
+  if (snaps.length) html += `<div class="card" style="margin-top:16px"><h2>History</h2><div class="nw-list">${[...snaps].reverse().map(histRow).join("")}</div></div>`;
   return html;
 },
 
