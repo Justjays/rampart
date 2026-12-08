@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6.4 — Dec 8, 2026
+*A softer look*
+
+### Changed
+- **Comfortaa is the new default font** on the web and on iPhone. It's built into Rampart, so it works offline. If you already picked a font, you keep it. Switch any time under Settings → App & display → Font.
+
 ## 1.6.3 — Dec 8, 2026
 *A number on the icon*
 
