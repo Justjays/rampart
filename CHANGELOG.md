@@ -290,11 +290,13 @@ Life, Rampart's food, meals and habits section, keeps its own version numbers.
 ### Life 1.1 — Dec 8, 2026
 *Your body*
 
+- **Food and Meals are one page:** your food log on top, meal planning (dinners, recipes, grocery list) at the bottom of Food.
 - **Your body** on the Food page: body fat, waist to height, BMI and the healthy weight range for your height.
 - **Body fat from a tape measure:** neck and waist (plus hips for women), using the U.S. Navy method, usually within 3–4% of a lab scan. Shows fat and lean pounds. Measurements keep their dates.
 - **Your burn and goal:** daily and resting burn, pounds to your goal, your pace from the last 4 weeks of weigh-ins, and the date you'd reach your goal at that pace.
 - **Your burn, measured:** after about 3 weeks of logging and weighing in, Life works out your real burn from what you ate and how your weight moved.
 - **A heads-up if you're losing more than 1% of your weight a week.**
+- **Fixed:** the Food and money card in Life Labs could break apart when an amount started with $1.
 - **A more accurate target:** with body fat known, the calorie target starts from your lean mass (Katch-McArdle).
 
 ### Life 1.0 — Dec 8, 2026
