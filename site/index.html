@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6v4lI5DB097u3OEZMcC0nIcSjnvA9OqQ/DNg5E+0HMw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="051e9385a4ac">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6bvdg5xp+gWgcU9uKfbs2lbElaoUVcGEiB2yVvi241g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="5b456163060c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3343,11 +3343,21 @@ reports(){
   const chg = (c, p) => { const d = c - p; if (!d) return '<span class="muted">—</span>'; return `<span class="${d > 0 ? "neg" : "pos"}">${d > 0 ? "▲ +" : "▼ −"}${money(Math.abs(d))}${p ? ` (${Math.round(Math.abs(d) / p * 100)}%)` : ""}</span>`; };
   let summary = cur.spent || pre.spent ? `You spent <b>${money(cur.spent)}</b> in ${monthLabel(month, {month:"long"})}${pre.spent ? `, <b class="${diff > 0 ? "neg" : "pos"}">${money(Math.abs(diff))} ${diff > 0 ? "more" : "less"}</b> than ${monthLabel(prevM, {month:"long"})}` : ""}.` : "No spending recorded yet for this month.";
   if (ups[0] && pre.spent) summary += ` Biggest jump: <b>${esc(ups[0].name)}</b> (up ${money(ups[0].c - ups[0].p)}).`;
-  return `<div class="card" style="margin-bottom:16px"><div class="note" style="font-size:15px;color:var(--ink)">${summary}</div></div>
-  ${!rows.length && !top.length ? "" : `<div class="grid g2 rep-top"><div class="card"><h2>By category</h2>${rows.length ? `<div class="tbl-x"><table><tr><th>Category</th><th class="num">${monthLabel(month, {month:"short"})}</th><th class="num">${monthLabel(prevM, {month:"short"})}</th><th class="num">Change</th><th class="num">3-mo avg</th></tr>
-    ${rows.map(r => `<tr class="clickrow" data-act="catTx" data-id="${r.id}"><td><a href="#" class="catlink">${esc(r.name)}</a></td><td class="num"><b>${money(r.c)}</b></td><td class="num muted">${money(r.p)}</td><td class="num nw">${chg(r.c, r.p)}</td><td class="num muted">${money(r.a)}</td></tr>`).join("")}</table></div>` : `<div class="empty">Nothing to compare yet.</div>`}</div>
-  <div class="card"><h2>Top places this month</h2>${top.length ? top.map(p => `<div class="catrow"><div class="nw" style="overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div><div class="bar"><i class="acc" style="width:${p.total / topMax * 100}%"></i></div>
-    <div class="amt">${money(p.total)} <span class="muted">· ${p.n}×</span></div></div>`).join("") : `<div class="empty">No spending yet this month.</div>`}</div></div>`}
+  const catRow = r => { const d = r.c - r.p, pct = r.p ? ` (${Math.round(Math.abs(d) / r.p * 100)}%)` : "", max = Math.max(r.c, r.a, 1);
+    return `<details class="drow"><summary><div class="d-name"><b>${esc(r.name)}</b><span class="d-meta">${!d ? "Same as last month" : `${d > 0 ? "Up" : "Down"} ${money(Math.abs(d))}${pct} from last month`}</span></div><div class="d-amt">${money(r.c)}</div>
+      <div class="d-bar"><i class="${r.c > r.a ? "" : "acc"}" style="width:${r.c / max * 100}%"></i></div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>This month</span>${money(r.c)}</div><div><span>${monthLabel(prevM, {month: "long"})}</span>${money(r.p)}</div><div><span>3-month average</span>${money(r.a)}</div><div><span>Change</span>${d ? `${d > 0 ? "+" : "−"}${money(Math.abs(d))}` : "None"}</div></div>
+        <div class="d-acts"><button class="btn small primary" data-act="catTx" data-id="${r.id}">See transactions</button></div></div></details>`; };
+  const placeRow = p => `<details class="drow"><summary><div class="d-name"><b>${esc(p.name)}</b><span class="d-meta">${p.n} time${p.n === 1 ? "" : "s"} this month</span></div><div class="d-amt">${money(p.total)}</div>
+      <div class="d-bar"><i class="acc" style="width:${p.total / topMax * 100}%"></i></div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Total this month</span>${money(p.total)}</div><div><span>Average each time</span>${money(r2(p.total / p.n))}</div><div><span>Times</span>${p.n}</div></div></div></details>`;
+  return `<div class="card nw-hero">
+      <div class="label">Spent in ${monthLabel(month, {month: "long"})}</div>
+      <div class="nw-big">${money(cur.spent)}</div>
+      <div class="nw-sub">${summary}</div>
+    </div>
+  ${!rows.length && !top.length ? "" : `<div class="grid g2 rep-top" style="margin-top:16px"><div class="card"><h2>By category</h2>${rows.length ? `<div class="nw-list">${rows.map(catRow).join("")}</div>` : `<div class="empty">Nothing to compare yet.</div>`}</div>
+  <div class="card"><h2>Top places this month</h2>${top.length ? `<div class="nw-list">${top.map(placeRow).join("")}</div>` : `<div class="empty">No spending yet this month.</div>`}</div></div>`}
   <div class="card" style="margin-top:16px"><h2>Last 12 months ${legend}</h2>${trendHTML(12)}</div>
   ${!cur.spent ? "" : `<div style="margin-top:18px">${flowCard("month", `Money flow · ${monthLabel(month, {month: "long"})}`, monthFlow(month), "Where this month's income came from and where it went. Hover or tap a band for the amount.")}</div>`}
   <div class="grid g2" style="margin-top:18px">${insightsCard()}${noSpendCard()}</div>`;
