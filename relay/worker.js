@@ -11,7 +11,7 @@
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
 //   GET  /v1/push-key       -> {"key": "..."}: the relay's public key, which the device needs to sign up for pushes
 //   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "today"|"tomorrow", "n": <count>}]}
-//   POST /v1/push/<id>/test -> sends one test notification now
+//   POST /v1/push/<id>/test -> sends one test notification now (?in=<seconds> schedules it instead, up to 10 minutes)
 //   DELETE /v1/push/<id>    -> forgets this device
 // The relay only learns WHEN to ping and how many bills: never names or amounts. It wakes itself (a Durable Object alarm)
 // at the next reminder time and sends a generic "A bill is due tomorrow". The signing key is made on first use and kept here.
@@ -136,6 +136,7 @@ async function sendPush(env, sub, msg) {
 }
 const words = r => {
   const n = Math.max(1, Math.min(99, Number(r.n) || 1));
+  if (r.t === "test") return "Scheduled test: bill reminders are working.";
   return r.t === "today" ? (n === 1 ? "A bill is due today." : `${n} bills are due today.`) : (n === 1 ? "A bill is due tomorrow." : `${n} bills are due tomorrow.`);
 };
 
@@ -155,6 +156,8 @@ export class Push {
       const now = Date.now(), list = (Array.isArray(body.reminders) ? body.reminders : [])
         .map(r => ({ at: Number(r.at), t: r.t === "today" ? "today" : "tomorrow", n: Math.max(1, Math.min(99, Number(r.n) || 1)) }))
         .filter(r => r.at > now - 60e3 && r.at < now + 400 * 864e5).sort((a, b) => a.at - b.at).slice(0, 120);
+      for (const r of (meta && meta.list || [])) if (r.t === "test" && r.at > now) list.push(r);   // keep a pending scheduled test
+      list.sort((a, b) => a.at - b.at);
       if (!meta && !(await reg(this.env, "admit", id, "push")).ok) return reply({ error: "full" }, 507);
       await s.put("meta", { id, auth: hash, sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, list, at: now });
       if (list.length) await s.setAlarm(Math.max(list[0].at, now + 1000)); else await s.deleteAlarm();
@@ -162,6 +165,13 @@ export class Push {
     }
     if (req.method === "POST" && url.pathname.endsWith("/test")) {
       if (!meta) return reply({ error: "empty" }, 404);
+      const wait = Math.max(0, Math.min(600, Number(url.searchParams.get("in")) || 0));
+      if (wait) {   // a scheduled test goes through the same timer as real reminders
+        const at = Date.now() + wait * 1000;
+        meta.list = meta.list.filter(r => r.t !== "test").concat({ at, t: "test", n: 1 }).sort((a, b) => a.at - b.at);
+        await s.put("meta", meta); await s.setAlarm(meta.list[0].at);
+        return reply({ ok: true, at });
+      }
       const st = await sendPush(this.env, meta.sub, { title: "Rampart", body: "Notifications are on. Bill reminders will show up like this.", tag: "test" });
       if (st === 404 || st === 410) { await this.forget(id); return reply({ error: "gone" }, 410); }
       return st >= 200 && st < 300 ? reply({ ok: true }) : reply({ error: "push", status: st }, 502);
