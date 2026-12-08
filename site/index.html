@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rNP+ZSGn6+QcWZng3E6g8XxIXCE/b23SIpAU9KcV95s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="728fb3fe69b2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Pv9HYiMngGl4cdH8DNaBPcxRsPGW2KvMukL9jHagZVw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="e7c21052df85">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5622,7 +5622,7 @@ Object.assign(actions, {
 });
 // ================= END BUDGET LINES =================
 // ================= RAMPART 2: TODAY =================
-Object.assign(TITLES, {dashboard: "Today"});
+Object.assign(TITLES, {dashboard: "Home"});
 function needsYou(){
   const out = [], t = todayISO(), ym = thisMonth();
   if (checkinDue() && (S.transactions.length || S.bills.length)) out.push({tone: "info", text: "Weekly check-in", sub: S.lastCheckin ? `Last one was ${shortDate(S.lastCheckin)}. It takes about 5 minutes` : "A 5-minute walk through your week", act: `data-act="startCheckin"`, btn: "Start"});
@@ -9210,7 +9210,7 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 
 // ================= SIDEBAR (desktop) =================
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
-const SIDENAV = [[null, [["dashboard", "Today", "home"]]],
+const SIDENAV = [[null, [["dashboard", "Home", "home"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
   ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
