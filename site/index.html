@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xyjUlebsJaXPbqlp+VirWXJFaf+zYer049ZjjrBq6gk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="92d0bf76d1df">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Y018CH3QLqEuQuKKRba9j5PNuXQCj1Fwj1cqoBmbqFw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="66aceaf816f5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2346,6 +2346,67 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 :root[data-accent=welcome] .bar i.acc,:root[data-accent=welcome] .d-bar i.acc{background:#9DC3F0}
 :root[data-accent=welcome] .btn.primary{background:var(--accent);color:#0B1A13;box-shadow:0 8px 18px -12px rgba(127,211,168,.7)}
 :root[data-accent=welcome] .pos{color:#7FD3A8} :root[data-accent=welcome] .neg{color:#F0A59C}
+
+/* ---- 1.5.6 polish: Budget categories read at a glance ---- */
+.bc-drow > summary{grid-template-columns:minmax(0,1fr) max-content;row-gap:10px}
+.bc-drow > summary::after{top:36px}
+.bc-drow .d-name{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.bc-drow .d-name b{font-size:16.5px;line-height:1.25}
+.bc-st{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px 3px 8px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.5;background:var(--pill-bg);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-st::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.bc-st.ok{background:var(--pill-paid-bg);color:var(--pill-paid)}
+.bc-st.soon,.bc-st.full{background:var(--pill-soon-bg);color:var(--pill-soon)}
+.bc-st.late,.bc-st.over{background:var(--pill-over-bg);color:var(--pill-over)}
+.bc-st.quiet,.bc-st.none{background:var(--pill-bg);color:var(--muted)}
+.bc-amt{font-size:20px;line-height:1.2}
+.bc-amt small{margin-top:2px;font-size:12.5px;text-transform:none}
+.bc-amt.neg,.bc-amt.neg small{color:var(--bad)}
+.bc-drow .d-bar{height:8px}
+.bc-foot{grid-column:1 / -1;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;padding-right:22px;font-size:13.5px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.bc-foot span:last-child:not(:first-child){color:var(--faint);white-space:nowrap}
+.bc-foot .neg{color:var(--bad)}
+.bc-drow[data-tone=late] .d-name b{color:var(--pill-over)}
+@media (max-width:600px){ .bc-amt{font-size:18px} .bc-foot{font-size:13px} }
+/* Budget: bills in the month's plan say plainly when one is late or close */
+.bp-plan .nw-txr em.late{color:var(--bad);font-weight:600}
+.bp-plan .nw-txr em.soon{color:var(--warn);font-weight:600}
+.bp-plan .nw-txr.late > span,.bp-plan .nw-txr b.late{color:var(--bad)}
+.bp-plan .d-meta .late{color:var(--bad);font-weight:600}
+/* Bills: a late bill's name and amount are tinted, not just its badge */
+.btile[data-tone=late] .c-name > b,.btile[data-tone=late] .c-amt,.btile[data-tone=late] .c-due{color:var(--bad)}
+/* ---- 1.5.6 polish: alignment ---- */
+/* Month strip: every month fits on a computer; on a phone, three whole months show and the strip snaps to them */
+.pchip{box-sizing:border-box;min-width:0}
+@media (max-width:600px){ .pn-strip{scroll-snap-type:x mandatory;gap:6px} .pchip{flex:0 0 calc((100% - 12px) / 3);scroll-snap-align:center;padding:8px 10px} }
+/* Section headings start on the same line as the cards under them */
+.pn-title,.pn-section,.bc-sub{margin-left:0;margin-right:0}
+/* Stat tiles in a row: labels, numbers and notes each sit on one shared line, even when a label wraps */
+.grid > .card.stat:has(> :nth-child(3):last-child){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:4px;align-content:start}
+.grid > .card.stat:has(> :nth-child(3):last-child) > *{margin:0}
+.grid > .card.stat:has(> :nth-child(3):last-child) > .label{align-self:end}
+/* Month / Year style switches are as wide as their buttons on a computer, not the whole page */
+@media (min-width:601px){ #view > .seg.act-tabs,#view .card > .seg.act-tabs{width:max-content;max-width:100%} }
+/* Big hero numbers stay inside their card on a phone */
+@media (max-width:600px){ .nw-big{font-size:clamp(32px,10.5vw,58px)} }
+/* Account cards share one left edge */
+.acct-col > .acct-card,.acct-col > .acct-total{padding-left:22px;padding-right:22px}
+.acct-col > .acct-card.checking{padding-top:24px;padding-bottom:24px}
+@media (max-width:600px){ .pn-section h3{font-size:18px} }
+/* Rows that open, one look everywhere (the Dec 7 design): each list is one rounded panel, rows split by thin lines,
+   the same padding on every page, and an open row lifts a little. Budget, Home, Net worth, Goals and Debts all use it; Bills already does. */
+.nw-list,.debt-list,.btiles.as-list.goal-list{display:flex;flex-direction:column;gap:0;background:var(--panel-2);border:1px solid var(--line);border-radius:22px;box-shadow:none;overflow:hidden}
+.nw-list > .drow,.debt-list > .drow,.as-list.goal-list > .drow{border:0;border-radius:0;box-shadow:none;background:transparent}
+.nw-list > .drow + .drow,.debt-list > .drow + .drow,.as-list.goal-list > .drow + .drow{border-top:1px solid var(--line)}
+.nw-list > .drow > summary,.debt-list > .drow > summary,.as-list.goal-list > .drow > summary{padding:18px 22px}
+.nw-list > .drow[open],.debt-list > .drow[open],.as-list.goal-list > .drow[open]{background:var(--panel)}
+.nw-list > .drow .d-body,.debt-list > .drow .d-body,.as-list.goal-list > .drow .d-body{background:transparent;padding:16px 22px 20px}
+.nw-list > .drow > summary:hover,.debt-list > .drow > summary:hover,.as-list.goal-list > .drow > summary:hover{background:var(--hover)}
+/* a late row in a panel gets the same red edge as a late bill */
+.nw-list > .bc-drow[data-tone=late]{background:color-mix(in srgb,var(--pill-over) 7%,transparent);box-shadow:inset 3px 0 0 var(--pill-over)}
+/* Activity: day headings start where the rows under them start */
+.act-day{padding-left:2px;padding-right:2px}
+/* Security: breathing room between the top card and the status note */
+.sec-hero + .sec-status{margin-top:16px}
 </style>
 </head>
 <body>
@@ -2717,7 +2778,7 @@ function obStatus(o){
   if (n < 0 && ge) { const left = daysBetween(todayISO(), ge), fee = feeNote(o);
     if (left >= 0) return {cls: left <= 3 ? "soon" : "grace", text: left === 0 ? `Grace ends today${fee ? ` · ${fee} after` : ""}` : `Grace period · pay by ${shortDate(ge)}`};
     return {cls: "over", text: `Late since ${shortDate(ge)}${fee ? ` · ${fee}` : ""}`}; }
-  if (n < 0) return {cls:"soon", text: o.kind === "bill" && o.ym < thisMonth() && !o.arr ? "Not marked paid" : `Was due ${shortDate(o.date)}`};
+  if (n < 0) return o.kind === "bill" && o.ym < thisMonth() && !o.arr ? {cls:"soon", text:"Not marked paid"} : {cls:"over", text:`Past due · was ${shortDate(o.date)}`};
   if (n === 0) return {cls:"soon", text:"Due today"};
   if (n > 14) return {cls:"", text:`Due ${shortDate(o.date)}`};
   return {cls: n <= 5 ? "soon" : "", text:`Due in ${n} day${n === 1 ? "" : "s"}`};
@@ -5230,17 +5291,33 @@ budget(){
   const status = F.over.length ? `<button class="pn-warn" data-act="catTx" data-id="${F.over[0].id}">⚠ ${F.over.length === 1 ? `${esc(F.over[0].name)} is over its limit` : `${F.over.length} categories are over their limits`}</button>`
     : F.unc ? `<button class="pn-warn soft" data-act="catTx" data-id="">${money(F.unc)} of spending needs a category</button>`
     : F.avail ? `<span class="pn-ok">✓ ${past ? "Stayed within your limits" : `On track · ${Math.round(pUsed * 100)}% of your budget used`}</span>` : `<span class="pn-ok muted-ok">Set limits below to start tracking</span>`;
+  // bills that belong to a category, late or due within 7 days (this month and earlier only), so each row can say so
+  const BF = month <= thisMonth() ? billFigures(month) : {late: [], near: []}, lateBy = {}, nearBy = {};
+  BF.late.forEach(o => { const k = o.ref && o.ref.catId; if (k) (lateBy[k] = lateBy[k] || []).push(o); });
+  BF.near.forEach(o => { const k = o.ref && o.ref.catId; if (k) (nearBy[k] = nearBy[k] || []).push(o); });
+  const dueIn = o => { const n = daysBetween(todayISO(), o.date); return n <= 0 ? "due today" : `due in ${n} day${n === 1 ? "" : "s"}`; };
   // one list of categories, grouped like Bills; click a row to open its settings
   const row = c => {
     const sp = F.byCat[c.id] || 0, cr = catCarry(c, month), a = catAvail(c, month), r = r2(a - sp), p = a > 0 ? sp / a : (sp ? 2 : 0), lines = c.items && c.items.length;
-    const meta = [a ? (r < 0 ? `${money(-r)} over` : `${money(r)} left of ${money(a)}`) : "No limit set"];
+    const meta = [a ? `${money(sp)} spent of ${money(a)}` : `${money(sp)} spent`];
     if (lines) meta.push(`${c.items.length} line${c.items.length === 1 ? "" : "s"}`);
     if (c.rollover) meta.push(cr ? `${cr > 0 ? "+" : ""}${money(cr)} rolled in` : "rolls over");
-    return `<details class="drow bc-drow ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" ${budOpen.has(c.id) ? "open" : ""}>
+    // one plain-words status per category: bills in it that are late or due soon come first, then how the limit is doing
+    const late = lateBy[c.id] || [], near = nearBy[c.id] || [];
+    const st = late.length ? ["late", late.length === 1 ? `${esc(late[0].name)} past due` : `${late.length} bills past due`]
+      : a && r < 0 ? ["over", `Over by ${money(-r)}`]
+      : near.length ? ["soon", near.length === 1 ? `${esc(near[0].name)} ${dueIn(near[0])}` : `${near.length} bills due soon`]
+      : a && r === 0 && sp ? ["full", "All used"]
+      : a && p >= .8 ? ["soon", "Almost used"]
+      : !a ? ["none", "No limit set"]
+      : !sp ? ["quiet", "Nothing spent yet"] : ["ok", "On track"];
+    const tone = st[0] === "late" || st[0] === "over" ? "late" : st[0] === "soon" ? "soon" : "";
+    return `<details class="drow bc-drow ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" data-tone="${tone}" ${budOpen.has(c.id) ? "open" : ""}>
       <summary>
-        <div class="d-name"><b>${esc(c.name)}</b><span class="d-meta ${a && r < 0 ? "neg" : ""}">${meta.join(" · ")}</span></div>
-        <div class="d-amt">${money(sp)}<small>spent</small></div>
+        <div class="d-name"><b>${esc(c.name)}</b><span class="bc-st ${st[0]}">${st[1]}</span></div>
+        <div class="d-amt bc-amt ${a && r < 0 ? "neg" : ""}">${a ? money(Math.abs(r)) : money(sp)}<small>${a ? (r < 0 ? "over" : "left") : "spent"}</small></div>
         ${a ? `<div class="d-bar"><i class="${barClass(p)}" style="width:${Math.min(100, p * 100)}%"></i></div>` : ""}
+        <div class="bc-foot"><span class="${a && r < 0 ? "neg" : ""}">${meta.join(" · ")}</span>${a ? `<span>${Math.round(p * 100)}% used</span>` : ""}</div>
       </summary>
       <div class="d-body">
         <div class="d-facts">
@@ -5275,10 +5352,12 @@ budget(){
   const rolled = F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0);
   const ao = obsForMonth(month).filter(o => o.auto), at = r2(ao.reduce((x, o) => x + o.amount, 0));
   const planRow = (cls, label, v, meta, body, neg) => `<details class="drow bp-plan"><summary><div class="d-name"><b><i class="bp-dot ${cls}"></i>${label}</b><span class="d-meta">${meta}</span></div><div class="d-amt ${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</div></summary><div class="d-body">${body}</div></details>`;
-  const txr = (name, sub, v, cls) => `<div class="nw-txr"><span>${name}${sub ? `<em>${sub}</em>` : ""}</span><b class="${cls || ""}">${v}</b></div>`;
+  const txr = (name, sub, v, cls, tone) => `<div class="nw-txr ${tone || ""}"><span>${name}${sub ? `<em class="${tone || ""}">${sub}</em>` : ""}</span><b class="${cls || ""}">${v}</b></div>`;
+  const lateKeys = new Set(BF.late.map(o => o.key)), nearKeys = new Set(BF.near.map(o => o.key));
   const billObs = obsForMonth(month).filter(o => !o.onPlan && !o.auto).sort((a, b) => a.date < b.date ? -1 : 1);
   const billsBody = `<p class="d-notes">Every bill and plan payment due in ${mName}, paid or not. This is set aside first, before your everyday budget.</p>
-    <div class="nw-tx">${billObs.map(o => txr(esc(o.name), `${shortDate(o.date)}${o.paid ? " · paid" : ""}`, money(o.amount), o.paid ? "muted" : "")).join("") || txr("No bills due this month", "", money(0))}</div>
+    <div class="nw-tx">${billObs.map(o => lateKeys.has(o.key) ? txr(esc(o.name), `Past due · ${shortDate(o.date)}`, money(o.amount), "late", "late")
+      : txr(esc(o.name), `${nearKeys.has(o.key) ? dueIn(o).replace(/^d/, "D") + " · " : ""}${shortDate(o.date)}${o.paid ? " · paid" : ""}`, money(o.amount), o.paid ? "muted" : "", nearKeys.has(o.key) ? "soon" : "")).join("") || txr("No bills due this month", "", money(0))}</div>
     <div class="bp-tot"><span>Total</span><b>${money(bills)}</b></div>`;
   const everyBody = `<p class="d-notes">Your category limits for groceries, gas, fun and the rest. When a bill already belongs to a category, that part is left out here so it isn't counted twice.</p>
     <div class="nw-tx">${sh.everyParts.map(x => txr(esc(x.name), x.bills ? `${money(x.limit)} limit − ${money(x.bills)} in bills` : "", money(x.amt))).join("") || txr("No limits set yet", "", money(0))}</div>
@@ -5291,7 +5370,7 @@ budget(){
     <div class="bp-tot"><span>${free < 0 ? "Over by" : "Free to spend"}</span><b class="${free < 0 ? "neg" : ""}">${money(Math.abs(free))}</b></div>`;
   const plan = S.pay || inc.income ? `${pnSection(`Your month's plan <span class="muted">· where ${money(inc.income)} goes</span>`)}
     <div class="nw-list">
-      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${billObs.length} this month · ${billObs.filter(o => o.paid).length} paid`, billsBody)}
+      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${billObs.length} this month · ${billObs.filter(o => o.paid).length} paid${BF.late.length ? ` · <span class="late">${BF.late.length} past due</span>` : ""}`, billsBody)}
       ${planRow("ps-every", "Everyday budget", sh.everyday, "your category limits", everyBody)}
       ${planRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share" : "none planned", goalsBody)}
       ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", freeBody, free < 0)}
@@ -7386,7 +7465,7 @@ const LAB_SALARY_DESC = {take: "See how many paychecks it would take to reach a 
 // Shelved Dec 7 (Jay, to revisit later): whsteady, split, swipe, billsux. Their code and saved data stay.
 const LAB_ARCHIVED = ["pto", "hrs", "side", "taxtags", "nws", "ins", "wish", "subs", "gifts", "kidc", "car", "settle", "credit", "cards", "saved", "insure", "loan", "accts", "run", "ret", "inv", "grow", "home", "whsteady", "split", "swipe", "billsux", "qfav", "hikes", "costme", "cushion", "balcheck", "ytd"];
 const labLive = k => !!(LB().on && LB().on[k]) && !LAB_ARCHIVED.includes(k);
-const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Rampart installed, press and hold (or right-click) the Rampart icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), hrs: () => labHours(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), take: () => labTake() + `<div class="section-title" style="margin:26px 2px 12px">Price in hours of work</div>` + labHours(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
+const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Rampart installed, press and hold (or right-click) the Rampart icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), hrs: () => labHours(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), take: () => labTake() + `<div class="section-title" style="margin:26px 0 12px">Price in hours of work</div>` + labHours(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
 let labTab = "take";
 
 // ---- Needs / Wants / Savings ----
@@ -7518,7 +7597,7 @@ Object.assign(views, {
       <div class="labs-col"><aside class="card labs-side"><div class="labs-side-h"><b>Features</b><span class="muted small">${on.length} on · ${order.length} in Labs</span></div>
         ${groups.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("") || `<div class="empty">Labs is empty.</div>`}
         ${nGone ? `<details class="labs-gone"><summary>${nGone} deleted · bring one back</summary>${goneKeys.map(k => `<div class="lf2-gone"><span>${F[k][1]}</span><button class="btn small" data-act="labRestore" data-id="${k}">Bring back</button></div>`).join("")}</details>` : ""}
-        <p class="note small" style="margin:10px 2px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p></aside>
+        <p class="note small" style="margin:10px 8px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p></aside>
       ${tests.length ? `<aside class="card labs-side labs-test"><div class="labs-side-h"><b>Testing</b><span class="muted small">Changes to the app itself</span></div>
         ${tests.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("")}</aside>` : ""}</div>
       <section class="labs-main" id="labsMain">${on.length && LAB_VIEWS[labTab] ? `<h2 class="labs-title">${F[labTab][1]}</h2><div class="labs-body">${LAB_VIEWS[labTab]()}</div>` : `<div class="card empty">Turn on a feature to try it. Its page opens here.</div>`}</section></div>`;
@@ -9171,7 +9250,7 @@ document.addEventListener("click", e => {
 // typed-in-field handlers, wired here instead of inline on the element (the page's security policy blocks inline handlers)
 document.addEventListener("input", e => { const f = e.target && e.target.dataset && e.target.dataset.oninput; const fns = {labHrsCalc, labPtoWhen, labTaxQ, pnFilter, labBc2Diff: window.labBc2Diff}; if (f && fns[f]) fns[f](e.target); });
 // Graduated Labs, now part of the main pages
-const secT = t => `<div class="section-title" style="margin:26px 2px 12px">${t}</div>`;
+const secT = t => `<div class="section-title" style="margin:26px 0 12px">${t}</div>`;
 views.bypay = () => S.pay ? labByPay() + secT("Due date balancer") + labDue() + secT("Year-to-date pay") + `<div class="grad">${labYtd()}</div>` : labByPay();
 { const reportsView = views.reports; views.reports = () => reportsView() + secT("Something looks off") + `<div class="grad">${labHikes()}</div>` + secT("Days of cushion") + `<div class="grad">${labCushion()}</div>` + secT("Cost to be me") + `<div class="grad">${labCostMe()}</div>` + secT("Money health checkup") + labHealth(); }
 // Balance check-in (graduated Dec 7): every account at once, in a sheet
