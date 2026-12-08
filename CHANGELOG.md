@@ -12,6 +12,7 @@ What changed in each Rampart release. The same notes are in the app under **your
 - Reports: spending hero, expandable category and top-places rows, and a Month / Year switch. Year in review now lives here.
 - Paychecks: optional "Set aside from this paycheck" to a goal, shown on each paycheck.
 - Paycheck hours: optional take-home that reached your bank.
+- Visual overhaul: warm surfaces, a brass hero on each main page, larger figures, pill buttons and softer rows. Behavior and numbers are unchanged.
 
 ## 1.5.1 — Dec 7, 2026
 *Bills, laid out by payday*

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LW0NwAqWIX88xcmsXsfqV4XzbXzo3uBzjLo25jF88Bs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="6c0214d03d4d">
+<meta name="rampart-build" content="87168ee0601f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2197,6 +2197,51 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .sec-more{margin-top:16px !important} .sec-more p{margin:0 0 6px !important}
 .sec-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:stretch} @media (min-width:900px){.sec-grid{grid-template-columns:1fr 1fr}} .sec-grid .card{margin:0 !important}
 .sec-grp h4{margin:0 0 8px;font-size:16px} .sec-grp ul{margin:0;padding-left:18px} .sec-grp li{margin:0 0 7px;line-height:1.55;color:var(--muted)} .sec-grp li:last-child{margin-bottom:0} .sec-grp li b{color:var(--ink)}
+
+/* ---- Rampart 1.9.9: visual overhaul. Same behavior and numbers; new look. ---- */
+:root{
+  --bg:#F4F1EA; --panel:#FFFFFF; --panel-2:#FBFAF6; --ink:#1B1915; --muted:#5C5548; --faint:#8C8474;
+  --line:rgba(70,52,24,.10); --accent:#8C6A2C; --accent-2:#6B4F1D; --accent-ink:#FFFFFF;
+  --accent-soft:rgba(140,106,44,.10); --accent-line:rgba(140,106,44,.30);
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 40px -24px rgba(70,52,24,.30);
+  --radius:28px; --hero:linear-gradient(150deg,#2B2218 0%,#15120D 70%);
+}
+:root[data-theme=dark]{
+  --bg:#0D0C0A; --panel:#16140F; --panel-2:#1D1A14; --ink:#F4EFE5; --muted:#BFB6A5; --faint:#978D7B;
+  --line:rgba(244,239,229,.08); --accent:#D8B46E; --accent-2:#E8CF9C; --accent-ink:#1A140A;
+  --accent-soft:rgba(216,180,110,.12); --accent-line:rgba(216,180,110,.32);
+  --shadow:0 22px 46px -26px rgba(0,0,0,.85);
+  --hero:linear-gradient(150deg,#3A2E1C 0%,#17130C 72%);
+}
+body{letter-spacing:-.005em}
+.card{border:0;padding:28px 28px;border-radius:var(--radius)}
+.card h2{font-size:21px;letter-spacing:-.025em;font-weight:700}
+.card.hero,.nw-hero{background:var(--hero);color:#F7F0E2;border:0;padding:34px 32px;border-radius:32px}
+.nw-hero .label,.nw-hero .nw-sub,.nw-hero .nw-legend{color:rgba(247,240,226,.72)}
+.nw-hero .nw-legend b{color:#F7F0E2}
+.nw-big{font-size:58px;letter-spacing:-.045em;color:#F7F0E2}
+.nw-big.neg{color:#FFB8AE}
+.nw-bar{height:12px;background:rgba(255,255,255,.12)}
+.nw-bar .ps-bills{background:#E8CF9C} .nw-bar .ps-free{background:#8FD9A6}
+.nw-legend .ps-free{background:#8FD9A6} .nw-legend .ps-bills{background:#E8CF9C}
+.nw-list{gap:10px}
+.drow{border:0;border-radius:22px;background:var(--panel-2);box-shadow:none}
+.drow > summary{padding:20px 22px}
+.drow[open]{background:var(--panel)}
+.drow .d-name b{font-size:16px;font-weight:650}
+.d-amt{font-size:18px;font-weight:700;letter-spacing:-.02em;padding-right:22px}
+.d-bar{height:6px;border-radius:999px}
+.nw-txr{border-top:1px solid var(--line)}
+.btn{border-radius:999px;padding:10px 20px;font-weight:600;letter-spacing:-.005em;border:0}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 18px -10px var(--accent)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pc-sub,.nwtbl tr.nwgroup td{letter-spacing:-.01em}
+h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:22px 0 10px}
+.note,.muted.small{color:var(--muted)}
+.seg{border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.seg button{border-radius:999px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.pill{border-radius:999px}
 </style>
 </head>
 <body>
