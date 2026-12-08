@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Y/agQ0PUg+7AbFAM9K3iZIXA0G2u+QrfQuB75sWvN6U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="fa73ec7d381b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TFdNKM0jmgJZe3LfWAxrFSY7Fnfm9WB9m7NE5AxKkRo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="dede41aed822">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -393,9 +393,6 @@ dialog h3{margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:-0.03em}
 .eye-off{display:none} body.privacy .eye-on{display:none} body.privacy .eye-off{display:block}
 body.privacy .iconbtn-lg,body.privacy .topbtn{color:var(--accent);border-color:var(--accent-line)}
 .topbtn{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:var(--muted)}
-body.privacy :is(.val,.amt,td.num,.btile .c-amt,.payamt,.newv,.kv b,.orig .v,.payfoot,.stat .sub,.chip-amt,.cal-spend,.fc-sum b,.fc-wrap,.qa-amt,s.was,.goal .top > span,.goal .meta,.note b,.yir-big b,.small-h,.pc-row .arrnote,.pill.over,.verdict){filter:blur(7px);transition:filter .2s}
-body.privacy :is(.val,.amt,td.num,.payamt,.chip-amt):hover{filter:none}
-body.privacy :is(.t-big,.t-bh b,.t-br b,.t-side b,.ny-row b,.t-rec b,.ib-amt,.pchip b,.payright .small,.ps-row b,.ms-line b,.bc-num,.bc-left,.pn-section h3 .muted,.section-title .muted,.dp-sub,.dp-slider b,.dp-top span,.dp-bal,.note .pos){filter:blur(7px)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);transition:all .22s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px)}
 #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{all:unset;cursor:pointer;font-weight:700;color:var(--accent);padding:4px 8px;border-radius:8px}
@@ -494,7 +491,7 @@ body.privacy :is(.t-big,.t-bh b,.t-br b,.t-side b,.ny-row b,.t-rec b,.ib-amt,.pc
 .sk-svg path:hover{opacity:.6}
 .sk-n{font-size:12.5px;font-weight:600;fill:var(--ink)}
 .sk-a{font-size:11.5px;font-weight:500;fill:var(--faint);font-variant-numeric:tabular-nums}
-body.privacy .sk-a{filter:blur(5px)}
+
 code.rtext{text-transform:uppercase;font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--track);color:var(--ink);padding:4px 7px;border-radius:7px}
 .nwtbl tr.nwgroup td{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding-top:16px;background:transparent !important}
 .nwtbl tr.nwgroup:first-child td{padding-top:4px}
@@ -523,7 +520,7 @@ code.rtext{text-transform:uppercase;font:600 12.5px/1 ui-monospace,SFMono-Regula
 .di-act{display:flex;gap:6px}
 .di-bar{grid-column:1/-1;height:6px}
 .dg-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
-body.privacy :is(.di-bal,.di-meta){filter:blur(7px)}
+
 @media (max-width:600px){
   .debt-item{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}
   .di-act{grid-column:1/-1;order:3}
@@ -595,7 +592,7 @@ body.privacy :is(.di-bal,.di-meta){filter:blur(7px)}
 .act-amt span{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .hidebtn-space{width:34px;flex:none}
 .danger-link{color:var(--bad) !important;margin-top:4px}
-body.privacy :is(.acct-bal,.acct-total b,.act-amt,.bank-form select){filter:blur(7px)}
+body.privacy .bank-form select[name=acct]{filter:blur(6px)}
 @media (max-width:1000px){ .bank-grid{grid-template-columns:1fr} .acct-col{display:grid;grid-template-columns:1fr 1fr;min-height:0} .acct-total{grid-column:1/-1} .bank-grid .acct-col > .acct-card{flex:none} }
 @media (max-width:600px){
   .acct-col{gap:10px}
@@ -624,7 +621,7 @@ body.privacy :is(.acct-bal,.acct-total b,.act-amt,.bank-form select){filter:blur
 .bh-grid span{font-size:12.5px;color:var(--faint);font-weight:500}
 .bh-grid b{font-size:19px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bh-grid em{font-style:normal;font-size:11.5px;color:var(--faint)}
-body.privacy :is(.bh-big,.bh-line b,.bh-grid b,.bh-sub){filter:blur(7px)}
+
 @media (max-width:900px){ .bh-grid{grid-template-columns:1fr 1fr} }
 @media (max-width:600px){ .bh-big{font-size:28px} .bh-side{align-items:flex-start;flex-direction:row} .bh-line{font-size:14.5px} }
 @container (max-width:1060px) and (min-width:761px){ table.billtbl tr:first-child th:nth-child(2), table.billtbl td.hide-sm{display:none} table.billtbl .arrnote{white-space:normal} }
@@ -2407,6 +2404,10 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 .act-day{padding-left:2px;padding-right:2px}
 /* Security: breathing room between the top card and the status note */
 .sec-hero + .sec-status{margin-top:16px}
+/* Hide amounts: every dollar figure becomes the same short row of dots, in the number's own size and colour */
+.mv{white-space:nowrap}
+body.privacy .mv > .mv-r{display:none}
+body.privacy .mv::before{content:attr(data-m);letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -9765,6 +9766,25 @@ initSaveFile();
     <p class="note">This shows once a day. You can turn it off in Backup &amp; Settings.</p>`,
     () => { S.alertDay = todayISO(); persistQuiet(); }, "Got it", null);
   $("#modal").addEventListener("close", () => { S.alertDay = todayISO(); persistQuiet(); }, {once: true});
+})();
+
+// ---- Hide amounts: each dollar figure on screen is wrapped once, so hide mode can show "$••••" in its place ----
+(() => {
+  const RE = /[−+-]?\$\d[\d,]*(?:\.\d+)?[kKmM]?/g, SKIP = "script,style,textarea,input,select,option,svg,.mv,#splash";
+  const wrap = root => {
+    if (!root || root.nodeType !== 1 && root.nodeType !== 3) return;
+    const base = root.nodeType === 3 ? root.parentElement : root; if (!base || (base.closest && base.closest(SKIP))) return;
+    const w = document.createTreeWalker(base, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && !n.parentElement.closest(SKIP) && /\$\d/.test(n.nodeValue) ? 1 : 2});
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    for (const n of list) {
+      const s = n.nodeValue, f = document.createDocumentFragment(); let last = 0;
+      s.replace(RE, (m, i) => { f.append(s.slice(last, i)); const o = document.createElement("span"), r = document.createElement("span");
+        o.className = "mv"; o.dataset.m = (/^[−-]/.test(m) ? "−" : /^\+/.test(m) ? "+" : "") + "$••••"; r.className = "mv-r"; r.textContent = m; o.append(r); f.append(o); last = i + m.length; return m; });
+      f.append(s.slice(last)); n.replaceWith(f);
+    }
+  };
+  wrap(document.body);
+  new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(wrap); }).observe(document.body, {childList: true, subtree: true});
 })();
 </script>
 </body>
