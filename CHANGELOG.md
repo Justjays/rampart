@@ -2,6 +2,13 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.9 — Dec 7, 2026
+*Balance tap is back*
+
+### Changed
+- **Tap your balance to update it.** On Home, tap the checking amount (or Update balance under it) to type a new balance, like before the new look.
+- **Updates are easy to spot.** When a new version is out, a big banner at the top names it, with an Update now button. It used to be a small strip at the bottom.
+
 ## 1.5.8 — Dec 7, 2026
 *iPhone tidy-up*
 
