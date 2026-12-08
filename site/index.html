@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fvFehGgsI65sy4IbUos4HgFk5GD3hwtbVwl93IFv6RQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="9bc930bf32aa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rNP+ZSGn6+QcWZng3E6g8XxIXCE/b23SIpAU9KcV95s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="728fb3fe69b2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2261,14 +2261,14 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 
 /* ---- 1.9.9 Welcome: the one look. Dark base with sage, sky and blush. ---- */
 :root[data-accent=welcome]{
-  --bg:#0E1513; --panel:#15201C; --panel-2:#1B2925; --ink:#EEF6F1; --muted:#B3C6BC; --faint:#8AA197;
+  --bg:#000000; --panel:#0C1110; --panel-2:#131B19; --ink:#EEF6F1; --muted:#B3C6BC; --faint:#8AA197;
   --line:rgba(238,246,241,.09); --accent:#7FD3A8; --accent-2:#A6E6C6; --accent-ink:#0B1A13;
   --accent-soft:rgba(127,211,168,.12); --accent-line:rgba(127,211,168,.32);
   --good:#7FD3A8; --bad:#F0A59C; --warn:#F2C879; --blue:#9DC3F0;
   --hero:linear-gradient(135deg,#1E4A44 0%,#1B3A5A 100%); --hero-ink:#F2FAF6;
   --shadow:0 22px 46px -26px rgba(0,0,0,.7);
 }
-:root[data-accent=welcome] body{background:var(--bg);color:var(--ink);--hero:linear-gradient(135deg,#1E4A44 0%,#1B3A5A 100%);--hero-ink:#F2FAF6;--accent:#7FD3A8;--accent-2:#A6E6C6;--accent-ink:#0B1A13;--accent-soft:rgba(127,211,168,.12);--accent-line:rgba(127,211,168,.32);--blue:#9DC3F0}
+:root[data-accent=welcome] body{background:#000000;color:var(--ink);--hero:linear-gradient(135deg,#1E4A44 0%,#1B3A5A 100%);--hero-ink:#F2FAF6;--accent:#7FD3A8;--accent-2:#A6E6C6;--accent-ink:#0B1A13;--accent-soft:rgba(127,211,168,.12);--accent-line:rgba(127,211,168,.32);--blue:#9DC3F0}
 :root[data-accent=welcome] .card.hero,:root[data-accent=welcome] .nw-hero{background:var(--hero) !important;color:#F2FAF6 !important;border:0 !important;box-shadow:0 22px 46px -26px rgba(0,0,0,.7) !important}
 :root[data-accent=welcome] .nw-big,:root[data-accent=welcome] .nw-hero .nw-legend b{color:#F2FAF6 !important}
 :root[data-accent=welcome] .nw-hero .label,:root[data-accent=welcome] .nw-hero .nw-sub,:root[data-accent=welcome] .nw-hero .nw-legend{color:rgba(242,250,246,.78) !important}
@@ -9538,7 +9538,7 @@ const THEME_ICONS = {light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r=
 const PALETTE_KEY = "sentinel-palette";
 // Three looks (Dec 4): Light, Dim and Dark, plus an accent: Brass (default) or Mono. Dark is the default.
 const PALETTES = {
-  dark: {name: "Welcome", desc: "Dark base, sage, sky and blush", mode: "dark", sw: ["#0E1513", "#15201C"], meta: "#0E1513"},
+  dark: {name: "Welcome", desc: "Dark base, sage, sky and blush", mode: "dark", sw: ["#000000", "#0C1110"], meta: "#000000"},
 };const ACCENT_KEY = "rampart-accent";
 const ACCENTS = {
   welcome: {name: "Welcome", desc: "Sage, sky and blush on a dark base", light: "#7FD3A8", dark: "#7FD3A8", sw: ["#7FD3A8", "#9DC3F0"]},
