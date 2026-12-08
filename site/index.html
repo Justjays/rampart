@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-di1Q9536hw5Jip/n9Xt1y7bMlF8o8r8M476gigx5xMY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="d8253a448981">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Xd2Nnb73YJ7uQ/IwiF1ttDaq+WcXN0YHGrHOexdgxYk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="edc00e447958">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4887,6 +4887,8 @@ Object.assign(TITLES, {bills: "Bills"});
 // ================= PLAN PAGES: one visual style (Budget & Bills match By paycheck) =================
 const budOpen = new Set();
 window.budToggle = el => { if (el.open) budOpen.add(el.dataset.cat); else budOpen.delete(el.dataset.cat); };
+// toggle does not bubble, so listen in the capture phase (inline ontoggle handlers are blocked by the site policy)
+document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row")) budToggle(e.target); }, true);
 const relMonth = ym => { const n = monthsBetween(thisMonth(), ym); return n === 0 ? "This month" : n === -1 ? "Last month" : n === 1 ? "Next month" : n < 0 ? `${-n} months ago` : `${n} months ahead`; };
 const chipMonth = ym => ym === thisMonth() ? "Now" : monthLabel(ym, {month: "short"}) + (ym.slice(0, 4) !== thisMonth().slice(0, 4) ? " ’" + ym.slice(2, 4) : "");
 // Bills has two views: the list, and a calendar of the month (paydays, bills, to-dos, spending). The last one you used is remembered.
@@ -4947,7 +4949,7 @@ budget(){
   // one list of categories, grouped like Bills; click a row to open its settings
   const row = c => {
     const sp = F.byCat[c.id] || 0, cr = catCarry(c, month), a = catAvail(c, month), r = r2(a - sp), p = a > 0 ? sp / a : (sp ? 2 : 0), lines = c.items && c.items.length;
-    return `<details class="bc-row ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" ${budOpen.has(c.id) ? "open" : ""} ontoggle="budToggle(this)">
+    return `<details class="bc-row ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" ${budOpen.has(c.id) ? "open" : ""}>
       <summary data-nums="${money(sp)} spent${a ? ` of ${money(a)}` : ""}">
         <span class="bc-name"><a href="#" class="catlink" data-act="catTx" data-id="${c.id}" title="See ${mName}'s ${esc(c.name)} transactions">${esc(c.name)}</a>${lines ? `<em>${c.items.length} line${c.items.length === 1 ? "" : "s"}</em>` : ""}${c.rollover ? `<em class="${cr < 0 ? "neg" : ""}">${cr ? `${cr > 0 ? "+" : ""}${money(cr)} rolled in` : "rolls over"}</em>` : ""}</span>
         <span class="bc-bar"><i class="${a ? barClass(p) : ""}" style="width:${a ? Math.min(100, p * 100) : 0}%"></i></span>
