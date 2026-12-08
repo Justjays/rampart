@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6bvdg5xp+gWgcU9uKfbs2lbElaoUVcGEiB2yVvi241g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="5b456163060c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6oe4wmy3X436p1hCLrVwzukmcRYItrmkY85fA0XlwJA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="4f58449e19d6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -500,7 +500,7 @@ code.rtext{text-transform:uppercase;font:600 12.5px/1 ui-monospace,SFMono-Regula
 .nwtbl tr.nwgroup:first-child td{padding-top:4px}
 .acctname{color:var(--ink);font-weight:600}
 .nwval{width:150px}
-.nw-hero{padding:22px 24px} .nw-hero .label{font-size:13px;color:var(--muted)} .nw-big{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px} .nw-big.neg{color:var(--bad)} .nw-sub{color:var(--muted);font-size:14px;margin-top:4px} .nw-bar{margin-top:18px;height:10px;border-radius:999px;overflow:hidden;display:flex} .nw-bar i{display:block;height:100%} .nw-legend{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap} .nw-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px} .nw-legend .ps-free{background:var(--pos,#4ADE80)} .nw-legend .ps-bills{background:var(--faint)} .nw-legend b{color:var(--ink);font-weight:600;margin-left:4px} .nw-list{display:flex;flex-direction:column;gap:8px}
+.nw-hero{padding:22px 24px} .nw-hero .label{font-size:13px;color:var(--muted)} .nw-big{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px} .nw-big.neg{color:var(--bad)} .nw-sub{color:var(--muted);font-size:14px;margin-top:4px} .nw-bar{margin-top:18px;height:10px;border-radius:999px;overflow:hidden;display:flex} .nw-bar i{display:block;height:100%} .nw-legend{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap} .nw-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px} .nw-legend .ps-free{background:var(--pos,#4ADE80)} .nw-legend .ps-bills{background:var(--faint)} .nw-legend b{color:var(--ink);font-weight:600;margin-left:4px} .nw-list{display:flex;flex-direction:column;gap:8px} .nw-tx{margin-top:4px} .nw-txr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px} .nw-txr:first-child{border-top:0} .nw-txr em{font-style:normal;color:var(--faint);font-size:12.5px;margin-left:8px} .nw-txr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:600px){ .nwval{width:120px} }
 .debts-grid .debtcard{grid-column:1/-1}
 .dg-name{font-size:17px !important}
@@ -3043,8 +3043,8 @@ function trackedNW(){
   const rows = []; let assets = 0, liab = 0;
   for (const a of openAccts()) {
     const v = acctBalance(a.id); if (v === null || v === undefined) continue;
-    if (v >= 0 && !isCard(a.id)) { assets += v; rows.push({name: a.name, v, kind: "asset"}); }
-    else if (v < 0) { liab += -v; rows.push({name: a.name, v: -v, kind: "liability"}); }
+    if (v >= 0 && !isCard(a.id)) { assets += v; rows.push({name: a.name, v, kind: "asset", id: a.id}); }
+    else if (v < 0) { liab += -v; rows.push({name: a.name, v: -v, kind: "liability", id: a.id}); }
   }
   return {assets: r2(assets), liab: r2(liab), rows};
 }
@@ -3305,10 +3305,15 @@ networth(){
       <summary><div class="d-name"><b>${esc(a.name)}</b><span class="d-meta">${a.kind === "asset" ? "Own" : "Owe"} · ${v === null ? "no value yet" : "value today"}</span></div><div class="d-amt">${v === null ? "—" : money(v)}</div></summary>
       <div class="d-body"><div class="d-facts"><div><span>Value today</span><input class="inline-input nwval" data-acct="${a.id}" inputmode="decimal" value="${v === null ? "" : v.toFixed(2)}" placeholder="Enter value" aria-label="Value of ${esc(a.name)}"></div><div><span>Counts as</span>${a.kind === "asset" ? "Something you own" : "Something you owe"}</div></div>
         <div class="d-acts"><button class="btn small" data-act="editAcct" data-id="${a.id}">Edit</button><button class="btn small ghost" data-act="delAcct" data-id="${a.id}">Remove</button></div></div></details>`; };
-  const autoRow = r => `<details class="drow"><summary><div class="d-name"><b>${esc(r.name)}</b><span class="d-meta">${r.kind === "asset" ? "Own" : "Owe"} · from Activity, updates automatically</span></div><div class="d-amt">${money(r.v)}</div></summary>
-      <div class="d-body"><div class="d-facts"><div><span>Source</span>Your account balance on the Activity page</div></div></div></details>`;
-  const debtRow = `<details class="drow"><summary><div class="d-name"><b>Debts from Goals page</b><span class="d-meta">Owe · updates automatically</span></div><div class="d-amt">${money(debtsTotal)}</div></summary>
-      <div class="d-body"><div class="d-facts"><div><span>Source</span>Your debts on Goals &amp; debts</div></div></div></details>`;
+  const autoRow = r => { const txs = S.transactions.filter(t => t.acct === r.id && !t.hidden).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    return `<details class="drow"><summary><div class="d-name"><b>${esc(r.name)}</b><span class="d-meta">${r.kind === "asset" ? "Own" : "Owe"} · from Activity, updates automatically</span></div><div class="d-amt">${money(r.v)}</div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Balance now</span>${money(r.v)}</div><div><span>Latest in Activity</span>${txs.length ? shortDate(txs[0].date) : "Nothing yet"}</div></div>
+        ${txs.length ? `<div class="nw-tx">${txs.map(t => `<div class="nw-txr"><span>${esc(t.desc) || "—"}<em>${shortDate(t.date)}</em></span><b class="${t.type === "income" ? "pos" : ""}">${t.type === "income" ? "+" : "−"}${money(t.amount)}</b></div>`).join("")}</div>` : ""}
+        <div class="d-acts"><button class="btn small primary" data-act="go" data-id="transactions">Open Activity</button></div></div></details>`; };
+  const debtRow = (() => { const debts = S.goals.filter(g => g.type === "debt"), items = debts.flatMap(g => g.items && g.items.length ? g.items : [g]).filter(i => i.current > 0);
+    return `<details class="drow"><summary><div class="d-name"><b>Debts from Goals page</b><span class="d-meta">Owe · updates automatically</span></div><div class="d-amt">${money(debtsTotal)}</div></summary>
+      <div class="d-body"><div class="nw-tx">${items.length ? items.map(i => `<div class="nw-txr"><span>${esc(i.name)}${i.apr ? `<em>${i.apr}% APR</em>` : ""}</span><b>${money(i.current)}</b></div>`).join("") : `<div class="nw-txr"><span>No debts listed</span></div>`}</div>
+        <div class="d-acts"><button class="btn small primary" data-act="go" data-id="goals">Open Goals &amp; debts</button></div></div></details>`; })();
   const histRow = s => `<details class="drow"><summary><div class="d-name"><b>${shortDate(s.date)}</b><span class="d-meta">Own ${money(s.assets)} · Owe ${money(s.liab)}</span></div><div class="d-amt">${money(s.net)}</div></summary>
       <div class="d-body"><div class="d-facts"><div><span>Own</span>${money(s.assets)}</div><div><span>Owe</span>${money(s.liab)}</div><div><span>Net worth</span>${money(s.net)}</div></div>
         <div class="d-acts"><button class="btn small ghost" data-act="delSnap" data-id="${s.date}">Delete this update</button></div></div></details>`;
