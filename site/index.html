@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LoMRt5tkSGiHUZOAjSRgFGmDLOJnR8mRzQBqkw4pXbE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0178d2bfcd17">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fvFehGgsI65sy4IbUos4HgFk5GD3hwtbVwl93IFv6RQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="9bc930bf32aa">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2259,24 +2259,25 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 /* Disabled buttons stay readable */
 .btn:disabled{opacity:1;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);box-shadow:none;cursor:default}
 
-/* ---- 1.9.9 Welcome accent: a light, friendly scheme (soft sage and sky), not dark. ---- */
+/* ---- 1.9.9 Welcome: the one look. Dark base with sage, sky and blush. ---- */
 :root[data-accent=welcome]{
-  --bg:#F6F3EE; --panel:#FFFFFF; --panel-2:#FAF7F2; --ink:#2B2A33; --muted:#6B6878; --faint:#9A97A6;
-  --line:rgba(43,42,51,.09); --accent:#4FA67F; --accent-2:#3C8A68; --accent-ink:#FFFFFF;
-  --accent-soft:rgba(79,166,127,.12); --accent-line:rgba(79,166,127,.34);
-  --good:#3E9A6E; --bad:#D9685E; --warn:#D9962E; --blue:#7C8FE0;
-  --hero:linear-gradient(135deg,#CDEBDD 0%,#BDE0EE 100%); --hero-ink:#22303A;
-  --shadow:0 1px 2px rgba(43,42,51,.04),0 14px 34px -22px rgba(43,42,51,.22);
+  --bg:#0E1513; --panel:#15201C; --panel-2:#1B2925; --ink:#EEF6F1; --muted:#B3C6BC; --faint:#8AA197;
+  --line:rgba(238,246,241,.09); --accent:#7FD3A8; --accent-2:#A6E6C6; --accent-ink:#0B1A13;
+  --accent-soft:rgba(127,211,168,.12); --accent-line:rgba(127,211,168,.32);
+  --good:#7FD3A8; --bad:#F0A59C; --warn:#F2C879; --blue:#9DC3F0;
+  --hero:linear-gradient(135deg,#1E4A44 0%,#1B3A5A 100%); --hero-ink:#F2FAF6;
+  --shadow:0 22px 46px -26px rgba(0,0,0,.7);
 }
-:root[data-accent=welcome] body{background:var(--bg);color:var(--ink);--hero:linear-gradient(135deg,#CDEBDD 0%,#BDE0EE 100%);--hero-ink:#22303A;--accent:#4FA67F;--accent-2:#3C8A68;--accent-ink:#FFFFFF;--accent-soft:rgba(79,166,127,.12);--accent-line:rgba(79,166,127,.34);--blue:#4FA67F}
-:root[data-accent=welcome] .card.hero,:root[data-accent=welcome] .nw-hero{background:var(--hero) !important;color:#22303A !important;border:0 !important;box-shadow:0 16px 36px -24px rgba(34,48,58,.35) !important}
-:root[data-accent=welcome] .nw-big,:root[data-accent=welcome] .nw-hero .label,:root[data-accent=welcome] .nw-hero .nw-sub,:root[data-accent=welcome] .nw-hero .nw-legend,:root[data-accent=welcome] .nw-hero .nw-legend b{color:#22303A !important}
-:root[data-accent=welcome] .nw-bar{background:rgba(34,48,58,.12)}
-:root[data-accent=welcome] .nw-bar .ps-free,:root[data-accent=welcome] .nw-legend .ps-free{background:#3E9A6E}
-:root[data-accent=welcome] .nw-bar .ps-bills,:root[data-accent=welcome] .nw-legend .ps-bills{background:#E58F88}
-:root[data-accent=welcome] .bar i.acc,:root[data-accent=welcome] .d-bar i.acc{background:#7C8FE0}
-:root[data-accent=welcome] .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -12px rgba(79,166,127,.85)}
-:root[data-accent=welcome] .pos{color:#3E9A6E} :root[data-accent=welcome] .neg{color:#D9685E}
+:root[data-accent=welcome] body{background:var(--bg);color:var(--ink);--hero:linear-gradient(135deg,#1E4A44 0%,#1B3A5A 100%);--hero-ink:#F2FAF6;--accent:#7FD3A8;--accent-2:#A6E6C6;--accent-ink:#0B1A13;--accent-soft:rgba(127,211,168,.12);--accent-line:rgba(127,211,168,.32);--blue:#9DC3F0}
+:root[data-accent=welcome] .card.hero,:root[data-accent=welcome] .nw-hero{background:var(--hero) !important;color:#F2FAF6 !important;border:0 !important;box-shadow:0 22px 46px -26px rgba(0,0,0,.7) !important}
+:root[data-accent=welcome] .nw-big,:root[data-accent=welcome] .nw-hero .nw-legend b{color:#F2FAF6 !important}
+:root[data-accent=welcome] .nw-hero .label,:root[data-accent=welcome] .nw-hero .nw-sub,:root[data-accent=welcome] .nw-hero .nw-legend{color:rgba(242,250,246,.78) !important}
+:root[data-accent=welcome] .nw-bar{background:rgba(255,255,255,.14)}
+:root[data-accent=welcome] .nw-bar .ps-free,:root[data-accent=welcome] .nw-legend .ps-free{background:#7FD3A8}
+:root[data-accent=welcome] .nw-bar .ps-bills,:root[data-accent=welcome] .nw-legend .ps-bills{background:#F0A59C}
+:root[data-accent=welcome] .bar i.acc,:root[data-accent=welcome] .d-bar i.acc{background:#9DC3F0}
+:root[data-accent=welcome] .btn.primary{background:var(--accent);color:#0B1A13;box-shadow:0 8px 18px -12px rgba(127,211,168,.7)}
+:root[data-accent=welcome] .pos{color:#7FD3A8} :root[data-accent=welcome] .neg{color:#F0A59C}
 </style>
 </head>
 <body>
@@ -6868,9 +6869,7 @@ views.settings = () => {
   if (stTab === "app") body = `
     ${pnSection("Display")}
     <div class="grid g2 st-grid">
-      <div class="card st-card st-themes"><h2>Theme</h2><div class="pal-grid" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" class="pal ${curPalette() === k ? "on" : ""}" data-palette-set="${k}" aria-pressed="${curPalette() === k}"><div class="pal-prev" style="background:${P.sw[0]}"><i style="background:${P.sw[1]};width:70%"></i><div class="pp-row"><span class="pp-dot" data-pal="${k}" style="background:${accentFor(k)}"></span><i style="background:${P.sw[1]};flex:1"></i></div></div><b>${P.name}</b><span>${P.desc}</span></button>`).join("")}</div>
-        <h3 class="acc-h">Accent</h3><div class="acc-grid" role="group" aria-label="Accent color">${Object.entries(ACCENTS).map(([k, A]) => `<button type="button" class="pal acc ${curAccent() === k ? "on" : ""}" data-accent-set="${k}" aria-pressed="${curAccent() === k}"><span class="acc-sw"><i style="background:${A.sw[0]}"></i><i style="background:${A.sw[1]}"></i></span><span class="acc-txt"><b>${A.name}</b><span>${A.desc}</span></span></button>`).join("")}</div>
-        <p class="note small" style="margin-bottom:0">Themes are saved on this device only.</p></div>
+      <div class="card st-card st-themes"><h2>Theme</h2><p class="note" style="margin:0">Rampart uses one look: Welcome, on a dark base.</p></div>
       <div class="card st-card st-themes"><h2>Font</h2><div class="pal-grid font-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="pal font-opt ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}"><span class="font-aa" ${F.fam ? `data-ff="${k}"` : ""}>Aa $1,284</span><b>${F.name}</b><span>${F.desc}</span></button>`).join("")}</div><p class="note small" style="margin:0">Saved on this device only. The fonts are built into Rampart, so they work offline.</p></div>
       <div class="card st-card st-themes"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
         <label class="check" style="margin-top:12px"><input type="checkbox" data-act="toggleFit" ${fitOn() ? "checked" : ""}> <span>Grow with the window: the wider the window, the bigger everything gets</span></label><p class="note small" style="margin-bottom:0">Saved on this device only. Phones and tablets use the device's own text size.</p></div>
@@ -9539,21 +9538,15 @@ const THEME_ICONS = {light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r=
 const PALETTE_KEY = "sentinel-palette";
 // Three looks (Dec 4): Light, Dim and Dark, plus an accent: Brass (default) or Mono. Dark is the default.
 const PALETTES = {
-  light: {name: "Light", desc: "Bright and clean", mode: "light", sw: ["#F4F4F3", "#FFFFFF"], meta: "#F4F4F3"},
-  dim: {name: "Dim", desc: "Soft gray, easy on the eyes", mode: "dark", sw: ["#222222", "#2C2C2C"], meta: "#222222"},
-  dark: {name: "Dark", desc: "Pure black, for night", mode: "dark", sw: ["#000000", "#121212"], meta: "#000000"},
-};
-const ACCENT_KEY = "rampart-accent";
+  dark: {name: "Welcome", desc: "Dark base, sage, sky and blush", mode: "dark", sw: ["#0E1513", "#15201C"], meta: "#0E1513"},
+};const ACCENT_KEY = "rampart-accent";
 const ACCENTS = {
-  brass: {name: "Brass", desc: "Gold on buttons and highlights", light: "#8A6A2E", dark: "#A8823F", sw: ["#8A6A2E", "#C9A35C"]},
-  mono: {name: "Mono", desc: "No accent color, just black and white", light: "#141414", dark: "#4A4A4A", sw: ["#141414", "#FFFFFF"]},
-  welcome: {name: "Welcome", desc: "Light and friendly: soft sage and sky", light: "#4FA67F", dark: "#4FA67F", sw: ["#CDEBDD", "#BDE0EE"]},
-  pastel: {name: "Pastel", desc: "Mint in, blush out, lavender for progress, butter for big numbers", light: "#5E8F78", dark: "#9EE6C0", sw: ["#F7E08A", "#9EE6C0"]},
-};
-const curAccent = () => { try { const a = localStorage.getItem(ACCENT_KEY); return ACCENTS[a] ? a : "brass"; } catch(e) { return "brass"; } };
+  welcome: {name: "Welcome", desc: "Sage, sky and blush on a dark base", light: "#7FD3A8", dark: "#7FD3A8", sw: ["#7FD3A8", "#9DC3F0"]},
+};const curAccent = () => "welcome";
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
 // Every earlier theme opens as Dark (they were all dark themes)
-const curPalette = () => {
+const curPalette = () => "dark";
+const curPaletteOld = () => {
   try {
     const p = localStorage.getItem(PALETTE_KEY);
     if (PALETTES[p]) return p;
@@ -9562,7 +9555,7 @@ const curPalette = () => {
 };
 function applyTheme(){
   const p = curPalette(), P = PALETTES[p], root = document.documentElement;
-  const wel = curAccent() === "welcome"; root.dataset.theme = wel ? "light" : P.mode; root.dataset.palette = wel ? "light" : p; root.dataset.accent = curAccent();
+  root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent();
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", P.meta);
   $$("[data-palette-set]").forEach(b => { b.classList.toggle("on", b.dataset.paletteSet === p); b.setAttribute("aria-pressed", b.dataset.paletteSet === p); });
   $$("[data-accent-set]").forEach(b => { b.classList.toggle("on", b.dataset.accentSet === root.dataset.accent); b.setAttribute("aria-pressed", b.dataset.accentSet === root.dataset.accent); });
