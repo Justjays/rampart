@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LW0NwAqWIX88xcmsXsfqV4XzbXzo3uBzjLo25jF88Bs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="87168ee0601f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-66c2JKMt30wY2f5s9xm/UIqw9osECrY2u+5GKnj1l3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="0766814f1af8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2242,6 +2242,22 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 .seg button{border-radius:999px}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
 .pill{border-radius:999px}
+
+/* ---- 1.9.9 Pastel accent (test variant to compare with Brass). Dark base; pastel accents. ---- */
+:root[data-accent=pastel]{
+  --accent:#F7E08A; --accent-2:#FBEFB8; --accent-ink:#1A1608; --accent-soft:rgba(247,224,138,.12); --accent-line:rgba(247,224,138,.34);
+  --good:#9EE6C0; --bad:#F5B8C4; --warn:#FFE08A; --blue:#C4B5FD;
+  --hero:linear-gradient(150deg,#2E2A3D 0%,#14121C 72%);
+}
+:root[data-accent=pastel] .nw-big{color:#F7E08A}
+:root[data-accent=pastel] .nw-hero .nw-legend .ps-free,:root[data-accent=pastel] .nw-bar .ps-free{background:#9EE6C0}
+:root[data-accent=pastel] .nw-bar .ps-bills,:root[data-accent=pastel] .nw-legend .ps-bills{background:#F5B8C4}
+:root[data-accent=pastel] .bar i.acc,:root[data-accent=pastel] .d-bar i.acc{background:#C4B5FD}
+:root[data-accent=pastel] .pos{color:#9EE6C0}
+:root[data-accent=pastel] .neg{color:#F5B8C4}
+:root[data-accent=pastel] .card.hero .val,:root[data-accent=pastel] .t-big{color:#F7E08A}
+/* Disabled buttons stay readable */
+.btn:disabled{opacity:1;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);box-shadow:none;cursor:default}
 </style>
 </head>
 <body>
@@ -9512,6 +9528,7 @@ const ACCENT_KEY = "rampart-accent";
 const ACCENTS = {
   brass: {name: "Brass", desc: "Gold on buttons and highlights", light: "#8A6A2E", dark: "#A8823F", sw: ["#8A6A2E", "#C9A35C"]},
   mono: {name: "Mono", desc: "No accent color, just black and white", light: "#141414", dark: "#4A4A4A", sw: ["#141414", "#FFFFFF"]},
+  pastel: {name: "Pastel", desc: "Mint in, blush out, lavender for progress, butter for big numbers", light: "#5E8F78", dark: "#9EE6C0", sw: ["#F7E08A", "#9EE6C0"]},
 };
 const curAccent = () => { try { const a = localStorage.getItem(ACCENT_KEY); return ACCENTS[a] ? a : "brass"; } catch(e) { return "brass"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
