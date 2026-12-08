@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lT4N2iu5+hvF6gdxP4JscJ6n3BdgemFn2n6lcy4W1cI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="309bf6475e56">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IJqMhp6y2XkyKorFhKrrGI5+Oe+7N0oQ93Fv9VcjvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="2f2b2da4c3d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4024,7 +4024,7 @@ const hoursOn = () => !isSalary() && !!(S.shifts && S.shifts.on && Number(S.shif
 const holMult = () => (PR() && Number(PR().holMult)) || 1.5;
 function defaultHours(){ const p = PR(); return {reg: p ? Number(p.regHours) || 0 : 0, ot: 0, hol: 0, other: 0, note: ""}; }
 function plannedHours(d){ const h = S.payHours && S.payHours[d]; return Object.assign(defaultHours(), h || {}); }
-const isDefaultHours = h => { const z = defaultHours(); return Number(h.reg) === z.reg && !Number(h.ot) && !Number(h.hol) && !Number(h.other) && !h.note; };
+const isDefaultHours = h => { const z = defaultHours(); return Number(h.reg) === z.reg && !Number(h.ot) && !Number(h.hol) && !Number(h.other) && !Number(h.net) && !h.note; };
 function payGross(h){
   const p = PR(); if (!p) return 0; const r = Number(p.rate) || 0, n = v => Math.max(0, Number(v) || 0);
   return Math.max(0, r2(n(h.reg) * r + n(h.ot) * r * (Number(p.otMult) || 1.5) + n(h.hol) * r * holMult() + (Number(h.other) || 0)));
@@ -4047,6 +4047,7 @@ const basePay = () => hoursOn() ? payNet(defaultHours()) : S.pay ? S.pay.amount 
 // What an upcoming paycheck is expected to be
 function expectedPay(date){
   const h = plannedHours(date);
+  if (h.net > 0) return r2(h.net);   // you typed the take-home that reached your bank
   if (hoursOn()) return payNet(h);
   return Math.max(0, r2((S.pay ? S.pay.amount : 0) + (Number(h.other) || 0)));
 }
@@ -5818,24 +5819,26 @@ function payExtraModal(date){
       ${on ? `<span class="muted small">Overtime usually shows up on the paycheck after the week you worked it.</span>` : ""}</div>
     ${on ? hoursFields(h) : `<div class="field"><label>Change to this paycheck <span class="muted">(bonus, unpaid time off…)</span></label><input name="other" inputmode="decimal" value="${h.other ? h.other : ""}" placeholder="$0.00"><span class="muted small">Use a minus sign for less pay.${isSalary() ? "" : ` Paid by the hour? <a href="#" data-act="pxSetupEst">Set up pay rates</a> to enter hours instead.`}</span></div>`}
     <div class="field"><label>Note <span class="muted">(optional)</span></label><input name="note" maxlength="80" value="${esc(h.note || "")}" placeholder="Covered Saturday, Thanksgiving…"></div>
+    <div class="field"><label>Take-home that reached your bank <span class="muted">(optional)</span></label><input name="net" inputmode="decimal" value="${h.net ? h.net.toFixed(2) : ""}" placeholder="Leave blank to use the estimate"><span class="muted small">Type the amount from your pay stub or bank to replace the estimate below.</span></div>
     <div class="px-total" id="pxTotal"></div>
     ${S.payHours && S.payHours[date] ? `<p style="margin:8px 0 0"><a href="#" class="small" id="pxClear">Back to your usual ${on ? "hours" : "pay"}</a></p>` : ""}`, fd => {
     const f = $("#mform");
     if (on && !checkHours(f)) return false;
     const d = fd.day, nh = on ? readHours(f) : Object.assign(defaultHours(), {other: num(fd.other)});
     nh.note = (fd.note || "").trim();
+    nh.net = num(fd.net) > 0 ? r2(num(fd.net)) : 0;
     setPayHours(d, nh); save(); toast(`${longDate(d)} paycheck: about ${money(expectedPay(d))}`);
   }, "Save");
   const f = $("#mform");
   const preview = () => {
     const d = f.elements.day.value;
     if (!on) { const tot = Math.max(0, r2(basePay() + num(f.elements.other.value))); $("#pxTotal").innerHTML = `<span>Usual paycheck</span><b>${money(basePay())}</b><span class="k">${longDate(d)} paycheck</span><b class="k ${tot > basePay() ? "pos" : tot < basePay() ? "neg" : ""}">${money(tot)}</b>`; return; }
-    const nh = readHours(f), g = payGross(nh), n = payNet(nh);
+    const nh = readHours(f), g = payGross(nh), typed = num(f.elements.net.value), n = typed > 0 ? r2(typed) : payNet(nh);
     $("#pxTotal").innerHTML = `<span>Before deductions</span><b>${money(g)}</b><span>Deductions (${whPct()}%)</span><b>−${money(r2(g - n))}</b><span class="k">${longDate(d)} take-home</span><b class="k ${n > basePay() ? "pos" : n < basePay() ? "neg" : ""}">${money(n)}</b>`;
   };
   f.elements.day.onchange = () => { const w = plannedHours(f.elements.day.value);
-    if (on) ["reg", "ot", "hol"].forEach(k => f.elements[k].value = w[k] ? +w[k] : ""); f.elements.other.value = w.other ? w.other : ""; f.elements.note.value = w.note || ""; preview(); };
-  ["reg", "ot", "hol", "other"].forEach(n => { if (f.elements[n]) f.elements[n].oninput = preview; });
+    if (on) ["reg", "ot", "hol"].forEach(k => f.elements[k].value = w[k] ? +w[k] : ""); f.elements.other.value = w.other ? w.other : ""; f.elements.note.value = w.note || ""; f.elements.net.value = w.net ? w.net.toFixed(2) : ""; preview(); };
+  ["reg", "ot", "hol", "other", "net"].forEach(n => { if (f.elements[n]) f.elements[n].oninput = preview; });
   const c = $("#pxClear"); if (c) c.onclick = ev => { ev.preventDefault(); const d = f.elements.day.value, was = S.payHours[d]; setPayHours(d, null); $("#modal").close(); save();
     toast(`${shortDate(d)} paycheck is back to your usual ${on ? "hours" : "pay"}`, () => { setPayHours(d, was); save(); }); };
   preview();
@@ -5843,7 +5846,7 @@ function payExtraModal(date){
 function setPayHours(d, h){
   S.payHours = S.payHours || {};
   if (!h || isDefaultHours(Object.assign(defaultHours(), h))) delete S.payHours[d];
-  else { const x = {}; for (const k of ["reg", "ot", "hol", "other"]) x[k] = r2(Number(h[k]) || 0); if (h.note) x.note = h.note; S.payHours[d] = x; }
+  else { const x = {}; for (const k of ["reg", "ot", "hol", "other", "net"]) x[k] = r2(Number(h[k]) || 0); if (h.note) x.note = h.note; S.payHours[d] = x; }
   for (const k of Object.keys(S.payHours)) if (k < addDays(todayISO(), -400)) delete S.payHours[k];
 }
 // Log a paycheck: its hours (if you use pay rates), what reached your bank, and whether to add it to your checking balance
