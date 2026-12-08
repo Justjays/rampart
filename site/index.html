@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TxWzJX1BiaRsgTUhG9KqjkPV5gPsvXPwvtTEKaHCLgE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="a38b23e9c386">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+6qfFFPekeNt9f8cL0ElROOyCgRhqj6sr68QN7AKlpE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="3d529b7e3e7f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1779,6 +1779,25 @@ td.c-name > .cat-ico{vertical-align:-8px}
 .lf2-del:hover{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)} .lf2-del .ico{width:17px;height:17px}
 .labs-gone{margin:12px 6px 0;font-size:13px} .labs-gone summary{cursor:pointer;color:var(--muted)}
 .lf2-gone{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+/* Labs layout (Dec 8 revamp): feature rows across the top in one panel, open features full width below */
+.lx-list{padding:18px 18px 16px}
+.lx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 4px}
+.lx-head > div:first-child{display:flex;flex-direction:column;gap:2px} .lx-head b{font-size:17px;font-weight:650}
+.lx-tools{display:flex;gap:8px;flex-wrap:wrap}
+.lx-hint{margin:6px 4px 4px}
+.lx-group{font-size:12px;font-weight:600;color:var(--faint);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.04em}
+.lx-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lx-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:4px 10px 4px 0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:-1px 0 0 -1px;min-width:0}
+.lx-row:hover{background:var(--hover)} .lx-row.open{background:var(--accent-soft)}
+.lx-name{all:unset;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:10px 4px 10px 14px;min-width:0;border-radius:10px}
+.lx-name:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lx-chk{flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--bg,#000)}
+.lx-row.open .lx-chk{background:var(--good);border-color:var(--good)} .lx-row:not(.on) .lx-chk{opacity:.5}
+.lx-t{display:flex;flex-direction:column;gap:2px;min-width:0} .lx-t b{font-size:14.5px;font-weight:600} .lx-t span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.lx-row:not(.on) .lx-t b{color:var(--muted);font-weight:500} .lx-row.open .lx-t b{color:var(--accent-text,var(--accent))}
+.lx-panel{margin-top:22px;scroll-margin-top:70px} .lx-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px} .lx-ph .labs-title{margin:0} .lx-ph > .btn{margin-left:auto}
+.lx-empty{margin-top:18px}
+@media (max-width:860px){ .lx-rows{grid-template-columns:1fr} .lx-list{padding:14px 12px} }
 .labs-title{font-size:22px;margin:2px 0 12px;letter-spacing:-.02em}
 .labs-wrap.wide{grid-template-columns:1fr} .labs-wrap.wide .labs-col{display:none} .labs-back{margin:0 0 12px}
 .labs-main{min-width:0;scroll-margin-top:70px} .labs-title.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -2498,8 +2517,6 @@ dialog#modal[open] #mbody{border-top:1px solid transparent}
 .lpl-wk{display:flex;gap:4px} .lpl-wk i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)} .lpl-wk i.on{background:var(--good);border-color:var(--good)}
 .lpl-have{white-space:nowrap}
 .lpl-notes .field{margin-bottom:10px}
-.labs-body .home-hero{grid-template-columns:minmax(0,1fr)}
-.labs-body .home-hero .hh-side{padding-left:0;border-left:0;border-top:1px solid rgba(242,250,246,.16);margin-top:22px;padding-top:20px}
 #lplPasteIn{width:100%;box-sizing:border-box;font:inherit;min-height:160px}
 @media (max-width:860px){ .lpl-h{flex-wrap:wrap} .lpl-have{padding:4px 8px;font-size:12px} }
 /* ================= LIFE (test, Dec 8, 2026): same panels, rows and buttons as the money pages ================= */
@@ -7877,45 +7894,53 @@ function labIns(){
     ${L.ins.hidden.length ? `<div class="card" style="margin-top:14px"><h2>Hidden kinds</h2><div class="lf-chips">${L.ins.hidden.map(k => `<button class="btn small" data-act="labInsShow" data-id="${k}">Show ${kinds[k].toLowerCase()} again</button>`).join("")}</div></div>` : ""}`;
 }
 
+// ---------- Labs layout (Dec 8 revamp, shared by money Labs and Life Labs): every feature is a row in one panel at the top;
+// tap rows to open them (as many as you like) and each opens full width below the list, in list order.
+function labsGrid(o){
+  const row = k => { const [, l, d] = o.F[k], isOn = o.isOn(k), op = isOn && o.isOpen(k);
+    return `<div class="lx-row ${isOn ? "on" : ""} ${op ? "open" : ""}"><button type="button" class="lx-name" data-act="${o.openAct}" data-id="${k}" aria-expanded="${op}" aria-controls="lx-${k}"><span class="lx-chk" aria-hidden="true">${op ? "✓" : ""}</span><span class="lx-t"><b>${l}</b><span>${d}</span></span></button>
+      <label class="sw" title="${isOn ? "Turn off" : "Turn on"}"><input type="checkbox" role="switch" ${o.onAttr}="${k}" ${isOn ? "checked" : ""} aria-label="${esc(l)}"><i></i></label>${o.del ? o.del(k) : ""}</div>`; };
+  const order = o.groups.flatMap(g => g[1]), on = order.filter(o.isOn), open = on.filter(o.isOpen);
+  return `<div class="card lx-list"><div class="lx-head"><div><b>${o.title}</b><span class="muted small">${on.length} on · ${open.length} open · ${order.length} in Labs</span></div>
+      <div class="lx-tools">${on.length > open.length ? `<button type="button" class="btn small" data-act="${o.allAct}" data-id="1">Open all that are on</button>` : ""}${open.length ? `<button type="button" class="btn small ghost" data-act="${o.allAct}" data-id="0">Close all</button>` : ""}</div></div>
+    <p class="note small lx-hint">Tap a feature to open it below. Open as many as you like; tap again to close. The switch turns a feature on or off.</p>
+    ${o.groups.map(([g, keys]) => `<div class="lx-group">${g}</div><div class="lx-rows">${keys.map(row).join("")}</div>`).join("") || `<div class="empty">Labs is empty.</div>`}
+    ${o.footer || ""}</div>
+    ${open.length ? open.map(k => `<section class="lx-panel" id="lx-${k}"><div class="lx-ph"><h2 class="labs-title">${o.F[k][1]}</h2><button type="button" class="btn small ghost" data-act="${o.openAct}" data-id="${k}">Close</button></div><div class="labs-body">${o.body(k)}</div></section>`).join("")
+      : `<div class="card empty lx-empty">${on.length ? "Tap a feature above to open it here." : "Turn on a feature to try it. It opens here."}</div>`}`;
+}
+const labsScrollTo = k => requestAnimationFrame(() => { const m = document.getElementById("lx-" + k); if (m) m.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
+let labOpenSet = null;
 Object.assign(views, {
   labs(){
     const L = LB(), gone = L.removed || {}, F = Object.fromEntries(LAB_FEATURES.map(f => [f[0], isSalary() && LAB_SALARY_DESC[f[0]] ? [f[0], f[1], LAB_SALARY_DESC[f[0]]] : f])), keep = ([g, keys]) => [g, keys.filter(k => F[k] && !gone[k] && !(isSalary() && LAB_HOURLY_ONLY.includes(k)))];
-    const groups = LAB_GROUPS.map(keep).filter(([, k]) => k.length), tests = LAB_TEST_GROUPS.map(keep).filter(([, k]) => k.length);
-    const order = groups.concat(tests).flatMap(g => g[1]), on = order.filter(k => L.on[k]), live = LAB_GROUPS.concat(LAB_TEST_GROUPS).flatMap(g => g[1]);
-    const goneKeys = Object.keys(gone).filter(k => gone[k] && F[k] && live.includes(k)), nGone = goneKeys.length;
-    if (!on.includes(labTab)) labTab = on.length ? on[0] : "";
-    const row = k => { const [, l, d] = F[k], isOn = !!L.on[k];
-      return `<div class="lf2 ${isOn ? "on" : ""} ${k === labTab && isOn ? "cur" : ""}">
-        <button type="button" class="lf2-name" data-act="labOpen" data-id="${k}" ${k === labTab && isOn ? 'aria-current="true"' : ""}><b>${l}</b><span>${d}</span></button>
-        <label class="sw" title="${isOn ? "Turn off" : "Turn on"}"><input type="checkbox" role="switch" data-labon="${k}" ${isOn ? "checked" : ""} aria-label="${esc(l)}"><i></i></label>
-        <button type="button" class="lf2-del" data-act="labRemove" data-id="${k}" aria-label="Delete ${esc(l)} from Labs" title="Delete from Labs">${icon("trash")}</button></div>`; };
-    const wide = ["billsux"].includes(labTab) && L.on[labTab] && !labListOpen;
-    return `${wide ? `<div class="labs-back"><button class="btn small" data-act="labListToggle">‹ All Labs features</button></div>` : ""}<div class="labs-wrap ${wide ? "wide" : ""}">
-      <div class="labs-col"><aside class="card labs-side"><div class="labs-side-h"><b>Features</b><span class="muted small">${on.length} on · ${order.length} in Labs</span></div>
-        ${groups.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("") || `<div class="empty">Labs is empty.</div>`}
-        ${nGone ? `<details class="labs-gone"><summary>${nGone} deleted · bring one back</summary>${goneKeys.map(k => `<div class="lf2-gone"><span>${F[k][1]}</span><button class="btn small" data-act="labRestore" data-id="${k}">Bring back</button></div>`).join("")}</details>` : ""}
-        <p class="note small" style="margin:10px 8px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p></aside>
-      ${tests.length ? `<aside class="card labs-side labs-test"><div class="labs-side-h"><b>Testing</b><span class="muted small">Changes to the app itself</span></div>
-        ${tests.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("")}</aside>` : ""}</div>
-      <section class="labs-main" id="labsMain">${on.length && LAB_VIEWS[labTab] ? `<h2 class="labs-title">${F[labTab][1]}</h2><div class="labs-body">${LAB_VIEWS[labTab]()}</div>` : `<div class="card empty">Turn on a feature to try it. Its page opens here.</div>`}</section></div>`;
+    const groups = LAB_GROUPS.map(keep).filter(([, k]) => k.length), tests = LAB_TEST_GROUPS.map(keep).filter(([, k]) => k.length), live = LAB_GROUPS.concat(LAB_TEST_GROUPS).flatMap(g => g[1]);
+    const goneKeys = Object.keys(gone).filter(k => gone[k] && F[k] && live.includes(k)), nGone = goneKeys.length, all = groups.concat(tests.map(([g, k]) => [`Testing · ${g}`, k]));
+    if (!labOpenSet) { const first = all.flatMap(g => g[1]).filter(k => L.on[k]); labOpenSet = new Set(first.includes(labTab) ? [labTab] : first.slice(0, 1)); }
+    return labsGrid({title: "Labs features", groups: all, F, isOn: k => !!L.on[k], isOpen: k => labOpenSet.has(k) && !!LAB_VIEWS[k], openAct: "labOpen", allAct: "labAll", onAttr: "data-labon",
+      del: k => `<button type="button" class="lf2-del" data-act="labRemove" data-id="${k}" aria-label="Delete ${esc(F[k][1])} from Labs" title="Delete from Labs">${icon("trash")}</button>`,
+      footer: `${nGone ? `<details class="labs-gone"><summary>${nGone} deleted · bring one back</summary>${goneKeys.map(k => `<div class="lf2-gone"><span>${F[k][1]}</span><button class="btn small" data-act="labRestore" data-id="${k}">Bring back</button></div>`).join("")}</details>` : ""}<p class="note small" style="margin:12px 4px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p>`,
+      body: k => LAB_VIEWS[k]()});
   },
 });
 Object.assign(TITLES, {labs: "Labs"});
 Object.assign(SUBTITLES, {labs: "New features being tested, kept separate from the rest of Rampart"});
-document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.labon; if (!k) return; const L = LB(); L.on[k] = e.target.checked; if (e.target.checked) labTab = k; save(); });
+document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.labon; if (!k) return; const L = LB(); L.on[k] = e.target.checked; labOpenSet = labOpenSet || new Set(); if (e.target.checked) { labTab = k; labOpenSet.add(k); } else labOpenSet.delete(k); save(); if (e.target.checked) labsScrollTo(k); });
 const LAB_DATA = {paid: ["paid", "paidLog"], shift: ["shiftq"], nws: ["nws"], split: ["splits"], ins: ["ins"], hrs: ["hoursPerCheck"], ret: ["ret"], credit: ["credit"], health: ["health"], wish: ["wish"], tax: ["tax"], stub: ["stubs"], pto: ["pto"], side: ["side"], take: ["take", "hoursPerCheck"], inv: ["inv"], grow: ["grow"],
   cards: ["cardinfo"], run: ["run"], insure: ["insure"], car: ["cars"], home: ["home"], loan: ["loan"], settle: ["settle"], back: ["back"], gifts: ["gifts"], kidc: ["kidc"], subs: ["subVerdict"], saved: ["saved"], taxtags: ["taxtags"], accts: ["acctlist"]};
 Object.assign(actions, {
   labTab(k){ labTab = k; labListOpen = false; render(); },
   labListToggle(){ labListOpen = !labListOpen; render(); window.scrollTo(0, 0); },
-  labOpen(k){ const L = LB(); if (!L.on[k]) { L.on[k] = true; save(); } labTab = k; labListOpen = false; render(); if (innerWidth < 861) { const m = $("#labsMain"); if (m) m.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } },
+  labOpen(k){ const L = LB(); labOpenSet = labOpenSet || new Set(); if (!L.on[k]) { L.on[k] = true; labOpenSet.add(k); } else if (labOpenSet.has(k)) { labOpenSet.delete(k); render(); return; } else labOpenSet.add(k);
+    labTab = k; labListOpen = false; save(); labsScrollTo(k); },
+  labAll(v){ const L = LB(); labOpenSet = new Set(v === "1" ? LAB_FEATURES.map(f => f[0]).filter(k => L.on[k] && LAB_VIEWS[k]) : []); render(); },
   async labRemove(k){ const L = LB(), f = LAB_FEATURES.find(x => x[0] === k); if (!f) return;
     const keys = (LAB_DATA[k] || []).filter(d => L[d] !== undefined && JSON.stringify(L[d]) !== "{}" && JSON.stringify(L[d]) !== "[]");
     if (!await ask(`Delete ${f[1]} from Labs?${keys.length ? " This also erases what you entered in it." : ""} You can bring it back later, empty.`, "Delete")) return;
     const saved = {on: L.on[k], data: Object.fromEntries((LAB_DATA[k] || []).map(d => [d, L[d]]))};
-    L.removed = L.removed || {}; L.removed[k] = true; L.on[k] = false; (LAB_DATA[k] || []).forEach(d => { delete L[d]; }); if (labTab === k) labTab = ""; save();
+    L.removed = L.removed || {}; L.removed[k] = true; L.on[k] = false; (LAB_DATA[k] || []).forEach(d => { delete L[d]; }); if (labTab === k) labTab = ""; if (labOpenSet) labOpenSet.delete(k); save();
     toast(`${f[1]} deleted`, () => { delete L.removed[k]; L.on[k] = saved.on; Object.entries(saved.data).forEach(([d, v]) => { if (v !== undefined) L[d] = v; }); save(); }); },
-  labRestore(k){ const L = LB(); if (L.removed) delete L.removed[k]; L.on[k] = true; labTab = k; save(); },
+  labRestore(k){ const L = LB(); if (L.removed) delete L.removed[k]; L.on[k] = true; labTab = k; (labOpenSet = labOpenSet || new Set()).add(k); save(); labsScrollTo(k); },
   labNwsSet(v){ const [id, k] = v.split("|"); LB().nws.labels[id] = k; save(); },
   labNwsPreset(v){ const [a, b, c] = v.split("|").map(Number); LB().nws.target = {need: a, want: b, save: c}; save(); },
   labNwsCustom(){ const T = LB().nws.target;
@@ -10746,16 +10771,13 @@ function lplWeekBanner(){ const td = todayISO(), dow = parseISO(td).getDay(), wk
 const LPL_VIEWS = {quick: lplQuickView, adapt: lplAdaptView, fast: lplFastView, money: lplMoneyView, rcal: lplRcalView, paste: lplPasteView, aisle: lplPantryView, kind: lplKindView, week: lplWeekView,
   scan: () => `<div class="card">${lplHead("Where to find it")}<p class="note" style="margin:0">While this is on, Food's quick add box and the Add food window have a <b>Scan</b> button. Point your camera at a package's barcode. Only the barcode number goes to Open Food Facts, and the food is saved to My foods so it works offline next time.</p><div class="d-acts" style="margin-top:12px"><button type="button" class="btn small" data-act="go" data-id="lifefood">Open Food</button></div></div>`,
   household: () => `<div class="card">${lplHead("Where to find it")}<p class="note" style="margin:0">Household sharing is being built. When it's ready, you'll pair with a partner here and share the grocery list, recipes and the dinner plan, while your money and each person's food log stay private.</p></div>`};
+let lplOpenSet = null;
 function lifeLabsView(){
-  const L = LPL(), F = Object.fromEntries(LPL_FEATURES.map(f => [f[0], f])), order = LPL_GROUPS.flatMap(g => g[1]), on = order.filter(lplOn);
-  if (!on.includes(lplTab)) lplTab = on.find(k => !LPL_DEFAULT_ON.includes(k)) || on[0] || "";
-  const row = k => { const [, l, dsc] = F[k], isOn = lplOn(k);
-    return `<div class="lf2 ${isOn ? "on" : ""} ${k === lplTab && isOn ? "cur" : ""}"><button type="button" class="lf2-name" data-act="lplOpen" data-id="${k}" ${k === lplTab && isOn ? 'aria-current="true"' : ""}><b>${l}</b><span>${dsc}</span></button>
-      <label class="sw" title="${isOn ? "Turn off" : "Turn on"}"><input type="checkbox" role="switch" data-lplon="${k}" ${isOn ? "checked" : ""} aria-label="${esc(l)}"><i></i></label></div>`; };
-  return `<div class="labs-wrap"><div class="labs-col"><aside class="card labs-side"><div class="labs-side-h"><b>Life Labs</b><span class="muted small">${on.length} on · ${order.length} in Labs</span></div>
-      ${LPL_GROUPS.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("")}
-      <p class="note small" style="margin:10px 8px 0">New Life ideas being tried out. When one is on, it also shows up on the Life page it belongs to, marked Labs. Turning one off only hides it; nothing is deleted.</p></aside></div>
-    <section class="labs-main" id="labsMain">${lplTab && LPL_VIEWS[lplTab] ? `<h2 class="labs-title">${F[lplTab][1]}</h2><div class="labs-body">${LPL_VIEWS[lplTab]()}</div>` : `<div class="card empty">Turn on an idea to try it. Its page opens here.</div>`}</section></div>`;
+  const F = Object.fromEntries(LPL_FEATURES.map(f => [f[0], f]));
+  if (!lplOpenSet) { const on = LPL_GROUPS.flatMap(g => g[1]).filter(lplOn); lplOpenSet = new Set(on.includes(lplTab) ? [lplTab] : on.filter(k => !LPL_DEFAULT_ON.includes(k)).slice(0, 1)); }
+  return labsGrid({title: "Life Labs", groups: LPL_GROUPS, F, isOn: lplOn, isOpen: k => lplOpenSet.has(k), openAct: "lplOpen", allAct: "lplAll", onAttr: "data-lplon",
+    footer: `<p class="note small" style="margin:12px 4px 0">When a feature is on, it also shows up on the Life page it belongs to, marked Labs. Turning one off only hides it; nothing is deleted.</p>`,
+    body: k => LPL_VIEWS[k]()});
 }
 
 // ---------- where each idea shows up on the regular Life pages
@@ -10793,15 +10815,17 @@ const lplInsertBefore = (html, marker, add) => { if (!add) return html; const i 
       if (k === "pantry") { const t = (f.elements.t.value || "").trim().slice(0, 60); if (!t) return; if (!L.pantry.some(p => p.toLowerCase() === t.toLowerCase())) L.pantry.push(t); save(); const n = document.querySelector(`form[data-lplform="pantry"] input`); if (n) n.focus(); }
       if (k === "note") { L.notes[lplWeekStart(todayISO())] = {good: f.elements.good.value.trim(), next: f.elements.next.value.trim()}; save(); toast("Notes saved"); } }); }; }
 document.addEventListener("change", e => { const t = e.target, ds = t.dataset || {};
-  if (ds.lplon) { const L = LPL(); L.on[ds.lplon] = t.checked; if (t.checked) lplTab = ds.lplon; save(); }
+  if (ds.lplon) { const L = LPL(), k = ds.lplon; L.on[k] = t.checked; lplOpenSet = lplOpenSet || new Set(); if (t.checked) { lplTab = k; lplOpenSet.add(k); } else lplOpenSet.delete(k); save(); if (t.checked) labsScrollTo(k); }
   else if (ds.lplsel === "rcal") { lplRcal = t.value; lplScale = 0; render(); }
   else if (ds.lplpick) { const [rid, i] = ds.lplpick.split("|"), L = LPL(); (L.pick[rid] = L.pick[rid] || {})[i] = Number(t.value); save(); }
   else if (ds.lplper) { const h = LP().habits.find(x => x.id === ds.lplper); if (h) { const n = Number(t.value) || 0; if (n) h.perWeek = n; else delete h.perWeek; save(); } } });
 
 Object.assign(actions, {
   lplNoop(){},
-  lplOpen(k){ const L = LPL(); if (!lplOn(k)) { L.on[k] = true; } lplTab = k; if (k === "week") L.seenWeek = lplWeekStart(todayISO()) + parseISO(todayISO()).getDay(); save(); if (view !== "lifelabs") actions.go("lifelabs"); else render();
-    if (innerWidth < 861) { const m = $("#labsMain"); if (m) m.scrollIntoView({block: "start"}); } },
+  lplOpen(k){ const L = LPL(); lplOpenSet = lplOpenSet || new Set(); const away = view !== "lifelabs";
+    if (!lplOn(k)) { L.on[k] = true; lplOpenSet.add(k); } else if (lplOpenSet.has(k) && !away) { lplOpenSet.delete(k); render(); return; } else lplOpenSet.add(k);
+    lplTab = k; if (k === "week") L.seenWeek = lplWeekStart(todayISO()) + parseISO(todayISO()).getDay(); save(); if (away) actions.go("lifelabs"); labsScrollTo(k); },
+  lplAll(v){ lplOpenSet = new Set(v === "1" ? LPL_GROUPS.flatMap(g => g[1]).filter(lplOn) : []); render(); },
   lplCopyDay(meal){ const add = lplCopy(addDays(lpDay, -1), lpDay, meal || ""); if (!add.length) return; save(); toast(`Copied ${add.length} item${add.length > 1 ? "s" : ""} · ${kc(lplCal(add))} cal`, lplUndoAdd(lpDay, add)); },
   lplSavedLog(id){ const s = LPL().saved.find(x => x.id === id); if (!s) return; const d = LP(), day = view === "lifefood" ? lpDay : todayISO(), l = d.log[day] = d.log[day] || [], meal = s.meal || lpMealGuess();
     const add = s.items.map(e => ({...e, id: uid(), meal})); l.push(...add); save(); toast(`Logged ${s.name} · ${kc(lplCal(add))} cal`, lplUndoAdd(day, add)); },
