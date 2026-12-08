@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7xlBvSEeU3uOPCgcM0ZVoFlkb8S1KuabMcR3a6alqBM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="291e1da9f143">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8AuuhYx8cgTuol/s5lvF1NWUjf9SUdXj4ROcd3Bvf4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="080589314a74">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7074,6 +7074,7 @@ function scheduleFileSave(){
   SF.meta.rev = (SF.meta.rev || 0) + 1; saveMeta();
   if (SF.status === "linked" && SF.handle) { clearTimeout(SF.timer); SF.timer = setTimeout(() => { SF.timer = 0; writeFile(); }, 600); }
   try { syncSchedule(); } catch(e) {}
+  try { if (typeof hhSchedule === "function") hhSchedule(); } catch(e) {}
   updateFileUI();
 }
 async function writeFile(){
@@ -9899,6 +9900,154 @@ async function lpOffLookup(code){
   if (sq) out.g = sq;
   return out;
 }
+// ---------- household sharing (Life Labs "household", test, Dec 8, 2026): the grocery list, recipes and dinner plan shared with the people you live with.
+// Its own phrase and mailbox on the same relay as device sync, locked the same way (PBKDF2 -> HKDF -> AES-256-GCM). Only those three lists go:
+// never money, never anyone's food log, weight or habits. Merged item by item: each grocery item, recipe and planned night keeps the time it last
+// changed on any phone, and the newest change to that one item wins. Deleting is remembered too, so a removed item doesn't come back.
+const HH_KEY = "rampart-household";
+const HH = (() => { try { return JSON.parse(localStorage.getItem(HH_KEY)) || {}; } catch (e) { return {}; } })();
+const hhSave = () => { try { localStorage.setItem(HH_KEY, JSON.stringify(HH)); } catch (e) {} };
+const hhLive = () => !!(HH.on && HH.relay && HH.id && HH.k && !S.demo && CRYPTO_OK && lpLab("household"));
+async function hhDerive(phrase){
+  const enc = new TextEncoder(), base = await crypto.subtle.importKey("raw", enc.encode(syncNorm(phrase)), "PBKDF2", false, ["deriveBits"]);
+  const master = await crypto.subtle.deriveBits({name: "PBKDF2", salt: enc.encode("rampart-household-v1"), iterations: 600000, hash: "SHA-256"}, base, 256);
+  const hk = await crypto.subtle.importKey("raw", master, "HKDF", false, ["deriveBits"]);
+  const part = (info, bits) => crypto.subtle.deriveBits({name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: enc.encode(info)}, hk, bits);
+  return {id: syncHex(await part("rampart-household id", 128)), auth: syncHex(await part("rampart-household auth", 256)), k: b64(await part("rampart-household key", 256))};
+}
+const hhKeyObj = () => crypto.subtle.importKey("raw", unb64(HH.k), "AES-GCM", false, ["encrypt", "decrypt"]);
+async function hhLock(obj){
+  const raw = new TextEncoder().encode(JSON.stringify(obj)), z = await syncGz(raw, "z"), body = z || raw, iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv, additionalData: new TextEncoder().encode(HH.id)}, await hhKeyObj(), body));
+  const out = new Uint8Array(16 + ct.length); out.set([82, 83, 49, z ? 1 : 0]); out.set(iv, 4); out.set(ct, 16); return out;
+}
+async function hhUnlock(buf){
+  const u = new Uint8Array(buf); if (u[0] !== 82 || u[1] !== 83 || u[2] !== 49) throw new Error("format");
+  const pt = new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: u.slice(4, 16), additionalData: new TextEncoder().encode(HH.id)}, await hhKeyObj(), u.slice(16)));
+  return JSON.parse(new TextDecoder().decode(u[3] ? await syncGz(pt, "u") : pt));
+}
+const hhReq = (method, q, body) => { const headers = {"x-auth": HH.auth}; if (method === "PUT") { headers["if-match"] = String(HH.ver || 0); headers["content-type"] = "application/octet-stream"; }
+  return fetch(`${HH.relay.replace(/\/+$/, "")}/v1/box/${HH.id}${q || ""}`, {method, headers, body, cache: "no-store"}); };
+// The shared lists as one flat map: "g:<id>" grocery items, "r:<id>" recipes, "w:<date>" planned dinners (key -> JSON text)
+function hhLocal(){
+  const d = LP(), m = {}, order = [];
+  d.grocery.forEach(x => { m["g:" + x.id] = JSON.stringify(x); order.push("g:" + x.id); });
+  d.recipes.forEach(x => { m["r:" + x.id] = JSON.stringify(x); order.push("r:" + x.id); });
+  Object.keys(d.week).forEach(k => { if (d.week[k]) m["w:" + k] = JSON.stringify(d.week[k]); });
+  return {m, order};
+}
+// Stamp what changed here since the last sync: new or edited items get now, removed ones become "deleted at now"
+function hhStamp(){
+  const {m, order} = hhLocal(), snap = HH.snap || {}, tomb = HH.tomb || {}, now = Date.now(), items = {};
+  for (const k in m) items[k] = snap[k] && snap[k][0] === m[k] ? {v: m[k], u: snap[k][1]} : {v: m[k], u: now};
+  for (const k in snap) if (!(k in m) && !(tomb[k] >= snap[k][1])) tomb[k] = now;
+  for (const k in tomb) if (k in m && items[k].u > tomb[k]) delete tomb[k];   // added back after a delete
+  return {items, tomb, order};
+}
+// Item by item: newest change wins; a delete wins over anything older than it. Deletes are forgotten after 60 days.
+function hhMerge(a, b){
+  const items = {}, tomb = {}, old = Date.now() - 60 * 864e5;
+  for (const t of [a.tomb, b.tomb]) for (const k in t || {}) if (t[k] > old) tomb[k] = Math.max(tomb[k] || 0, t[k]);
+  for (const src of [a.items, b.items]) for (const k in src || {}) { const x = src[k]; if (!items[k] || x.u > items[k].u || (x.u === items[k].u && x.v > items[k].v)) items[k] = x; }
+  for (const k in items) if (tomb[k] >= items[k].u) delete items[k]; else delete tomb[k];
+  const order = []; for (const o of [a.order || [], b.order || []]) for (const k of o) if (items[k] && !order.includes(k)) order.push(k);
+  for (const k in items) if (!order.includes(k) && !k.startsWith("w:")) order.push(k);
+  return {items, tomb, order};
+}
+function hhApply(M){
+  const d = LP(), parse = v => { try { return JSON.parse(v); } catch (e) { return null; } };
+  d.grocery = M.order.filter(k => k.startsWith("g:")).map(k => parse(M.items[k].v)).filter(Boolean);
+  d.recipes = M.order.filter(k => k.startsWith("r:")).map(k => parse(M.items[k].v)).filter(Boolean);
+  const week = {}; for (const k in M.items) if (k.startsWith("w:")) { const v = parse(M.items[k].v); if (v) week[k.slice(2)] = v; }
+  d.week = week;
+}
+// Joining: a recipe or open grocery item you both already have (same name) is kept once, using the household's copy
+function hhJoinDedupe(R){
+  const d = LP(), parse = v => { try { return JSON.parse(v); } catch (e) { return null; } }, rn = {}, gt = new Set();
+  for (const k in R.items || {}) { const v = parse(R.items[k].v); if (!v) continue; if (k.startsWith("r:") && v.name) rn[v.name.trim().toLowerCase()] = v.id; if (k.startsWith("g:") && !v.done && v.text) gt.add(v.text.trim().toLowerCase()); }
+  d.recipes = d.recipes.filter(x => { const id = rn[(x.name || "").trim().toLowerCase()]; if (!id || id === x.id) return true; for (const day in d.week) if (d.week[day] && d.week[day].recipeId === x.id) d.week[day] = {...d.week[day], recipeId: id}; return false; });
+  d.grocery = d.grocery.filter(x => x.done || !gt.has((x.text || "").trim().toLowerCase()) || (R.items || {})["g:" + x.id]);
+  return hhStamp();
+}
+let _hhBusy = false, _hhAgain = false, _hhTimer = 0;
+async function hhSyncNow(why){
+  if (!hhLive()) return;
+  if (_hhBusy) { _hhAgain = true; return; }
+  _hhBusy = true;
+  try {
+    for (let tries = 0; tries < 4; tries++) {
+      let L = hhStamp();
+      const r = await hhReq("GET", "?since=0");
+      if (!r.ok && r.status !== 404) throw new Error(r.status === 403 ? "That phrase doesn't match this household." : `Relay said ${r.status}.`);
+      const ver = r.status === 404 ? 0 : Number(r.headers.get("x-ver")) || 0, R = r.status === 404 ? {items: {}, tomb: {}, order: []} : await hhUnlock(await r.arrayBuffer());
+      if (r.status === 404 && HH.ver) { HH.gone = true; hhSave(); throw new Error("The household was reset on another phone. Join again with the new phrase."); }
+      if (why === "first" && r.ok) { L = hhJoinDedupe(R); }
+      const M = hhMerge(L, R), mj = JSON.stringify([M.items, M.tomb]), before = JSON.stringify(hhLocal().m);
+      hhApply(M);
+      HH.snap = Object.fromEntries(Object.entries(M.items).map(([k, x]) => [k, [x.v, x.u]])); HH.tomb = M.tomb; HH.ver = ver;
+      const changedHere = JSON.stringify(hhLocal().m) !== before;
+      if (mj !== JSON.stringify([R.items || {}, R.tomb || {}])) {
+        const p = await hhReq("PUT", "", await hhLock({v: 1, ...M}));
+        if (p.status === 409) { hhSave(); continue; }
+        if (!p.ok) throw new Error(p.status === 507 ? "Your relay is full. Raise MAX_BOXES in the relay settings." : `Relay said ${p.status}.`);
+        HH.ver = (await p.json()).ver;
+      }
+      HH.at = Date.now(); HH.err = ""; hhSave();
+      if (changedHere) { _hhQuiet = true; save(); _hhQuiet = false; if (why !== "push" && why !== "first") toast("Grocery list and dinners updated from your household"); }
+      break;
+    }
+  } catch (e) { HH.err = e && e.message && !/fetch|network|load/i.test(e.message) ? e.message : "Can't reach your relay. Check your connection."; hhSave(); }
+  finally { _hhBusy = false; const st = $("#hhStatus"); if (st) st.innerHTML = hhStatusHTML(); if (_hhAgain) { _hhAgain = false; setTimeout(() => hhSyncNow("again"), 300); } }
+}
+let _hhQuiet = false;
+function hhSchedule(){ if (_hhQuiet || !hhLive()) return; clearTimeout(_hhTimer); _hhTimer = setTimeout(() => hhSyncNow("push"), 2000); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") hhSyncNow("open"); });
+setInterval(() => { if (document.visibilityState === "visible" && hhLive() && isLife(view)) hhSyncNow("tick"); }, 30000);
+setTimeout(() => hhSyncNow("open"), 2500);
+const hhStatusHTML = () => HH.gone ? `<span class="neg">This household was reset on another phone.</span> Stop sharing here, then join again with the new phrase.` : HH.err ? `<span class="neg">${esc(HH.err)}</span>${HH.at ? ` Last shared ${whenStr(HH.at)}.` : ""}` : HH.at ? `Shared · updated ${whenStr(HH.at)}` : "Sharing…";
+// The card at the bottom of Meals
+function hhCard(){
+  if (!lpLab("household")) return "";
+  const head = `<h2>Share with your household <span class="pill">Labs</span></h2>`;
+  const what = `<p class="note" style="margin-top:0">Shares only the <b>grocery list</b>, <b>recipes</b> and <b>dinner plan</b> with the people you live with. Money, food logs, weight and habits stay private on each phone. If two of you change the list at the store, both changes are kept.</p>`;
+  if (!CRYPTO_OK) return `<div class="card" style="margin-top:16px">${head}<p class="note" style="margin:0">This browser can't do the encryption sharing needs. Open Rampart from your website in Safari or Chrome.</p></div>`;
+  if (!HH.on) return `<div class="card" style="margin-top:16px">${head}${what}<div class="d-acts"><button type="button" class="btn small primary" data-act="hhStart">Start sharing</button><button type="button" class="btn small" data-act="hhJoin">Join with a phrase</button></div></div>`;
+  return `<div class="card" style="margin-top:16px">${head}<div class="sy-status" id="hhStatus">${hhStatusHTML()}</div>
+    <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small primary" data-act="hhNowBtn">Share now</button><button type="button" class="btn small" data-act="hhPhrase">Show household phrase</button><button type="button" class="btn small ghost" data-act="hhOff">Stop sharing on this phone</button></div>
+    <p class="note small" style="margin:12px 0 0">Shared with anyone who has the household phrase. Relay: ${esc(HH.relay)}</p></div>`;
+}
+const hhRelayField = () => `<div class="field"><label>Relay address</label><input name="relay" required placeholder="https://sync.yourdomain.com" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(HH.relay || (typeof SY !== "undefined" && SY.relay) || "")}"><small class="muted">The same relay you use for sync between devices works. Each person needs it once.</small></div>`;
+const hhRelayOk = r => /^https:\/\/[^\s/]+\.[^\s/]+/i.test(r) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(r);
+async function hhBegin(phrase, relay, fresh){
+  Object.assign(HH, await hhDerive(phrase), {phrase, relay, on: true, ver: 0, snap: {}, tomb: {}, gone: false, err: "", at: 0}); hhSave();
+  if (fresh) { const r = await hhReq("GET", "?since=0"); if (r.ok) { Object.assign(HH, {on: false}); hhSave(); throw new Error("That phrase is already in use. Try again."); } }
+  await hhSyncNow("first");
+  if (HH.err) { const e = HH.err; Object.assign(HH, {on: false}); hhSave(); throw new Error(e); }
+}
+Object.assign(actions, {
+  hhStart(){
+    if (S.demo) { notify("Household sharing is off while you're exploring sample data."); return; }
+    modal("Share with your household", `<p class="note" style="margin-top:0">Your grocery list, recipes and dinner plan go to your relay, locked with a new household phrase. Give the phrase to the people you live with, and they join from their own phone.</p>${hhRelayField()}`, fd => {
+      const relay = (fd.relay || "").trim(); if (!hhRelayOk(relay)) { alertField("relay", "Enter your relay address, like https://sync.yourdomain.com"); return false; }
+      const phrase = syncNewPhrase(); toast("Setting up…");
+      hhBegin(phrase, relay, true).then(() => { render(); actions.hhPhrase(); }).catch(e => notify(`Couldn't start sharing. ${e.message || ""}`));
+    }, "Start sharing");
+  },
+  hhJoin(){
+    if (S.demo) { notify("Household sharing is off while you're exploring sample data."); return; }
+    modal("Join your household", `<p class="note" style="margin-top:0">Type the household phrase from the phone that started sharing. Your grocery list, recipes and dinner plan are combined with theirs, and nothing is lost.</p>${hhRelayField()}
+      <div class="field"><label>Household phrase</label><input name="phrase" required placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24"></div>`, fd => {
+      const relay = (fd.relay || "").trim(), n = syncNorm(fd.phrase);
+      if (!hhRelayOk(relay)) { alertField("relay", "Enter the relay address, like https://sync.yourdomain.com"); return false; }
+      if (n.length !== 16) { alertField("phrase", "The phrase has 16 letters and numbers, like ABCD-EFGH-JKMN-PQRS."); return false; }
+      toast("Joining…");
+      hhBegin(n.match(/.{4}/g).join("-"), relay, false).then(() => { render(); toast("You're sharing with your household"); }).catch(e => notify(`Couldn't join. ${e.message || ""}`));
+    }, "Join");
+  },
+  hhPhrase(){ modal("Household phrase", `<div class="sy-phrase">${esc(HH.phrase || "")}</div><p class="note small" style="margin:10px 0 0">On the other phone: Life, Meals, Share with your household, Join with a phrase. Use the same relay address. Anyone with this phrase and the relay address can see and change your shared lists, so only give it to people you live with.</p>`, () => {}, "Done", null); },
+  hhNowBtn(){ hhSyncNow("now").then(() => toast(HH.err ? "Couldn't share right now" : "Shared")); },
+  async hhOff(){ if (!(await ask("Stop sharing on this phone? Your lists stay here as they are. Others keep sharing with each other."))) return; for (const k of Object.keys(HH)) delete HH[k]; hhSave(); render(); }
+});
 // ================= views =================
 function lifeTodayView(){
   const d = LP(), td = todayISO(), t = lpTargets(), tot = lpTotals(td), hs = d.habits.filter(h => lpDue(h, td)), hd = hs.filter(h => lpDid(h, td)).length;
@@ -9983,7 +10132,7 @@ function lpWeightCard(){
 function lifeMealsView(){
   const tabs = [["week", "This week"], ["recipes", "Recipes"], ["grocery", "Grocery list"]];
   const seg = `<div class="seg act-tabs lp-seg" role="tablist" aria-label="Meals">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${lpMealTab === k}" class="${lpMealTab === k ? "on" : ""}" data-act="lpMealTab" data-id="${k}">${l}${k === "grocery" && LP().grocery.filter(g => !g.done).length ? ` <i class="navbadge">${LP().grocery.filter(g => !g.done).length}</i>` : ""}</button>`).join("")}</div>`;
-  return seg + (lpMealTab === "recipes" ? lpRecipesHTML() : lpMealTab === "grocery" ? lpGroceryHTML() : lpWeekHTML());
+  return seg + (lpMealTab === "recipes" ? lpRecipesHTML() : lpMealTab === "grocery" ? lpGroceryHTML() : lpWeekHTML()) + hhCard();
 }
 function lpWeekHTML(){
   const days = lpWeekDays(lpWeek), td = todayISO(), d = LP();
@@ -10371,7 +10520,8 @@ Object.assign(views, {
           "You run your own relay on your own Cloudflare account. No shared server sitting on everyone's data.",
           "The relay only accepts locked Rampart copies, up to 20 MB each, and holds a limited number of mailboxes.",
           "Every locked copy carries a built-in seal. If it's changed in transit, it won't unlock and gets thrown out.",
-          "Lost a device? <b>Make a new phrase</b> cuts it off instantly."])}
+          "Lost a device? <b>Make a new phrase</b> cuts it off instantly.",
+          "Household sharing in Life uses its own phrase and sends only the grocery list, recipes and dinner plan, locked the same way. Money, food logs, weight and habits never go."])}
         ${grp("The page only runs its own code", [
           "A strict security policy lets only Rampart's own built-in script run, matched by its exact fingerprint. Everything else is blocked.",
           "Names, bank descriptions and file contents are always treated as text, so a booby-trapped bank file or backup can't run code.",
