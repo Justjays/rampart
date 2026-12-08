@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+S0695RTJHeI174EOn10yygGEKE5aHqaAfB8wAxpw60='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="df0d8cf61f0c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hGPm9rVSkWAvnK0D8t+pEfUhYworYI6c1M8oZG/if7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="7292adba8205">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2251,6 +2251,12 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .bc-wrap .bc-add{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:10px;padding:16px;border-radius:22px;border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px}
 .bc-wrap .bc-add:hover{background:var(--hover);color:var(--ink)}
 .bp-plan .d-amt.neg{color:var(--bad)}
+.bp-plan .nw-tx{margin-top:0}
+.bp-plan .nw-txr span{min-width:0}
+.bp-plan .nw-txr em{display:inline-block}
+.bp-plan .nw-txr b.muted{color:var(--muted);font-weight:600}
+.bp-tot{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.bp-tot b.neg{color:var(--bad)}
 
 /* Paychecks on Budget: soft rows like the rest, no outlined boxes. The current paycheck gets a sage edge on the left. */
 .bp-card{border:0 !important;border-radius:22px;background:var(--panel-2);box-shadow:none !important;padding:20px 22px}
@@ -2348,7 +2354,7 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 <div class="scrim" id="scrim"></div>
 <nav>
   <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rpRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6E6C6"/><stop offset="1" stop-color="#9DC3F0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#000"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="#7FD3A8" stroke-opacity=".55" stroke-width="1.6"/><path d="M14 55V9h5v7h5V9h5v7h5V9h5v7A12 12 0 0 1 46.7 37.2L52.9 55H41.3L36.1 40H25v15zM25 24.5h14a3.5 3.5 0 0 1 0 7H25z" fill="url(#rpRing)" fill-rule="evenodd" stroke="url(#rpRing)" stroke-width="1.2" stroke-linejoin="round" transform="translate(32 32.5) scale(.52) translate(-33.5 -32)"/></svg>Rampart</div>
-  <button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Today</span><i class="navbadge" id="inboxBadge" hidden title="New bank lines to review"></i></button>
+  <button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span><i class="navbadge" id="inboxBadge" hidden title="New bank lines to review"></i></button>
   <button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 2.5v3M15 2.5v3M8 11h8M8 15h5"/></svg><span>Plan</span></button>
   <button data-view="goals"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Progress</span></button>
   <div class="sidenav" id="sidenav"></div>
@@ -2389,7 +2395,7 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
     </div>
   </form>
 </dialog>
-<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Today</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 2.5v3M15 2.5v3M8 11h8M8 15h5"/></svg><span>Plan</span></button><button class="tab-add" data-act="addTx" aria-label="Add transaction"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-view="goals"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Progress</span></button><button class="tab-more" data-act="avMenu" aria-label="More: person, save file, settings and theme" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>More</span></button></div>
+<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M9 2.5v3M15 2.5v3M8 11h8M8 15h5"/></svg><span>Plan</span></button><button class="tab-add" data-act="addTx" aria-label="Add transaction"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-view="goals"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Progress</span></button><button class="tab-more" data-act="avMenu" aria-label="More: person, save file, settings and theme" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>More</span></button></div>
 <dialog id="askDlg" class="askdlg"><form method="dialog"><p id="askMsg"></p><div class="mactions"><button type="button" class="btn" id="askNo">Cancel</button><button class="btn primary" id="askYes">Yes</button></div></form></dialog>
 <input type="file" id="csvFile" hidden>
 
@@ -5268,13 +5274,27 @@ budget(){
   const strip = monthStrip(ym => { const f = budgetFigures(ym); return {text: f.spent ? moneyShort(f.spent) : "—", neg: f.left < 0, bar: f.avail ? f.spent / f.avail : 0, barCls: f.left < 0 ? "bad" : f.avail && f.spent / f.avail >= .85 ? "warn" : ""}; });
   const rolled = F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0);
   const ao = obsForMonth(month).filter(o => o.auto), at = r2(ao.reduce((x, o) => x + o.amount, 0));
-  const planRow = (cls, label, v, meta, note, neg) => `<details class="drow bp-plan"><summary><div class="d-name"><b><i class="bp-dot ${cls}"></i>${label}</b><span class="d-meta">${meta}</span></div><div class="d-amt ${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</div></summary><div class="d-body"><p class="d-notes">${note}</p></div></details>`;
+  const planRow = (cls, label, v, meta, body, neg) => `<details class="drow bp-plan"><summary><div class="d-name"><b><i class="bp-dot ${cls}"></i>${label}</b><span class="d-meta">${meta}</span></div><div class="d-amt ${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</div></summary><div class="d-body">${body}</div></details>`;
+  const txr = (name, sub, v, cls) => `<div class="nw-txr"><span>${name}${sub ? `<em>${sub}</em>` : ""}</span><b class="${cls || ""}">${v}</b></div>`;
+  const billObs = obsForMonth(month).filter(o => !o.onPlan && !o.auto).sort((a, b) => a.date < b.date ? -1 : 1);
+  const billsBody = `<p class="d-notes">Every bill and plan payment due in ${mName}, paid or not. This is set aside first, before your everyday budget.</p>
+    <div class="nw-tx">${billObs.map(o => txr(esc(o.name), `${shortDate(o.date)}${o.paid ? " · paid" : ""}`, money(o.amount), o.paid ? "muted" : "")).join("") || txr("No bills due this month", "", money(0))}</div>
+    <div class="bp-tot"><span>Total</span><b>${money(bills)}</b></div>`;
+  const everyBody = `<p class="d-notes">Your category limits for groceries, gas, fun and the rest. When a bill already belongs to a category, that part is left out here so it isn't counted twice.</p>
+    <div class="nw-tx">${sh.everyParts.map(x => txr(esc(x.name), x.bills ? `${money(x.limit)} limit − ${money(x.bills)} in bills` : "", money(x.amt))).join("") || txr("No limits set yet", "", money(0))}</div>
+    <div class="bp-tot"><span>Total</span><b>${money(sh.everyday)}</b></div>`;
+  const goalsBody = sh.goals ? `<p class="d-notes">What to put toward your savings goals and extra debt payments this month to stay on track for their dates.</p>
+    <div class="nw-tx">${sh.goalParts.map(x => txr(esc(x.name), x.type === "debt" ? "debt" : x.type === "extra" ? "" : "savings", money(x.amt))).join("")}</div>
+    <div class="bp-tot"><span>Total</span><b>${money(sh.goals)}</b></div>` : `<p class="d-notes">Nothing planned yet. Add a savings goal or a debt on Progress and its monthly share shows up here.</p>`;
+  const freeBody = `<p class="d-notes">${free < 0 ? "Your plan is a little over what you'll earn. Trim a limit or move a goal date to even it out." : "What's left after bills, your everyday budget and goals. Use it however you like."}</p>
+    <div class="nw-tx">${txr("Coming in", inc.how ? inc.how.toLowerCase() : "", money(inc.income))}${txr("Bills &amp; plan payments", "", "−" + money(bills))}${txr("Everyday budget", "", "−" + money(sh.everyday))}${txr("Goals &amp; extra debt", "", "−" + money(sh.goals))}</div>
+    <div class="bp-tot"><span>${free < 0 ? "Over by" : "Free to spend"}</span><b class="${free < 0 ? "neg" : ""}">${money(Math.abs(free))}</b></div>`;
   const plan = S.pay || inc.income ? `${pnSection(`Your month's plan <span class="muted">· where ${money(inc.income)} goes</span>`)}
     <div class="nw-list">
-      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${obsForMonth(month).filter(o => !o.onPlan && !o.auto).length} this month`, "Every bill due this month. See the Bills tab for each one.")}
-      ${planRow("ps-every", "Everyday budget", sh.everyday, "your category limits", "Your category limits for the month. Bills aren't counted twice.")}
-      ${planRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share" : "none planned", sh.goals ? "This month's share of your savings goals and extra debt payments." : "Add goals on Progress to plan this part.")}
-      ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", free < 0 ? "Your plan is a little over what you'll earn. Trim a limit or move a goal date to even it out." : "Left after bills, your budget and goals. Use it however you like.", free < 0)}
+      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${billObs.length} this month · ${billObs.filter(o => o.paid).length} paid`, billsBody)}
+      ${planRow("ps-every", "Everyday budget", sh.everyday, "your category limits", everyBody)}
+      ${planRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share" : "none planned", goalsBody)}
+      ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", freeBody, free < 0)}
     </div>
     ${at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""}` : "";
   return `<div class="card nw-hero bud-hero">
@@ -5967,7 +5987,11 @@ function periodShare(start, end){
   for (const pl of S.plans) pl.payments.forEach(x => { if (x.date.startsWith(ym) && pl.catId) billsByCat[pl.catId] = (billsByCat[pl.catId] || 0) + x.amount; });
   const flex = S.categories.reduce((a, c) => a + Math.max(0, (c.budget || 0) - (billsByCat[c.id] || 0)), 0);
   const goals = S.goals.reduce((a, g) => a + ((goalMonthly(g, ym) || {}).monthly || 0), 0) + (S.debtExtra || 0);
-  return {everyday: r2(flex * f), goals: r2(goals * f), days};
+  // the pieces behind each total, for rows that open (same math, item by item)
+  const everyParts = S.categories.map(c => ({name: c.name, limit: c.budget || 0, bills: r2(billsByCat[c.id] || 0), amt: Math.max(0, (c.budget || 0) - (billsByCat[c.id] || 0)) * f})).filter(x => x.amt > 0);
+  const goalParts = S.goals.map(g => ({name: g.name, type: g.type, amt: ((goalMonthly(g, ym) || {}).monthly || 0) * f})).filter(x => x.amt > 0);
+  if (S.debtExtra) goalParts.push({name: "Extra toward debt", type: "extra", amt: S.debtExtra * f});
+  return {everyday: r2(flex * f), goals: r2(goals * f), days, everyParts, goalParts};
 }
 function periodSpent(start, end){   // everyday spending so far in this pay period (bills excluded)
   const ids = billTxIds(), t = todayISO();
