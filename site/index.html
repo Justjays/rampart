@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-J7sXqw/15oYVE37OuZuK4tNAaeVGfjfQCkWRxPTj+8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0058029c5d85">
+<meta name="rampart-build" content="6193d6592168">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2206,6 +2206,29 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .bp-fold[open] > .bp-fold-sum::after{content:" ▴"}
 .ctx-big{font-size:44px;font-weight:700;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
 .ctx-sub{color:var(--muted);font-size:14px;margin-top:4px}
+/* Budget month strip, Welcome style: one soft panel, flat chips, the chosen month in the sky hero tone. */
+.paynav{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:6px;gap:4px;align-items:center}
+.paynav .pn-arrow{border:0;background:transparent;width:36px;height:44px;border-radius:14px}
+.paynav .pn-arrow:hover:not([disabled]){background:var(--hover)}
+.pn-strip{padding:3px 0}
+.pchip{flex:1 0 84px;border:0;background:transparent;border-radius:16px;padding:10px 12px;gap:4px}
+.pchip:hover{background:var(--hover)}
+.pchip .pc-d{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.pchip b{font-size:16px;font-variant-numeric:tabular-nums}
+.pchip .pc-bar{height:3px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.pchip .pc-bar em{background:var(--accent)}
+.pchip .pc-bar em.warn{background:var(--warn)}
+.pchip .pc-bar em.bad{background:var(--bad)}
+.pchip.on{background:var(--hero);box-shadow:none;border:0;opacity:1}
+.pchip.on .pc-d,.pchip.on b{color:var(--hero-ink)}
+.pchip.on .pc-bar{background:rgba(255,255,255,.18)}
+.pchip.on .pc-bar em{background:var(--hero-ink)}
+.pchip.now:not(.on) .pc-d{color:var(--accent)}
+.paynav-head{margin-bottom:14px}
+.pn-sched{font-size:15px;color:var(--muted)}
+.pn-sched > b{color:var(--ink);font-size:17px;letter-spacing:-.01em}
+.pn-ok{padding:8px 14px}
+
 /* ---- Rampart 1.9.9: visual overhaul. Same behavior and numbers; new look. ---- */
 :root{
   --bg:#F4F1EA; --panel:#FFFFFF; --panel-2:#FBFAF6; --ink:#1B1915; --muted:#5C5548; --faint:#8C8474;
