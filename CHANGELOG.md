@@ -2,6 +2,13 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.8 — Dec 7, 2026
+*iPhone tidy-up*
+
+### Fixed
+- **Amounts in opened rows look right again.** 1.5.7 made some of them small and grey; they're back to normal.
+- **Tidier on iPhone.** The Bills calendar legend has every dot and the selected day reads as a list. Stat tiles line up, the Subscriptions table fits, notes in Budget rows don't indent, tags in Activity wrap instead of being cut off, and cards have a little more room.
+
 ## 1.5.7 — Dec 7, 2026
 *Hidden, neatly*
 
