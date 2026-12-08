@@ -10,7 +10,7 @@
 //
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
 //   GET  /v1/push-key       -> {"key": "..."}: the relay's public key, which the device needs to sign up for pushes
-//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "3days"|"tomorrow"|"today"|"late", "n": <count>, "x"?: <locked wording>}]}
+//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "3days"|"tomorrow"|"today"|"late", "n": <count>, "b"?: <icon badge number>, "x"?: <locked wording>}]}
 //   POST /v1/push/<id>/test -> sends one test notification now (?in=<seconds> schedules it, up to 10 minutes; ?next=1 sends the next real reminder now)
 //   DELETE /v1/push/<id>    -> forgets this device
 // The relay only learns WHEN to ping and how many bills. If the device wants names and amounts shown, it sends that
@@ -139,7 +139,7 @@ const KINDS = ["3days", "tomorrow", "today", "late"];
 // What the relay sends. "x" is the full wording, locked by the device with a key the relay never sees; the phone unlocks it.
 // iOS already shows the app name above every notification, so the title says what it's about instead.
 const TITLES = { "3days": "Due in 3 days", tomorrow: "Due tomorrow", today: "Due today", late: "Past due", test: "Test reminder" };
-const msgFor = r => ({ title: TITLES[r.t] || "Bill reminder", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}) });
+const msgFor = r => ({ title: TITLES[r.t] || "Bill reminder", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}), ...(r.b != null ? { b: r.b } : {}) });
 const words = r => {
   const n = Math.max(1, Math.min(99, Number(r.n) || 1));
   if (r.t === "test") return "Scheduled test: bill reminders are working.";
@@ -162,6 +162,7 @@ export class Push {
       if (!PUSH_HOSTS.test(host) || !sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string") return reply({ error: "subscription" }, 400);
       const now = Date.now(), list = (Array.isArray(body.reminders) ? body.reminders : [])
         .map(r => ({ at: Number(r.at), t: KINDS.includes(r.t) ? r.t : "tomorrow", n: Math.max(1, Math.min(99, Number(r.n) || 1)),
+          ...(Number.isInteger(r.b) && r.b >= 0 && r.b <= 99 ? { b: r.b } : {}),
           ...(typeof r.x === "string" && r.x.length <= 1500 && /^[A-Za-z0-9+/=]+$/.test(r.x) ? { x: r.x } : {}) }))
         .filter(r => r.at > now - 60e3 && r.at < now + 400 * 864e5).sort((a, b) => a.at - b.at).slice(0, 120);
       for (const r of (meta && meta.list || [])) if (r.t === "test" && r.at > now) list.push(r);   // keep a pending scheduled test

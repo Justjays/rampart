@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6.3 — Dec 8, 2026
+*A number on the icon*
+
+### New
+- **Red number on the app icon.** The Home Screen icon shows how many bills are due tomorrow, due today or past due, and it goes down as you mark them paid. It updates when you open Rampart and when a reminder arrives. Bills in a grace period don't count until it ends. Turn it off under More → Phone notifications.
+
 ## 1.6.2 — Dec 8, 2026
 *Cleaner notifications*
 
