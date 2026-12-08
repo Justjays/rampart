@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mqJrSIDvJan6bVgdTBepZmAWFUvYXP0ZRprooSU9ems='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="f1d7259de51f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mAcSUons8rpbGqJQR0i2+KUuZjAAfJlUAnHHunbS+40='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="f5be0c5e58df">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2419,6 +2419,12 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 /* A switch with only one choice (one year of history) is as wide as its button */
 .seg.act-tabs:has(> button:only-child){width:max-content}
 .pchip .pc-d,.pchip b{white-space:nowrap}
+/* Home: tap the checking balance (or the link under it) to update it */
+.hero-bal{display:block;background:none;border:0;padding:0;margin:4px 0 0;text-align:left;font-family:inherit;cursor:pointer;border-radius:12px;transition:opacity .15s}
+.hero-bal:hover{opacity:.85} .hero-bal:focus-visible{outline:2px solid var(--hero-ink,#fff);outline-offset:4px}
+.hero-upd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:6px 0 2px;font-size:13px;color:rgba(242,250,246,.72)}
+.hero-upd a{color:#F2FAF6;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hero-upd span.stale{color:#F2C879;font-weight:600}
 /* Security: breathing room between the top card and the status note */
 .sec-hero + .sec-status{margin-top:16px}
 /* Hide amounts: every dollar figure becomes the same short row of dots, in the number's own size and colour */
@@ -5877,7 +5883,8 @@ function homeV2(){
   const billRows = sts && sts.items.length ? sts.items.map(o => `<div class="nw-txr"><span>${esc(o.name)}<em>${o.date < todayISO() ? "Past due" : shortDate(o.date)}</em></span><b>${money(o.amount)}</b></div>`).join("") : `<div class="nw-txr"><span>No bills due before payday</span></div>`;
   return `<div class="card nw-hero">
       <div class="label">In checking</div>
-      <div class="nw-big ${sts && sts.bal < 0 ? "neg" : ""}">${sts ? money(bal) : "—"}</div>
+      ${sts ? `<button type="button" class="nw-big hero-bal ${sts.bal < 0 ? "neg" : ""}" data-act="setAcct" data-id="checking" title="Update your checking balance">${money(bal)}</button>
+      <div class="hero-upd"><a href="#" class="${balStale() ? "stale" : ""}" data-act="setAcct" data-id="checking">Update balance</a>${S.acctBal && S.acctBal.checking ? `<span class="${balStale() ? "stale" : ""}">${balStale() ? "last updated " : "updated "}${balAge(S.acctBal.checking.at)}</span>` : ""}${openAccts().length > 1 ? `<a href="#" data-act="checkIn">Check all accounts</a>` : ""}</div>` : `<div class="nw-big">—</div>`}
       <div class="nw-sub">${np ? `Next payday ${longDate(np)}${S.pay ? ` · ${money(paycheckAmount(np))}` : ""}` : "Set up paychecks to plan by payday"}</div>
       ${sts ? `<div class="ps-bar nw-bar"><i class="ps-bills" style="width:${share}%"></i><i class="ps-free" style="width:${100 - share}%"></i></div>
       <div class="nw-legend"><span><i class="ps-bills"></i>Bills before payday <b>${money(due)}</b></span><span><i class="ps-free"></i>Free to spend <b>${money(free)}</b></span></div>` : `<div class="nw-sub"><a href="#" data-act="setAcct" data-id="checking">Enter my balance</a></div>`}
