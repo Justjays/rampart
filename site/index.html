@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rJxrxoW8w9ksSK54MGegQQXMZ0W2xHV/58mKTQGQ2AU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="e558da423808">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-J7sXqw/15oYVE37OuZuK4tNAaeVGfjfQCkWRxPTj+8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="0058029c5d85">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2204,6 +2204,8 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .bp-fold-sum::-webkit-details-marker{display:none}
 .bp-fold-sum::after{content:" ▾";font-size:12px}
 .bp-fold[open] > .bp-fold-sum::after{content:" ▴"}
+.ctx-big{font-size:44px;font-weight:700;letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.ctx-sub{color:var(--muted);font-size:14px;margin-top:4px}
 /* ---- Rampart 1.9.9: visual overhaul. Same behavior and numbers; new look. ---- */
 :root{
   --bg:#F4F1EA; --panel:#FFFFFF; --panel-2:#FBFAF6; --ink:#1B1915; --muted:#5C5548; --faint:#8C8474;
@@ -4982,12 +4984,16 @@ function catTxModal(id){
       <span class="ctx-date">${shortDate(t.date)}</span>
       <span class="ctx-desc">${esc(t.desc) || "—"}${t.fromHist ? ' <span class="act-tag bank">From bank</span>' : ""}<small>${esc(ACCTS[t.acct || "checking"] || ACCT_NAME[t.acct] || "")}${t.note ? " · " + esc(t.note) : ""}</small></span>
       <b>${money(t.amount)}</b></div>`).join("");
+  const drowTx = t => { const ed = t.fromHist ? "editBankTx" : "editTx", eid = t.fromHist ? t.acct + "|" + t.id : t.id;
+    return `<details class="drow"><summary><div class="d-name"><b>${esc(t.desc) || "—"}</b><span class="d-meta">${shortDate(t.date)} · ${esc(ACCTS[t.acct || "checking"] || ACCT_NAME[t.acct] || "")}${t.fromHist ? " · From bank" : ""}</span></div><div class="d-amt">${money(t.amount)}</div></summary>
+      <div class="d-body">${t.note || (t.orig && t.orig !== t.desc) ? `<p class="d-notes">${esc(t.note || "")}${t.orig && t.orig !== t.desc ? `${t.note ? " · " : ""}Bank says: ${esc(t.orig)}` : ""}</p>` : ""}<div class="d-acts"><button type="button" class="btn small primary" data-act="${ed}" data-id="${eid}">Edit</button></div></div></details>`; };
+  const rowsDrow = list.map(drowTx).join("");
   modal(`${name} · ${monthLabel(month)}`, `
-    <div class="ctx-sum"><div><span>Spent</span><b>${money(spent)}</b></div>${c && avail ? `<div><span>Limit</span><b>${money(avail)}</b></div><div><span>${spent > avail ? "Over by" : "Left"}</span><b class="${spent > avail ? "neg" : "pos"}">${money(Math.abs(avail - spent))}</b></div>` : ""}<div><span>Items</span><b>${list.length}</b></div></div>
+    <div class="card nw-hero ctx-hero"><div class="label">${c && avail ? (spent > avail ? "Over budget by" : "Left to spend") : "Spent this month"}</div><div class="ctx-big ${c && avail && spent > avail ? "neg" : ""}">${c && avail ? money(Math.abs(avail - spent)) : money(spent)}</div><div class="ctx-sub">${c && avail ? `${money(spent)} spent of ${money(avail)} limit` : `${list.length} item${list.length === 1 ? "" : "s"}`}</div></div>
     ${c && avail ? `<div class="bar" style="margin:4px 0 14px"><i class="${barClass(p)}" style="width:${Math.min(100, p * 100)}%"></i></div>` : ""}
     ${top.length > 1 ? `<p class="note" style="margin:0 0 10px">Most went to ${top.map(([k, v]) => `<b>${esc(k)}</b> (${money(v)})`).join(", ")}.</p>` : ""}
     ${picking ? `<div class="ctx-pickbar"><b id="ctxPickMsg">${ctxMerge.picked.length ? "Now tap the other one" : "Tap the two that are the same payment"}</b><button type="button" class="btn small" data-act="ctxMergeCancel" data-id="${id || ""}">Cancel</button></div>` : ""}
-    ${list.length ? `<div class="ctx-list">${rows}</div>${picking ? "" : `<div class="ctx-foot"><p class="note small" style="margin:0">Tap a transaction to change its category, edit it or hide it.</p>${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxBulkStart" data-id="${id || ""}">Select several</button>` : ""}${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxMergeStart" data-id="${id || ""}">⇄ Merge two</button>` : ""}</div>`}` : `<div class="empty">Nothing in ${esc(name)} for ${monthLabel(month)} yet.</div>`}
+    ${list.length ? `<div class="${picking ? "ctx-list" : "nw-list"}">${picking ? rows : rowsDrow}</div>${picking ? "" : `<div class="ctx-foot"><p class="note small" style="margin:0">Open a transaction to edit it.</p>${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxBulkStart" data-id="${id || ""}">Select several</button>` : ""}${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxMergeStart" data-id="${id || ""}">⇄ Merge two</button>` : ""}</div>`}` : `<div class="empty">Nothing in ${esc(name)} for ${monthLabel(month)} yet.</div>`}
     ${c ? `<button type="button" class="btn small ghost" data-act="renameCat" data-id="${c.id}" style="margin-top:6px;color:var(--muted)">Rename category</button>` : ""}`, () => {}, "Done", null);
 }
 let ctxBulk = null;
