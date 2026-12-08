@@ -99,10 +99,11 @@ Tools marked *hourly* are hidden when you're set to Salary. They come back if yo
 
 ## Life
 
-Life is Rampart's food, meals and habits section. It has its own version number (it started at **Life 1.0**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+Life is Rampart's food, meals and habits section. It has its own version number (it started at **Life 1.0**; it's now **1.1**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
 
 - **Today:** calories left, water, tonight's dinner, and today's habits and to-dos.
 - **Food:** a log by meal with a quick-add box ("2 eggs breakfast"), about 5,400 everyday foods from the USDA's FoodData Central with real portions, your own foods, a daily calorie and protein target, weight and water.
+- **Your body** (on Food): body fat from a tape measure (U.S. Navy method: neck and waist, plus hips for women), waist to height, BMI and your healthy weight range, plus your daily burn, your pace and the date you'd reach your goal. After about 3 weeks of logging and weighing in, your burn is measured from your own numbers instead of a formula.
 - **Meals:** a week of dinners, recipes with calories per serving, and a grocery list.
 - **Habits:** habits for the days you pick, with streaks, and to-dos with dates.
 - **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off and to-dos that are due, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
