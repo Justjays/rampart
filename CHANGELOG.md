@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6.2 — Dec 8, 2026
+*Cleaner notifications*
+
+### Changed
+- **Notifications don't repeat the app name.** Your phone already shows Rampart at the top, so the title now says what it's about: Due tomorrow, Due today, Due in 3 days or Past due.
+
 ## 1.6.1 — Dec 8, 2026
 *Reminders, your way*
 

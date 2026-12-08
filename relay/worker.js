@@ -137,7 +137,9 @@ async function sendPush(env, sub, msg) {
 }
 const KINDS = ["3days", "tomorrow", "today", "late"];
 // What the relay sends. "x" is the full wording, locked by the device with a key the relay never sees; the phone unlocks it.
-const msgFor = r => ({ title: "Rampart", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}) });
+// iOS already shows the app name above every notification, so the title says what it's about instead.
+const TITLES = { "3days": "Due in 3 days", tomorrow: "Due tomorrow", today: "Due today", late: "Past due", test: "Test reminder" };
+const msgFor = r => ({ title: TITLES[r.t] || "Bill reminder", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}) });
 const words = r => {
   const n = Math.max(1, Math.min(99, Number(r.n) || 1));
   if (r.t === "test") return "Scheduled test: bill reminders are working.";
@@ -178,7 +180,7 @@ export class Push {
         await s.put("meta", meta); await s.setAlarm(meta.list[0].at);
         return reply({ ok: true, at });
       }
-      let msg = { title: "Rampart", body: "Notifications are on. Bill reminders will show up like this.", tag: "test" };
+      let msg = { title: "Notifications are on", body: "Bill reminders will show up like this.", tag: "test" };
       if (url.searchParams.get("next")) {   // preview: the next real reminder, sent now, worded exactly as it will be
         const nx = meta.list.find(r => r.t !== "test"); if (!nx) return reply({ error: "none" }, 404);
         msg = msgFor(nx);
