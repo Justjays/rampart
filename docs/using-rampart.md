@@ -78,24 +78,13 @@ Your year in money: what you earned, spent and kept, your top categories and pla
 
 <p align="center"><img src="images/labs-phone.png" width="260" alt="Labs"></p>
 
-Labs holds **experimental features** that may change or go away. Turn one on with its switch, and it opens right there. Nothing in Labs changes your paychecks, budget, bills or Today unless a tool asks you first. Don't want a tool? Delete it from Labs with its trash button.
+Labs holds **experimental features** that may change or go away. Turn one on with its switch, and it opens right there. Right now Labs has the **Tax estimator** (this year's federal and state income tax, and whether you're on track for a refund or a bill), which stays in Labs until it has 2027 tax rules.
 
-Current Labs tools:
+Tools that have left Labs:
 
-**Pay and taxes**
-- **Was I paid right?** (hourly): check a paycheck against the hours you worked.
-- **Pick up a shift?** (hourly): what an extra shift really brings home, and what it could cover.
-- **What would it take?** How many overtime hours, extra shifts or paychecks it would take to reach a goal or pay off a debt. On salary it answers in paychecks.
-- **Tax estimator:** this year's federal and state income tax, and whether you're on track for a refund or a bill.
-- **Paystub details:** enter the lines from your paystub to see where your pay goes.
-
-**Bills and spending**
-- **Money coming back:** refunds, returns, reimbursements and money people owe you, so nothing slips through.
-
-**Planning**
-- **Lean-paycheck plan:** plan your bills against your lowest likely paycheck (your "floor"), see which upcoming paychecks would come up short, and give money above the floor a job.
-
-Tools marked *hourly* are hidden when you're set to Salary. They come back if you switch.
+- **Plan → Pay:** **Was I paid right?** and **Pick up a shift?** (hourly), **Paystub details**, the **Lean-paycheck plan**, **Year-to-date pay** and the **Due date balancer**.
+- **Progress:** **What would it take?** (how many overtime hours, shifts or paychecks it would take to reach a goal or pay off a debt).
+- **Bills:** **Money coming back** (refunds, returns, reimbursements and money people owe you).
 
 ## Life
 
@@ -108,7 +97,9 @@ Life is Rampart's food, meals and habits section, with three pages: **Today**, *
 - **Habits:** habits for the days you pick, with streaks, and to-dos with dates.
 - **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off and to-dos that are due, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
 
-**Life Labs** has new ideas you switch on one at a time. They all start off: faster logging, a target that learns, a fasting timer, barcode scanning, food and money, recipes that count their calories, recipes from a link (paste a recipe's web address and it's saved to Recipes, or paste the recipe's text), grocery aisles and pantry, household sharing, kinder habits, and a weekly check-in. Barcode scanning (only the barcode number goes to Open Food Facts), recipes from a link (only the link goes to your own relay) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
+Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanning**, and **a target that learns** (after about 3 weeks of logging and weigh-ins). In Meal planning: **From a link** (paste a recipe's web address and it's saved to Recipes, or paste its text), **Count its calories** on any recipe, **Food and money**, and the grocery list **by aisle** with a pantry. On Habits: **Kinder habits** (rest days, "3 times a week") and **Fasting**. On Today: **Your week in review**.
+
+**Life Labs** has **Household sharing**, which you switch on when you want it. Barcode scanning (only the barcode number goes to Open Food Facts), recipes from a link (only the link goes to your own relay) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
 
 ## Settings
 

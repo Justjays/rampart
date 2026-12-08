@@ -30,7 +30,7 @@ CHECKS = {
   # Salary: $1,000 / take-home per paycheck = the paychecks.
   "What would it take? hours (hourly) and paychecks (salary) match hand math": """(() => {
     S.payType = 'hourly'; S.shifts = Object.assign({}, S.shifts || {}, {rate: 20, otMult: 1.5, wh: 20}); TAKE().amount = 1000; TAKE().goal = ''; TAKE().by = '';
-    const L = LB(); L.on.take = true; labOpenSet = new Set(['take']); view = 'labs'; render();
+    view = 'goals'; render();
     const wh = whPct() / 100, otHr = Math.round(20 * 1.5 * (1 - wh) * 100) / 100, wantH = Math.round(1000 / otHr * 10) / 10, hourly = document.querySelector('#view').innerText.includes(wantH + ' hrs');
     S.payType = 'salary'; S.pay = Object.assign({}, S.pay || {freq: 'biweekly'}, {amount: 1600}); render();
     const wantP = Math.round(1000 / 1600 * 10) / 10, salary = document.querySelector('#view').innerText.includes(String(wantP));
@@ -95,11 +95,11 @@ CHECKS = {
     const ok = M.items['g:1'] && M.items['g:2'] && M.items['r:1'].v === '"recipe v2"' && !M.items['g:4'] && M.tomb['g:4'] && Object.keys(M.items).length === 4 && C.items['g:4'] && !C.tomb['g:4'];
     return [ok, {items: Object.keys(M.items), tomb: Object.keys(M.tomb), readded: !!C.items['g:4']}]; })()""",
   # Daily habit done on 0,1,2 days ago, rested 3 days ago, done 4 and 5, missed 6.
-  # Kinder habits on: the rest day doesn't break it, so the streak is 5. Off: it breaks at day 3, so 3.
+  # Kinder habits (always on since 1.4): the rest day doesn't break it, so the streak is 5, not 3.
   "Kinder habits: a rest day keeps the streak": """(() => {
     const d = LP(), td = todayISO(), h = {id: 'kh', name: 'Walk', days: [], created: addDays(td, -30)}; d.habits = [h]; d.done = {}; LPL().skip = {};
     [0, 1, 2, 4, 5].forEach(i => { d.done[addDays(td, -i)] = ['kh']; }); LPL().skip[addDays(td, -3)] = ['kh'];
-    LPL().on.kind = true; const on = lpStreak(h); LPL().on.kind = false; const off = lpStreak(h); return [on === 5 && off === 3, {on, off}]; })()""",
+    const on = lpStreak(h); return [on === 5, {on}]; })()""",
   # "Gym 3 times a week", nothing done yet: Monday has 7 days left, so no nudge; Friday has 3 left, so nudge; Sunday nudges.
   # After 3 sessions it never nudges. A rest day never nudges.
   "Kinder habits: reminders only nudge when the week runs out of days": """(() => {
@@ -138,7 +138,7 @@ async def main():
             pg = await browser.new_page(viewport={"width": w, "height": h}); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto(url); await pg.wait_for_function("typeof actions === 'object' && typeof render === 'function'")
-            await pg.evaluate("actions.loadDemo()"); await pg.wait_for_timeout(600)
+            await pg.evaluate("actions.loadDemo()"); await pg.evaluate("lpUsdaLoad()"); await pg.wait_for_timeout(600)
             return pg, errs
 
         print("Math and behavior")
@@ -151,20 +151,26 @@ async def main():
             print(f"  {'pass' if ok else 'FAIL'}  {name}" + ("" if ok else f"\n        {json.dumps(detail, default=str)[:400]}"))
             await pg.close()
 
-        print("Every Labs page opens without errors")
+        print("Every Labs tool and its new home opens without errors")
+        homes = ["pay", "bills", "goals", "labs", "lifetoday", "lifefood", "lifehabits", "lifelabs", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
-            pg, errs = await fresh(w, h)
-            money = await pg.evaluate("LAB_GROUPS.flatMap(g => g[1])"); life = await pg.evaluate("LPL_FEATURES.map(f => f[0])")
-            for k in money:
-                errs.clear(); n = await pg.evaluate(f"(() => {{ const L = LB(); L.on['{k}'] = true; labOpenSet = new Set(['{k}']); labTab = '{k}'; view = 'labs'; render(); return document.querySelector('#view').innerText.length; }})()")
-                ok = n > 200 and not errs; failed += 0 if ok else 1
-                if not ok: print(f"  FAIL  {label}: Money Labs '{k}' {errs[:2] or 'is nearly empty'}")
-            for k in life:
-                errs.clear(); n = await pg.evaluate(f"(() => {{ LPL().on['{k}'] = true; lplOpenSet = new Set(['{k}']); lplTab = '{k}'; view = 'lifelabs'; render(); const n = document.querySelector('#view').innerText.length; for (const v of ['lifetoday', 'lifefood', 'lifehabits']) {{ view = v; render(); }} return n; }})()")
-                ok = n > 200 and not errs; failed += 0 if ok else 1
-                if not ok: print(f"  FAIL  {label}: Life Labs '{k}' {errs[:2] or 'is nearly empty'}")
-            print(f"  {'pass' if not errs else 'FAIL'}  {label}: {len(money)} Money and {len(life)} Life Labs pages")
-            await pg.close()
+            for pay in ["hourly", "salary"]:
+                pg, errs = await fresh(w, h)
+                await pg.evaluate(f"S.payType = '{pay}'; if ('{pay}' === 'hourly') S.shifts = Object.assign({{}}, S.shifts || {{}}, {{rate: 20}}); save();")
+                bad = []
+                for v in homes:
+                    errs.clear(); n = await pg.evaluate(f"(() => {{ view = '{v}'; render(); return document.querySelector('#view').innerText.length; }})()")
+                    if n < 150 or errs: bad.append(f"{v}: {errs[:2] or 'nearly empty'}")
+                money = await pg.evaluate("LAB_GROUPS.flatMap(g => g[1])"); life = await pg.evaluate("LPL_GROUPS.flatMap(g => g[1])")
+                for k in money:
+                    errs.clear(); await pg.evaluate(f"(() => {{ const L = LB(); L.on['{k}'] = true; labOpenSet = new Set(['{k}']); view = 'labs'; render(); }})()")
+                    if errs: bad.append(f"Labs {k}: {errs[:2]}")
+                for k in life:
+                    errs.clear(); await pg.evaluate(f"(() => {{ LPL().on['{k}'] = true; lplOpenSet = new Set(['{k}']); view = 'lifelabs'; render(); }})()")
+                    if errs: bad.append(f"Life Labs {k}: {errs[:2]}")
+                failed += len(bad)
+                print(f"  {'pass' if not bad else 'FAIL'}  {label}, {pay}: {len(homes)} pages" + ("" if not bad else "\n        " + "\n        ".join(bad)))
+                await pg.close()
         await browser.close()
     srv.shutdown()
     print(f"\n{'All Labs checks passed.' if not failed else f'{failed} check(s) failed.'}")

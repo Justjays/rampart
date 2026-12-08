@@ -2,6 +2,16 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.8 — Dec 8, 2026
+*Six Labs tools join the app*
+
+### New
+- **A Pay page** (Plan → Pay): Was I paid right?, Paystub details, Pick up a shift? and the Lean-paycheck plan, plus Year-to-date pay and the Due date balancer. The hourly-only tools show when you're paid hourly.
+- **What would it take?** at the bottom of Progress, and **Money coming back** at the bottom of Bills.
+
+### Changed
+- **Labs is down to the Tax estimator**, which stays until it has 2027 tax rules. Anything entered in the tools that moved is kept.
+
 ## 1.7.1 — Dec 8, 2026
 *A proper header on Home*
 
@@ -293,6 +303,13 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 ## Life
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
+
+### Life 1.4 — Dec 8, 2026
+*Ten Labs tools join Life*
+
+- **On Food:** faster logging (copy yesterday, saved meals), barcode scanning, a target that learns, and in Meal planning: recipes from a link, count a recipe's calories, food and money, and the grocery list by aisle with a pantry.
+- **On Habits and Today:** Kinder habits (rest days, "N times a week"), Fasting at the bottom of Habits (the timer shows on Today only during a fast), and Your week in review.
+- **Life Labs is down to Household sharing**, which stays until it's tested on two phones.
 
 ### Life 1.3 — Dec 8, 2026
 *Labs, checked*
