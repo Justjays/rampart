@@ -2,38 +2,18 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
-## 1.6.5 — Dec 8, 2026
-*New fonts*
-
-### Changed
-- **Four new fonts.** Figtree (the new default), Manrope, Plus Jakarta Sans and Lexend replace the old choices. All four are clean, modern and easy to read, and they're built into Rampart so they work offline. Pick one under Settings → App & display → Font.
-
-## 1.6.4 — Dec 8, 2026
-*A softer look*
-
-### Changed
-- **Comfortaa is the new default font** on the web and on iPhone. It's built into Rampart, so it works offline. If you already picked a font, you keep it. Switch any time under Settings → App & display → Font.
-
-## 1.6.3 — Dec 8, 2026
-*A number on the icon*
-
-### New
-- **Red number on the app icon.** The Home Screen icon shows how many bills are due tomorrow, due today or past due, and it goes down as you mark them paid. It updates when you open Rampart and when a reminder arrives. Bills in a grace period don't count until it ends. Turn it off under More → Phone notifications.
-
 ## 1.6.2 — Dec 8, 2026
-*Cleaner notifications*
-
-### Changed
-- **Notifications don't repeat the app name.** Your phone already shows Rampart at the top, so the title now says what it's about: Due tomorrow, Due today, Due in 3 days or Past due.
-
-## 1.6.1 — Dec 8, 2026
-*Reminders, your way*
+*Reminders your way, and new fonts*
 
 ### New
 - **Bill names and amounts in notifications.** Like "Electric $142.00 is due tomorrow." They're locked on your phone with a key that never leaves it, so your relay passes them along without being able to read them. Prefer less? Pick Bill names only, or Just how many.
-- **Pick the time.** Remind me at any hour from 6 AM to 10 PM.
-- **Pick when.** 3 days before, the day before, on the day, and the day after if a bill still isn't marked paid. Bills in a grace period don't get the past-due one.
+- **Pick the time and the days.** Get reminded at any hour from 6 AM to 10 PM: 3 days before, the day before, on the day, or the day after if a bill still isn't marked paid. Bills in a grace period don't get the past-due one.
 - **Preview my next reminder** sends your next real reminder right now, worded exactly as it will be.
+- **Red number on the app icon.** The Home Screen icon shows how many bills are due tomorrow, due today or past due, and it goes down as you mark them paid. Turn it off under More → Phone notifications.
+
+### Changed
+- **Cleaner notifications.** The title says what it's about (Due tomorrow, Due today, Past due) instead of repeating Rampart.
+- **Four new fonts.** Figtree (the new default), Manrope, Plus Jakarta Sans and Lexend replace the old choices. All are built in, so they work offline. Pick one under Settings → App & display → Font.
 
 ## 1.6 — Dec 8, 2026
 *Bill reminders on your phone*
