@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.7 — Dec 7, 2026
+*Hidden, neatly*
+
+### Changed
+- **Hidden amounts look clean.** With the eye button on, every dollar amount shows as $•••• in its own size and colour, instead of a blur. It now covers every page, including the new Home, Budget, Net worth and the month strip, plus pop-ups and amounts inside sentences.
+
 ## 1.5.6 — Dec 7, 2026
 *Lined up*
 
