@@ -2,17 +2,25 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
-## 1.9.9 (test, not yet live)
+## 1.5.5 — Dec 7, 2026
+*A new look*
 
-- Today: one In checking hero with a bar of bills before payday against free to spend.
-- Bills before payday and Free to spend are expandable rows.
-- Needs you is one list of rows.
-- Removed the Next 60 days card from Today.
-- Net worth: hero, expandable item rows that show what's behind each one, and history rows.
-- Reports: spending hero, expandable category and top-places rows, and a Month / Year switch. Year in review now lives here.
-- Paychecks: optional "Set aside from this paycheck" to a goal, shown on each paycheck.
-- Paycheck hours: optional take-home that reached your bank.
-- Visual overhaul: warm surfaces, a brass hero on each main page, larger figures, pill buttons and softer rows. Behavior and numbers are unchanged.
+### New
+- **Set aside from this paycheck.** When you log a paycheck, choose a savings goal and an amount that goes to another account. It's added to the goal and shown on that paycheck in Budget.
+- **Take-home on the hours screen.** Type what actually reached your bank, and Rampart uses it for that paycheck.
+
+### Changed
+- **A new look.** One look: a black base with sage, sky and soft pink. Each main page opens with a big summary card, and lists are rows you tap to open. Behavior and numbers are unchanged.
+- **A new logo.** The Ring logo is on the header, the loading screen and the Home Screen icon.
+- **Today is now Home, and Goals & debts is now Progress.**
+- **Home has one checking number**, with Bills before payday, Free to spend and Needs you as rows you can open. The Next 60 days card moved off Home.
+- **Budget is redone**: a summary card, your month's plan opening to the items behind each total, and each category as a row with its limit, roll over and transactions.
+- **Paychecks fold**: only the next paycheck is open.
+- **Net worth**: summary card and rows that open to the real items behind them.
+- **Reports**: spending summary, rows you can open, and a Month / Year switch. Year in review now lives here.
+- **The category window** shows what's left at the top, and each transaction opens to an Edit button.
+- **Setup no longer marks any bill paid on its own.**
+- **About me** is longer.
 
 ## 1.5.1 — Dec 7, 2026
 *Bills, laid out by payday*
