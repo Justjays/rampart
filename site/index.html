@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-cFEKTJChuYMovr2mW8i5oQV+z03o5cgQr4yfGupEGx0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="23295d253429">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DGECO2k7ey6HhIEn8bckfUeEeMXtaM//CDft8nrsQQs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="30accfd7fc8c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2573,6 +2573,11 @@ button.lp-row:hover{background:var(--hover)}
 .lp-res{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px}
 .lp-res + .lp-res{border-top:1px solid var(--line)}
 .lp-res:hover,.lp-res:focus-visible{background:var(--hover)}
+.lp-credit{margin:12px 0 0;color:var(--muted)}
+.lp-credit a{color:inherit;text-decoration:underline}
+.lp-facts{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.lp-facts > div{display:flex;flex-direction:column;gap:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.lp-facts span{font-size:12px;font-weight:600;color:var(--muted)}
 .lp-res div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px} .lp-res b{font-size:14.5px;font-weight:600} .lp-res span{font-size:12.5px;color:var(--muted)}
 .lp-res em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .lp-qchips{display:flex;gap:6px;margin:-4px 0 12px}
@@ -9661,27 +9666,62 @@ const sideMode = () => innerWidth >= 861;
 // ================= END SIDEBAR =================
 // ================= LIFE (test, Dec 8, 2026): food & calories, meals, habits & to-dos =================
 // Its own section at the bottom of the sidebar. Everything lives in S.lp, so each person in the save file has their own.
-// Starter foods are rough everyday values (USDA-style). Every entry can be edited, and your own foods come first in search.
-const LP_STARTER = [
-  ["Egg, large", "1 egg", 72, 6, 0, 5], ["Egg whites", "3 large", 51, 11, 1, 0], ["Bacon", "1 slice", 43, 3, 0, 3], ["Breakfast sausage", "2 links", 170, 9, 1, 14],
-  ["Oatmeal, dry oats", "1/2 cup", 150, 5, 27, 3], ["Cereal", "1 cup", 110, 3, 23, 1], ["Granola", "1/2 cup", 210, 5, 32, 8], ["Bagel, plain", "1 medium", 277, 11, 55, 1],
-  ["Toast, whole wheat", "1 slice", 80, 4, 14, 1], ["Bread, white", "1 slice", 75, 2, 14, 1], ["Tortilla, flour 8\"", "1", 146, 4, 25, 4], ["Pancakes", "2 medium", 180, 5, 28, 5],
-  ["Milk, 2%", "1 cup", 122, 8, 12, 5], ["Milk, skim", "1 cup", 83, 8, 12, 0], ["Greek yogurt, plain nonfat", "6 oz", 100, 17, 6, 1], ["Yogurt, flavored", "6 oz", 150, 6, 25, 2],
-  ["Cottage cheese, 2%", "1/2 cup", 90, 12, 5, 3], ["Cheddar cheese", "1 oz", 115, 7, 0, 9], ["String cheese", "1 stick", 80, 7, 1, 6], ["Butter", "1 tbsp", 102, 0, 0, 12],
-  ["Peanut butter", "2 tbsp", 190, 7, 7, 16], ["Almonds", "1 oz (23)", 164, 6, 6, 14], ["Banana", "1 medium", 105, 1, 27, 0], ["Apple", "1 medium", 95, 0, 25, 0],
-  ["Orange", "1 medium", 62, 1, 15, 0], ["Strawberries", "1 cup", 49, 1, 12, 0], ["Blueberries", "1 cup", 84, 1, 21, 0], ["Grapes", "1 cup", 104, 1, 27, 0],
-  ["Avocado", "1/2 fruit", 120, 2, 6, 11], ["Broccoli", "1 cup", 31, 3, 6, 0], ["Carrots", "1 medium", 25, 1, 6, 0], ["Spinach, raw", "2 cups", 14, 2, 2, 0],
-  ["Side salad, no dressing", "2 cups", 20, 1, 4, 0], ["Ranch dressing", "2 tbsp", 130, 0, 2, 13], ["Potato, baked", "1 medium", 161, 4, 37, 0], ["Sweet potato", "1 medium", 103, 2, 24, 0],
-  ["Rice, white cooked", "1 cup", 205, 4, 45, 0], ["Rice, brown cooked", "1 cup", 216, 5, 45, 2], ["Pasta, cooked", "1 cup", 220, 8, 43, 1], ["Black beans", "1/2 cup", 114, 8, 20, 0],
-  ["Chicken breast, cooked", "4 oz", 187, 35, 0, 4], ["Chicken thigh, cooked", "4 oz", 202, 28, 0, 9], ["Ground beef 85%, cooked", "4 oz", 283, 29, 0, 17], ["Ground turkey 93%, cooked", "4 oz", 213, 27, 0, 11],
-  ["Salmon, cooked", "4 oz", 233, 25, 0, 14], ["Tuna, canned in water", "1 can", 120, 26, 0, 1], ["Shrimp, cooked", "4 oz", 112, 27, 0, 0], ["Tofu, firm", "1/2 cup", 181, 22, 4, 11],
-  ["Hummus", "2 tbsp", 70, 2, 4, 5], ["Olive oil", "1 tbsp", 119, 0, 0, 14], ["Protein shake (whey)", "1 scoop", 120, 24, 3, 2], ["Protein bar", "1 bar", 200, 20, 22, 7],
-  ["Granola bar", "1 bar", 100, 2, 18, 3], ["Rice cake", "1", 35, 1, 7, 0], ["Chips", "1 oz", 152, 2, 15, 10], ["Popcorn, popped", "3 cups", 93, 3, 19, 1],
-  ["Ice cream, vanilla", "1/2 cup", 137, 2, 16, 7], ["Chocolate chip cookie", "1 medium", 78, 1, 10, 4], ["Pizza, cheese", "1 large slice", 285, 12, 36, 10], ["Cheeseburger", "1", 300, 15, 33, 12],
-  ["French fries", "medium", 320, 4, 43, 15], ["Burrito, chicken", "1", 650, 35, 70, 22], ["Turkey sandwich", "1", 350, 24, 38, 10], ["Ramen, instant", "1 pack", 380, 9, 52, 14],
-  ["Coffee, black", "1 cup", 2, 0, 0, 0], ["Coffee creamer", "1 tbsp", 35, 0, 5, 2], ["Latte, 2% milk", "16 oz", 190, 13, 18, 7], ["Orange juice", "1 cup", 112, 2, 26, 0],
-  ["Soda", "12 oz can", 140, 0, 39, 0], ["Energy drink", "16 oz can", 210, 0, 54, 0], ["Beer", "12 oz", 153, 2, 13, 0], ["Wine", "5 oz glass", 123, 0, 4, 0]
-].map(([name, serving, cal, p, c, f]) => ({name, serving, cal, p, c, f, starter: 1}));
+// Foods come from the USDA's FoodData Central (see below). Every entry can be edited, and your own foods come first in search.
+// ---------- foods: the USDA's own tables (FoodData Central, FNDDS 2021-2023, public domain), about 5,400 everyday foods with real portions.
+// Shipped as foods-usda.json next to the app (built by tools/usda/build_foods.py), loaded the first time Life needs it, and kept offline.
+let LP_USDA = null, lpUsdaP = null, LP_USDA_META = null;
+function lpUsdaLoad(){
+  if (LP_USDA) return Promise.resolve(LP_USDA);
+  return lpUsdaP = lpUsdaP || fetch("foods-usda.json").then(r => { if (!r.ok) throw new Error("food list " + r.status); return r.json(); }).then(j => {
+    LP_USDA_META = {release: j.release, count: j.foods.length};
+    LP_USDA = j.foods.map((r, i) => { return {i, name: r[0], cat: j.cats[r[1]] || "", k: r[2], p: r[3], c: r[4], f: r[5], fib: r[6], sug: r[7], na: r[8], ports: r[9] || [], fdc: r[10], ...lpNameInfo(r[0])}; });
+    return LP_USDA; }).catch(e => { lpUsdaP = null; throw e; });
+}
+// Foods most people mean when they type a short word, so "egg" finds a plain egg before eggnog
+const LP_POP = new Set(["Egg, whole, boiled or poached", "Egg omelet or scrambled egg, made with butter", "Egg, whole, fried with butter", "Egg, white, cooked, no added fat", "Banana, raw", "Apple, raw", "Orange, raw", "Grapes, raw", "Strawberries, raw", "Blueberries, raw", "Avocado, raw", "Broccoli, raw", "Carrots, raw", "Spinach, raw", "Lettuce, raw",
+  "Oatmeal, NFS", "Bagel", "Bread, white", "Bread, whole wheat", "Tortilla, flour", "Pancakes, plain", "Waffle, plain", "Muffin, NFS", "Croissant", "Doughnut, NFS", "Milk, reduced fat (2%)", "Milk, whole", "Milk, low fat (1%)", "Yogurt, Greek, nonfat milk, plain", "Cheese, cottage, NFS", "Cheese, Cheddar", "Cheese, Mozzarella, part skim",
+  "Butter, NFS", "Peanut butter", "Almonds, NFS", "Ranch dressing", "Potato, baked, NFS", "Sweet potato, baked, no added fat", "Rice, white, cooked, no added fat", "Rice, brown, cooked, no added fat", "Pasta, cooked", "Black beans, from canned, no added fat",
+  "Chicken breast, grilled without sauce, skin not eaten", "Chicken thigh, grilled without sauce, skin not eaten", "Beef, ground", "Turkey, ground", "Fish, salmon, baked or broiled", "Fish, tuna, canned", "Shrimp, NFS", "Beef, steak, NFS", "Milk, NFS", "Cheese, NFS", "Hummus, plain", "Olive oil", "Pork bacon, smoked or cured, cooked", "Sausage, NFS",
+  "Potato chips, NFS", "Tortilla chips, plain", "Popcorn, NFS", "Ice cream, NFS", "Cookie, chocolate chip", "Pizza, cheese, from restaurant or fast food, medium crust", "Cheeseburger, NFS", "Hamburger, NFS", "Hot dog, NFS", "Taco, NFS", "Burrito, NFS", "Potato, french fries, NFS", "Turkey sandwich on wheat", "Sandwich, NFS",
+  "Coffee, brewed", "Coffee, Latte", "Coffee creamer, NFS", "Orange juice, 100%, NFS", "Soft drink, NFS", "Soft drink, cola", "Energy Drink", "Beer", "Wine, red", "Wine, white", "Water, tap", "Tea, hot, leaf, black", "Cereal or Granola bar, NFS", "Nutrition bar or meal replacement bar, NFS"]);
+const LP_ALIAS = {soda: "soft drink", pop: "soft drink", coke: "soft drink cola", donut: "doughnut", donuts: "doughnut", fries: "french fries", oj: "orange juice", pb: "peanut butter", "ground beef": "beef ground", "ground turkey": "turkey ground", steak: "beef steak", "protein shake": "nutritional powder mix protein", "protein powder": "nutritional powder mix protein", "string cheese": "cheese mozzarella", ranch: "ranch dressing", chips: "potato chips", coffee: "coffee brewed", mac: "macaroni"};
+const lpSingAll = s => s.split(" ").map(lpSing).join(" ");
+const lpSing = w => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + "y" : w.length > 3 && /(ches|shes|oes|sses)$/.test(w) ? w.slice(0, -2) : w.length > 2 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+// One scorer for every food, yours or the USDA's: whole-word matches, the name's main word, then shorter names first
+const LP_ALIAS_S = Object.fromEntries(Object.entries(LP_ALIAS).map(([k, v]) => [lpSingAll(k), v]));
+function lpQuery(s){
+  let q = String(s || "").toLowerCase().replace(/[^a-z0-9%,\s]/g, " ").replace(/\s+/g, " ").trim(); if (!q) return null;
+  q = LP_ALIAS[q] || LP_ALIAS_S[q.split(" ").map(lpSing).join(" ")] || q;
+  const ws = q.replace(/,/g, " ").split(" ").filter(Boolean).map(w => [w, lpSing(w)]);
+  return ws.length ? {q: q.replace(/,/g, ""), ws, qs: ws.map(w => w[1]).join(" ")} : null;
+}
+const lpNameInfo = name => { const lc = name.toLowerCase(); return {lc, lcn: lc.replace(/,/g, ""), seg: (/^fish, /.test(lc) ? lc.split(",")[1] || "" : lc.split(",")[0]).trim(), words: lc.split(/[^a-z0-9%]+/).filter(Boolean), len: name.length}; };
+function lpScore(u, Q){
+  const {q, ws, qs} = Q;
+  if (!ws.every(([w, sg]) => u.words.some(x => x.startsWith(w) || x.startsWith(sg)))) return null;
+  let sc = 0; const seg = u.seg;
+  if (seg === q || seg === qs || lpSing(seg) === qs) sc += 100; else if (u.lcn.startsWith(q) || u.lcn.startsWith(qs)) sc += 60; else if (ws.every(([w, sg]) => seg.includes(sg))) sc += 35;
+  if (u.words[0] && u.words[0].startsWith(ws[0][1])) sc += 20;
+  return sc - u.len * 0.4;
+}
+function lpUsdaFind(s, n = 30){
+  const Q = LP_USDA && lpQuery(s); if (!Q) return [];
+  const out = [];
+  for (const u of LP_USDA) { let sc = lpScore(u, Q); if (sc == null) continue;
+    if (LP_POP.has(u.name)) sc += 40;
+    if (/\bnfs\b/.test(u.lc)) sc += 8;
+    if (/baby|infant|toddler|formula/i.test(u.cat) || /baby food|toddler/.test(u.lc)) sc -= 80;
+    out.push([sc, u]); }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, n).map(x => [x[1], x[0]]);
+}
+// The usual portion: the first one listed, unless it's a tiny unit like "1 fl oz" or "1 chip" and a real serving comes next
+const lpUsdaPort = u => { const ps = u.ports; if (!ps.length) return -1; const tiny = /^1 (fl oz|oz|chip|cracker|tsp|teaspoon|surface inch|miniature|crumb|cubic inch|thin slice|small piece)\b/i;
+  const i = ps.findIndex(p => !tiny.test(p[0])); return i < 0 ? 0 : i; };
+// One food at one portion (-1 = 100 g), in the shape the log keeps
+function lpUsdaServing(u, pi = lpUsdaPort(u)){
+  const [label, g] = pi >= 0 && u.ports[pi] ? u.ports[pi] : ["100 g", 100], m = g / 100, r = v => Math.round(v * m * 10) / 10;
+  return {name: u.name, serving: pi >= 0 && u.ports[pi] ? `${label} (${Math.round(g)} g)` : "100 g", g, cal: Math.round(u.k * m), p: r(u.p), c: r(u.c), f: r(u.f), fib: r(u.fib), sug: r(u.sug), na: Math.round(u.na * m), fdc: u.fdc, usda: u.i, src: "USDA"};
+}
 const LP_MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"], ["snack", "Snacks"]];
 const LP_ACT = [["1.2", "Mostly sitting"], ["1.375", "On my feet some of the day"], ["1.55", "On my feet most of the day"], ["1.725", "Hard physical work or daily workouts"]];
 const LP_GOAL = [["lose1", "Lose about 1 lb a week", -500], ["lose05", "Lose about 1/2 lb a week", -250], ["keep", "Stay where I am", 0], ["gain05", "Gain about 1/2 lb a week", 250]];
@@ -9715,7 +9755,7 @@ function lpTargets(){
   return {cal, auto, p, c, f, water: Number(m.water) || 8};
 }
 const lpEntries = d => LP().log[d] || [];
-function lpTotals(d){ const t = {cal: 0, p: 0, c: 0, f: 0}; lpEntries(d).forEach(e => { const q = Number(e.qty) || 1; t.cal += e.cal * q; t.p += (e.p || 0) * q; t.c += (e.c || 0) * q; t.f += (e.f || 0) * q; }); return t; }
+function lpTotals(d){ const t = {cal: 0, p: 0, c: 0, f: 0, fib: 0, na: 0, known: 0}; lpEntries(d).forEach(e => { const q = Number(e.qty) || 1; t.cal += e.cal * q; t.p += (e.p || 0) * q; t.c += (e.c || 0) * q; t.f += (e.f || 0) * q; if (e.fib != null || e.na != null) { t.known++; t.fib += (e.fib || 0) * q; t.na += (e.na || 0) * q; } }); return t; }
 const lpWeights = () => LP().weights.slice().sort((a, b) => a.date < b.date ? -1 : 1);
 const lpLastWeight = () => { const w = lpWeights(); return w.length ? w[w.length - 1].lb : 0; };
 // ---------- habits: due on the weekdays you picked; a streak counts back through due days you checked off
@@ -9775,7 +9815,7 @@ function lifeTodayView(){
   return `${lpHero(td, "Today", side)}
     <div class="nw-list" style="margin-top:14px">
       <details class="drow"><summary><div class="d-name"><b>Protein to go</b><span class="d-meta">${t ? `${g1(tot.p)}g of ${t.p}g so far` : "Set a target to track protein"}</span></div><div class="d-amt">${t ? `${Math.max(0, t.p - g1(tot.p))}g` : "—"}</div></summary>
-        <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(tot.p)}g${t ? ` of ${t.p}g` : ""}</div><div><span>Carbs</span>${g1(tot.c)}g${t ? ` of ${t.c}g` : ""}</div><div><span>Fat</span>${g1(tot.f)}g${t ? ` of ${t.f}g` : ""}</div></div><div class="d-acts"><button class="btn small primary" data-act="go" data-id="lifefood">Open Food</button></div></div></details>
+        <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(tot.p)}g${t ? ` of ${t.p}g` : ""}</div><div><span>Carbs</span>${g1(tot.c)}g${t ? ` of ${t.c}g` : ""}</div><div><span>Fat</span>${g1(tot.f)}g${t ? ` of ${t.f}g` : ""}</div>${tot.known ? `<div><span>Fiber</span>${g1(tot.fib)}g</div><div><span>Sodium</span>${kc(tot.na)}mg</div>` : ""}</div><div class="d-acts"><button class="btn small primary" data-act="go" data-id="lifefood">Open Food</button></div></div></details>
       <details class="drow"><summary><div class="d-name"><b>Dinner tonight</b><span class="d-meta">${din ? esc(din.name) : "Nothing planned yet"}</span></div><div class="d-amt">${din && din.r && din.r.cal ? `${kc(din.r.cal)} <small>cal</small>` : "—"}</div></summary>
         <div class="d-body">${din && din.r ? `<div class="d-facts"><div><span>A serving</span>${kc(din.r.cal)} cal</div><div><span>Protein</span>${g1(din.r.p)}g</div><div><span>Time</span>${esc(din.r.time || "—")}</div></div>` : ""}<div class="d-acts">${din && din.r ? `<button class="btn small primary" data-act="lpRecipeLog" data-id="${din.r.id}">Log a serving</button>` : ""}<button class="btn small" data-act="lpDinnerPick" data-id="${td}">${din ? "Change" : "Plan dinner"}</button></div></div></details>
     </div>
@@ -9792,11 +9832,11 @@ function lpQuickParse(s){
   const mm = q.match(/\b(breakfast|lunch|dinner|snacks?)\b/); if (mm) { meal = mm[1].startsWith("snack") ? "snack" : mm[1]; q = q.replace(mm[0], " "); }
   const qm = q.match(/(^|\s)(\d+(?:\.\d+)?|½|half)(?:\s*x)?(\s|$)/); if (qm) { qty = qm[2] === "½" || qm[2] === "half" ? 0.5 : Number(qm[2]); q = q.replace(qm[0], " "); }
   q = q.replace(/\s+/g, " ").trim(); const sing = w => w.replace(/(ies)$/, "y").replace(/(es|s)$/, "");
-  const hit = q && lpSearch(q.split(" ").map(sing).join(" "))[0];
+  const hit = q && lpSearch(q)[0];
   return {q, qty: qty > 0 && qty < 50 ? qty : 1, meal, hit};
 }
 const lpQuickPrev = v => { if (!v || !v.trim()) return ""; const p = lpQuickParse(v); if (!p.q) return "";
-  return p.hit ? `<span>Log <b>${p.qty !== 1 ? `${p.qty} × ` : ""}${esc(p.hit.x.name)}</b> · ${kc(p.hit.x.cal * p.qty)} cal · ${(LP_MEALS.find(m => m[0] === (p.meal || lpMealGuess())) || [])[1]}</span>` : `<span>No match for “${esc(p.q)}”. Press Enter to type it in.</span>`; };
+  return p.hit ? `<span>Log <b>${p.qty !== 1 ? `${p.qty} × ` : ""}${esc(p.hit.x.name)}</b>${p.hit.x.serving ? ` (${esc(p.hit.x.serving)})` : ""} · ${kc(p.hit.x.cal * p.qty)} cal · ${(LP_MEALS.find(m => m[0] === (p.meal || lpMealGuess())) || [])[1]}</span>` : `<span>No match for “${esc(p.q)}”. Press Enter to type it in.</span>`; };
 function lpFavs(){ const n = {}, last = {}; Object.keys(LP().log).sort().slice(-21).forEach(day => LP().log[day].forEach(e => { const k = e.name.toLowerCase(); n[k] = (n[k] || 0) + 1; last[k] = e; }));
   return Object.keys(n).filter(k => n[k] > 1).sort((a, b) => n[b] - n[a]).slice(0, 8).map(k => last[k]); }
 function lifeFoodView(){
@@ -9819,7 +9859,7 @@ function lifeFoodView(){
     ${pnSection("Target and foods")}
     <div class="t-grid lp-grid"><div class="card"><h2>My foods <span class="muted small-h">${d.foods.length ? `${d.foods.length} saved` : ""}</span></h2>
       ${d.foods.length ? `<div class="nw-list">${d.foods.slice().sort((a, b) => a.name.localeCompare(b.name)).map(lpFoodRow).join("")}</div>` : `<p class="note" style="margin:0">Foods you save show up first when you search. Save one from any logged item, or add one here.</p>`}
-      <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small" data-act="lpFoodNew">Add a food</button></div></div>
+      <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small" data-act="lpFoodNew">Add a food</button></div><div id="lpCredit">${lpUsdaCredit()}</div></div>
     <div class="card lp-target"><h2>Your target</h2>${t ? `<div class="d-facts"><div><span>Calories a day</span>${kc(t.cal)}${Number(d.me.calOverride) ? " (your number)" : ""}</div><div><span>Protein</span>${t.p}g</div><div><span>Carbs</span>${t.c}g</div><div><span>Fat</span>${t.f}g</div></div>` : `<p class="note" style="margin:0 0 12px">No target yet.</p>`}
       <div class="d-acts"><button type="button" class="btn small" data-act="lpSetup">${t ? "Change target" : "Set a target"}</button></div><p class="note small" style="margin:12px 0 0">An estimate to guide you, not medical advice. It never goes below ${d.me.sex === "m" ? "1,500" : "1,200"} calories.</p></div></div>`;
 }
@@ -9916,11 +9956,12 @@ LP_VIEWS.forEach(v => GROUP_OF[v] = "life");
 
 // ---------- inputs on the page (to-do and grocery add boxes)
 function lpBind(){
+  if (!LP_USDA && !lpUsdaP && view === "lifefood") lpUsdaLoad().then(() => { const q = $("#lpQ"), r = $("#lpRes"); if (q && r) r.innerHTML = lpResHTML(q.value); const qi = $("#lpQIn"), pv = $("#lpQPrev"); if (qi && pv) pv.innerHTML = lpQuickPrev(qi.value); const c = $("#lpCredit"); if (c) c.outerHTML = `<div id="lpCredit">${lpUsdaCredit()}</div>`; }).catch(() => {});
   const qi = $("#lpQIn"), qf = $("#lpQbar");
   if (qi && qf) { qi.oninput = () => { $("#lpQPrev").innerHTML = lpQuickPrev(qi.value); };
     qf.onsubmit = e => { e.preventDefault(); const p = lpQuickParse(qi.value); if (!p.q) return; const d = LP(), meal = p.meal || (lpDay === todayISO() ? lpMealGuess() : "snack");
       if (!p.hit) { lpAddMeal = meal; lpFoodModal(null, true); const n = $("#mform").elements.name; if (n) n.value = p.q.replace(/^./, c => c.toUpperCase()); return; }
-      const x = p.hit.x, l = d.log[lpDay] = d.log[lpDay] || [], en = {id: uid(), name: x.name, serving: x.serving || "", cal: x.cal, p: x.p || 0, c: x.c || 0, f: x.f || 0, qty: p.qty, meal}; l.push(en); save();
+      const x = p.hit.x, l = d.log[lpDay] = d.log[lpDay] || [], en = lpEntryOf(x, p.qty, meal); l.push(en); save();
       toast(`Logged ${p.qty !== 1 ? `${p.qty} × ` : ""}${x.name} · ${kc(x.cal * p.qty)} cal`, () => { const i = l.indexOf(en); if (i >= 0) l.splice(i, 1); save(); });
       const ni = $("#lpQIn"); if (ni) ni.focus(); }; }
   $$("form[data-lpform]").forEach(f => f.onsubmit = e => { e.preventDefault(); const k = f.dataset.lpform, t = (f.elements.t.value || "").trim(); if (!t) return;
@@ -9935,43 +9976,59 @@ function lpGrocAdd(items){ const g = LP().grocery; let n = 0;
     if (same) { same.n = (same.n || 1) + 1; if (from && !(same.from || "").includes(from)) same.from = same.from ? `${same.from}, ${from}` : from; } else g.push({id: uid(), text: t, from: from || "", done: false}); n++; });
   return n; }
 
-// ---------- adding food: search your foods, recent items and the starter list, or type it in
+// ---------- adding food: search your foods, recipes, recent items and the USDA list, or type it in
 function lpSearch(q){
-  const d = LP(), s = q.trim().toLowerCase(), seen = new Set(), out = [];
-  const push = (key, x, tag) => { const k = x.name.toLowerCase(); if (seen.has(k)) return; if (s && !s.split(/\s+/).every(w => k.includes(w))) return; seen.add(k); out.push({key, x, tag}); };
-  d.foods.forEach(f => push("mine:" + f.id, f, "My food"));
-  d.recipes.forEach(r => r.cal && push("recipe:" + r.id, {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}, "Recipe"));
-  Object.keys(d.log).sort().reverse().slice(0, 30).forEach(day => d.log[day].forEach(e => push("entry:" + day + ":" + e.id, e, "Recent")));
-  LP_STARTER.forEach((f, i) => push("starter:" + i, f, ""));
-  if (s) { const ws = s.split(/\s+/), sc = n => { n = n.toLowerCase(); return n.startsWith(s) ? 0 : ws.every(w => new RegExp(`(^|[^a-z])${w.replace(/[^a-z0-9]/g, "")}`).test(n)) ? 1 : 2; };
-    out.forEach((o, i) => o.i = i); out.sort((a, b) => sc(a.x.name) - sc(b.x.name) || a.i - b.i); }
-  return out.slice(0, s ? 40 : 14);
+  const d = LP(), Q = lpQuery(q), seen = new Set(), out = [];
+  const push = (key, x, tag, bonus) => { const k = x.name.toLowerCase(); if (seen.has(k)) return; const sc = Q ? lpScore(lpNameInfo(x.name), Q) : 0; if (sc == null) return; seen.add(k); out.push({key, x, tag, sc: sc + bonus}); };
+  d.foods.forEach(f => push("mine:" + f.id, f, "My food", 60));
+  d.recipes.forEach(r => r.cal && push("recipe:" + r.id, {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}, "Recipe", 55));
+  Object.keys(d.log).sort().reverse().slice(0, 30).forEach(day => d.log[day].forEach(e => push("entry:" + day + ":" + e.id, e, "Recent", 50)));
+  if (!Q) return out.slice(0, 14);
+  lpUsdaFind(q, 40).forEach(([u, sc]) => { if (!seen.has(u.lc)) { seen.add(u.lc); out.push({key: "usda:" + u.i, x: lpUsdaServing(u), tag: u.cat, sc}); } });
+  return out.sort((a, b) => b.sc - a.sc).slice(0, 40);
 }
 function lpFindKey(key){ const [k, a, b] = String(key).split(":"), d = LP();
   if (k === "mine") return d.foods.find(f => f.id === a);
-  if (k === "starter") return LP_STARTER[Number(a)];
+  if (k === "usda") { const u = LP_USDA && LP_USDA[Number(a)]; return u && lpUsdaServing(u); }
   if (k === "recipe") { const r = lpRecipe(a); return r && {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}; }
   if (k === "entry") return (d.log[a] || []).find(e => e.id === b);
   return null; }
-const lpResHTML = q => { const r = lpSearch(q); return r.length ? r.map(({key, x, tag}) => `<button type="button" class="lp-res" data-act="lpPickFood" data-id="${esc(key)}"><div><b>${esc(x.name)}</b><span>${esc(x.serving || "1 serving")}${x.p ? ` · ${g1(x.p)}g protein` : ""}${tag ? ` · ${tag}` : ""}</span></div><em>${kc(x.cal)} cal</em></button>`).join("") : `<p class="note" style="margin:8px 2px">No match. Use “Type it in” to add it yourself.</p>`; };
+const lpResHTML = q => { const r = lpSearch(q), wait = q.trim() && !LP_USDA;
+  return (r.length ? r.map(({key, x, tag}) => `<button type="button" class="lp-res" data-act="lpPickFood" data-id="${esc(key)}"><div><b>${esc(x.name)}</b><span>${esc(x.serving || "1 serving")}${x.p ? ` · ${g1(x.p)}g protein` : ""}${tag ? ` · ${esc(tag)}` : ""}</span></div><em>${kc(x.cal)} cal</em></button>`).join("") : wait ? "" : `<p class="note" style="margin:8px 2px">No match. Use “Type it in” to add it yourself.</p>`)
+    + (wait ? `<p class="note" style="margin:8px 2px">${lpUsdaP ? "Loading the USDA food list…" : "The USDA food list isn't loaded yet. Connect once to download it, then it works offline."}</p>` : ""); };
+const lpUsdaCredit = () => `<p class="note small lp-credit">Nutrition from the USDA's <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">FoodData Central</a>${LP_USDA_META ? ` (${kc(LP_USDA_META.count)} foods, ${LP_USDA_META.release ? `released ${LP_USDA_META.release.slice(0, 4)}` : "FNDDS"})` : ""}. Values are per the portion shown.</p>`;
 let lpAddMeal = "snack";
 const lpMealGuess = () => { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack"; };
 const lpMealSel = cur => `<div class="field"><label>Meal</label><select name="meal">${LP_MEALS.map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
 const lpMacroFields = x => `<div class="row2"><div class="field"><label>Calories <span class="muted">(per serving)</span></label><input name="cal" inputmode="decimal" required value="${x.cal ?? ""}"></div><div class="field"><label>Serving</label><input name="serving" placeholder="e.g. 1 cup, 4 oz" value="${esc(x.serving || "")}"></div></div>
   <div class="row3 lp-row3"><div class="field"><label>Protein (g)</label><input name="p" inputmode="decimal" value="${x.p ?? ""}"></div><div class="field"><label>Carbs (g)</label><input name="c" inputmode="decimal" value="${x.c ?? ""}"></div><div class="field"><label>Fat (g)</label><input name="f" inputmode="decimal" value="${x.f ?? ""}"></div></div>`;
 const lpReadMacros = fd => ({cal: Math.max(0, lpNum(fd.cal)), p: Math.max(0, lpNum(fd.p)), c: Math.max(0, lpNum(fd.c)), f: Math.max(0, lpNum(fd.f)), serving: (fd.serving || "").trim().slice(0, 40)});
+// Facts for one serving: calories and macros, plus fiber, sugar and sodium when the food has them (USDA and scanned foods do)
+const lpFactsHTML = x => `<div class="d-facts lp-facts"><div><span>Calories</span>${kc(x.cal)}</div><div><span>Protein</span>${g1(x.p)}g</div><div><span>Carbs</span>${g1(x.c)}g</div><div><span>Fat</span>${g1(x.f)}g</div>${x.fib != null ? `<div><span>Fiber</span>${g1(x.fib)}g</div>` : ""}${x.sug != null ? `<div><span>Sugars</span>${g1(x.sug)}g</div>` : ""}${x.na != null ? `<div><span>Sodium</span>${kc(x.na)}mg</div>` : ""}</div>`;
+const lpEntryOf = (x, qty, meal) => { const e = {id: uid(), name: x.name, serving: x.serving || "", cal: x.cal, p: x.p || 0, c: x.c || 0, f: x.f || 0, qty, meal};
+  for (const k of ["fib", "sug", "na", "g", "fdc", "code", "src"]) if (x[k] != null && x[k] !== "") e[k] = x[k]; return e; };
 function lpLogModal(x, meal, entry){
-  const q = entry ? entry.qty || 1 : 1;
-  modal(entry ? `Change ${x.name}` : `Log ${x.name}`, `<p class="note" style="margin-top:0">${kc(x.cal)} cal a serving${x.serving ? ` (${esc(x.serving)})` : ""}${lpMacroLine(x) ? ` · ${lpMacroLine(x)}` : ""}</p>
-    <div class="row2"><div class="field"><label>Servings</label><input name="qty" inputmode="decimal" required value="${q}"></div>${lpMealSel(entry ? entry.meal : meal)}</div>
+  const q = entry ? entry.qty || 1 : 1, u = !entry && x.usda != null && LP_USDA ? LP_USDA[x.usda] : null;
+  let cur = x;
+  const ports = u ? `<div class="field"><label>Portion</label><select name="port">${u.ports.map((p, i) => `<option value="${i}" ${lpUsdaServing(u, i).serving === x.serving ? "selected" : ""}>${esc(p[0])} (${Math.round(p[1])} g)</option>`).join("")}<option value="-1" ${x.serving === "100 g" ? "selected" : ""}>100 g</option><option value="g">Grams (type the weight below)</option></select></div>` : "";
+  modal(entry ? `Change ${x.name}` : `Log ${x.name}`, `${u ? ports : `<p class="note" style="margin-top:0">${kc(x.cal)} cal a serving${x.serving ? ` (${esc(x.serving)})` : ""}${lpMacroLine(x) ? ` · ${lpMacroLine(x)}` : ""}</p>`}
+    <div class="row2"><div class="field"><label id="lpQtyL">Servings</label><input name="qty" inputmode="decimal" required value="${q}"></div>${lpMealSel(entry ? entry.meal : meal)}</div>
     <div class="lp-qchips">${[0.5, 1, 1.5, 2].map(n => `<button type="button" class="btn small" data-lpq="${n}">${n === 0.5 ? "½" : n === 1.5 ? "1½" : n}</button>`).join("")}</div>
+    ${u || x.src ? `<div id="lpFacts">${lpFactsHTML(x)}</div>${lpSrcNote(x)}` : ""}
     ${entry ? `<details class="lp-more"><summary>Edit the food itself</summary><div class="field" style="margin-top:10px"><label>Name</label><input name="name" value="${esc(x.name)}"></div>${lpMacroFields(x)}</details>` : ""}`, fd => {
-    const qty = Math.max(0.05, lpNum(fd.qty) || 1), d = LP();
+    let qty = Math.max(0.05, lpNum(fd.qty) || 1); const d = LP();
+    if (u && fd.port === "g") { cur = lpUsdaServing(u, -1); qty = Math.max(1, lpNum(fd.qty) || 100) / 100; }
     if (entry) { entry.qty = qty; entry.meal = fd.meal; if (fd.name !== undefined) { entry.name = fd.name.trim() || entry.name; Object.assign(entry, lpReadMacros(fd)); } }
-    else (d.log[lpDay] = d.log[lpDay] || []).push({id: uid(), name: x.name, serving: x.serving || "", cal: x.cal, p: x.p || 0, c: x.c || 0, f: x.f || 0, qty, meal: fd.meal});
-    save(); if (!entry) toast(`Logged ${x.name}`); }, entry ? "Save" : "Log it");
-  $$("#mbody [data-lpq]").forEach(b => b.onclick = () => { $("#mform").elements.qty.value = b.dataset.lpq; });
+    else (d.log[lpDay] = d.log[lpDay] || []).push(lpEntryOf(cur, qty, fd.meal));
+    save(); if (!entry) toast(`Logged ${x.name} · ${kc(cur.cal * qty)} cal`); }, entry ? "Save" : "Log it");
+  const F = $("#mform"), upd = () => { if (!u) return; const pv = F.elements.port.value, grams = pv === "g", n = lpNum(F.elements.qty.value) || (grams ? 100 : 1);
+    cur = grams ? lpUsdaServing(u, -1) : lpUsdaServing(u, Number(pv)); $("#lpQtyL").textContent = grams ? "Grams" : "Servings";
+    const tot = {...cur}; for (const k of ["cal", "p", "c", "f", "fib", "sug", "na"]) tot[k] = cur[k] * (grams ? n / 100 : n); $("#lpFacts").innerHTML = lpFactsHTML(tot); };
+  if (u) { F.elements.port.onchange = () => { if (F.elements.port.value === "g") F.elements.qty.value = Math.round(cur.g * (lpNum(F.elements.qty.value) || 1)); else if (lpNum(F.elements.qty.value) > 20) F.elements.qty.value = 1; upd(); }; F.elements.qty.oninput = upd; }
+  $$("#mbody [data-lpq]").forEach(b => b.onclick = () => { F.elements.qty.value = u && F.elements.port.value === "g" ? Math.round(Number(b.dataset.lpq) * 100) : b.dataset.lpq; upd(); });
 }
+// Where a food's numbers came from
+const lpSrcNote = x => x.src === "USDA" || x.usda != null ? lpUsdaCredit() : x.src === "OFF" ? `<p class="note small lp-credit">From <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, a free database of package labels filled in by volunteers. Check it against your package.</p>` : "";
 function lpFoodModal(f, logAfter){
   const x = f || {name: "", serving: "", cal: "", p: "", c: "", f: ""};
   modal(f ? "Edit food" : logAfter ? "Type it in" : "Add a food", `<div class="field"><label>Name</label><input name="name" required maxlength="80" placeholder="e.g. Mom's chili, Quest bar" value="${esc(x.name)}"></div>${lpMacroFields(x)}
@@ -10041,9 +10098,9 @@ Object.assign(actions, {
   lpDayStep(n){ n = Number(n); lpDay = n ? addDays(lpDay, n) : todayISO(); render(); },
   lpDayGo(d){ if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { lpDay = d; render(); } },
   lpSetup(){ lpSetupModal(); },
-  lpAdd(meal){ lpAddMeal = LP_MEALS.some(m => m[0] === meal) ? meal : lpMealGuess();
+  lpAdd(meal){ lpAddMeal = LP_MEALS.some(m => m[0] === meal) ? meal : lpMealGuess(); if (!LP_USDA) lpUsdaLoad().then(() => { const q = $("#lpQ"), r = $("#lpRes"); if (q && r) r.innerHTML = lpResHTML(q.value); }).catch(() => { const q = $("#lpQ"), r = $("#lpRes"); if (q && r) r.innerHTML = lpResHTML(q.value); });
     modal(`Add to ${(LP_MEALS.find(m => m[0] === lpAddMeal) || [])[1].toLowerCase()}`, `<div class="field"><input id="lpQ" placeholder="Search foods, like eggs or chicken" autocomplete="off" aria-label="Search foods"></div><div id="lpRes" class="lp-results">${lpResHTML("")}</div>
-      <button type="button" class="btn small" data-act="lpTypeIn" style="margin-top:10px">Type it in</button>`, () => {}, "Done", null);
+      <button type="button" class="btn small" data-act="lpTypeIn" style="margin-top:10px">Type it in</button><div id="lpCredit">${lpUsdaCredit()}</div>`, () => {}, "Done", null);
     const q = $("#lpQ"); if (q) q.oninput = () => { $("#lpRes").innerHTML = lpResHTML(q.value); }; },
   lpPickFood(key){ const x = lpFindKey(key); if (!x) return; lpLogModal(x, view === "lifefood" && $("#modal").open ? lpAddMeal : lpMealGuess()); },
   lpTypeIn(){ lpFoodModal(null, true); },
@@ -10057,7 +10114,7 @@ Object.assign(actions, {
   lpFav(name){ const f = lpFavs().find(x => x.name === name); if (!f) return; const d = LP(), l = d.log[lpDay] = d.log[lpDay] || [], e = {...f, id: uid(), qty: 1, meal: lpMealGuess()}; l.push(e); save();
     toast(`Logged ${f.name} · ${kc(f.cal)} cal`, () => { const i = l.indexOf(e); if (i >= 0) l.splice(i, 1); save(); }); },
   lpEntryCopy(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; const d = LP(), td = todayISO(); (d.log[td] = d.log[td] || []).push({...e, id: uid()}); save(); toast(`Logged ${e.name} for today`); },
-  lpEntrySave(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; LP().foods.push({id: uid(), name: e.name, serving: e.serving || "", cal: e.cal, p: e.p || 0, c: e.c || 0, f: e.f || 0}); save(); toast(`${e.name} saved to my foods`); },
+  lpEntrySave(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; const nf = {id: uid(), name: e.name, serving: e.serving || "", cal: e.cal, p: e.p || 0, c: e.c || 0, f: e.f || 0}; for (const k of ["fib", "sug", "na", "g", "fdc", "code", "src"]) if (e[k] != null && e[k] !== "") nf[k] = e[k]; LP().foods.push(nf); save(); toast(`${e.name} saved to my foods`); },
   lpEntryDel(id){ const d = LP(), l = d.log[lpDay] || [], i = l.findIndex(x => x.id === id); if (i < 0) return; const [e] = l.splice(i, 1); save(); toast(`Removed ${e.name}`, () => { l.splice(i, 0, e); save(); }); },
   lpWeigh(){ const last = lpLastWeight(), today = lpWeights().find(x => x.date === todayISO());
     modal("Log weight", `<div class="row2"><div class="field"><label>Weight (lb)</label><input name="lb" inputmode="decimal" required value="${today ? today.lb : last || ""}"></div><div class="field"><label>Date</label><input type="date" name="date" value="${todayISO()}" max="${todayISO()}"></div></div><p class="note small" style="margin:0">One weigh-in a day. Logging the same day again replaces it.</p>`, fd => {
@@ -10089,8 +10146,22 @@ Object.assign(TITLES, {lifetoday: "Today", lifefood: "Food", lifemeals: "Meals",
 // Sample data, so the Life pages have something in them when you explore with Preview sample data
 function lpDemo(){
   const td = todayISO(), r1 = uid(), r2 = uid(), r3 = uid(), h1 = uid(), h2 = uid(), h3 = uid(), log = {}, water = {}, done = {}, weights = [];
-  const S0 = n => LP_STARTER.find(f => f.name.startsWith(n));
-  const e = (n, meal, qty = 1) => { const f = S0(n); return {id: uid(), name: f.name, serving: f.serving, cal: f.cal, p: f.p, c: f.c, f: f.f, qty, meal}; };
+  // Sample foods: USDA FoodData Central values at the portion shown (name, serving, cal, protein, carbs, fat, fiber, sugars, sodium mg, fdcId)
+  const DEMO_F = {
+    "Oatmeal": ["Oatmeal, NFS", "1 cup, cooked (240 g)", 182, 5.3, 26.9, 6.2, 4.1, 0.5, 194, 2708380],
+    "Banana": ["Banana, raw", "1 banana (126 g)", 122, 0.9, 28.6, 0.4, 2.1, 19.9, 0, 2709224],
+    "Latte": ["Coffee, Latte", "1 cup (8 fl oz) (240 g)", 103, 6.7, 10.3, 3.8, 0.0, 9.8, 84, 2710386],
+    "Turkey sandwich": ["Turkey sandwich on wheat", "1 regular (115 g)", 215, 14.9, 28.3, 4.5, 3.2, 3.6, 712, 2706983],
+    "Chips": ["Potato chips, NFS", "1 small single serving bag (28 g)", 149, 1.8, 15.1, 9.5, 0.9, 0.1, 148, 2709421],
+    "Apple": ["Apple, raw", "1 small (165 g)", 101, 0.3, 24.4, 0.2, 3.5, 20.0, 0, 2709215],
+    "Chicken breast": ["Chicken breast, grilled without sauce, skin not eaten", "1 cup, cooked, diced (135 g)", 238, 40.0, 0.0, 7.4, 0.0, 0.0, 477, 2705968],
+    "Pizza": ["Pizza, cheese, from restaurant or fast food, medium crust", "1 piece, NFS (119 g)", 317, 13.6, 39.6, 11.5, 2.7, 4.3, 643, 2708616],
+    "Rice, white": ["Rice, white, cooked, no added fat", "1 cup, cooked (158 g)", 204, 4.3, 44.2, 0.5, 0.6, 0.2, 387, 2708408],
+    "Greek yogurt": ["Yogurt, Greek, nonfat milk, plain", "1 5.3 oz container (150 g)", 88, 15.5, 5.4, 0.6, 0.0, 4.9, 54, 2705424],
+    "Protein bar": ["Nutrition bar (Snickers Marathon Protein Bar)", "1 bar (80 g)", 332, 20.0, 40.4, 10.0, 10.0, 23.0, 190, 2708122],
+    "Ice cream": ["Ice cream, NFS", "1 cup (135 g)", 298, 4.9, 35.6, 15.3, 1.1, 30.9, 122, 2705629]};
+  const S0 = n => { const [name, serving, cal, p, c, f, fib, sug, na, fdc] = DEMO_F[n]; return {name, serving, cal, p, c, f, fib, sug, na, fdc, src: "USDA"}; };
+  const e = (n, meal, qty = 1) => ({...S0(n), id: uid(), qty, meal});
   for (let i = 6; i >= 0; i--) { const d = addDays(td, -i);
     log[d] = [e("Oatmeal", "breakfast"), e("Banana", "breakfast"), e("Latte", "breakfast"), e("Turkey sandwich", "lunch"), e("Chips", "lunch"), e("Apple", "lunch")];
     if (i) log[d].push(i % 3 ? e("Chicken breast", "dinner", 1.5) : e("Pizza", "dinner", 2), e("Rice, white", "dinner"), e("Greek yogurt", "snack"), e("Protein bar", "snack"));
