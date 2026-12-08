@@ -73,4 +73,10 @@ Tap **Turn off on this device**. Syncing stops there, and your data stays on the
 - **Updating the relay:** run `npx wrangler deploy` again from the `relay` folder.
 - **Removing it:** in the Cloudflare dashboard, go to **Workers & Pages → rampart-relay → Settings → Delete**.
 
+## Sharing groceries with your household (Life Labs)
+
+**Life → Meals → Share with your household** shares just the grocery list, recipes and dinner plan with the people you live with. It uses the same relay but its own household phrase, so it never touches your device sync. Money, food logs, weight and habits stay private on each phone.
+
+Changes merge item by item: if two people add or check off groceries at the same time, both changes are kept, and an item someone deleted stays deleted.
+
 Having trouble? See [FAQ and fixes](faq.md#sync).
