@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Rj8SxrMNKIkWTFbwwW64glqWBgDRSyFJEr/6x/2LUI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="742cae570855">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mGtzY82ZeD4u6hwr3wFLMQ2nS5naJ+xhcnvzSgikMrk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="3d6ddf5f3d65">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3276,8 +3276,9 @@ goals(){
         <div class="d-acts"><button class="btn small primary" data-act="contrib" data-id="${g.id}">${g.current <= 0 ? "Done" : "Make payment"}</button><button class="btn small" data-act="editGoal" data-id="${g.id}">Edit</button><button class="btn small ghost" data-act="debtItemAdd" data-id="${g.id}">Break down into debts</button><button class="btn small ghost" data-act="delGoal" data-id="${g.id}">Delete</button></div>
       </div></details>`; };
   used.forEach((x, n) => { const single = x.k === "debt" ? x.list.filter(g => !(g.items && g.items.length)) : [], groups = x.k === "debt" ? x.list.filter(g => g.items && g.items.length) : [];
-    const seg = x.k === "debt" && x.list.length ? `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Debts view" style="margin:0 0 12px">${[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${debtsStyle === k}" class="${debtsStyle === k ? "on" : ""}" data-act="debtsStyle" data-id="${k}">${l}</button>`).join("")}</div>` : "";
-    const body = x.k === "save" ? `<div class="btiles as-list goal-list">${x.list.map(goalRow).join("")}</div>` : x.k === "debt" ? `${seg}${debtsStyle === "cards" ? `<div class="${x.cls}">${x.list.map(card).join("")}</div>` : `${single.length ? `<div class="debt-list">${single.map(debtRow).join("")}</div>` : ""}${groups.length ? `<div class="${x.cls}">${groups.map(card).join("")}</div>` : ""}`}` : `<div class="${x.cls}">${x.list.map(card).join("")}</div>`; html += `<h2 class="section-title" ${n ? 'style="margin-top:26px"' : ""}>${x.title}</h2>${body}${x.after ? x.after() : ""}`; });
+    const seg = "";  // Rows only; the Cards option was removed (1.5.1)
+    const _unusedSeg = x.k === "debt" && x.list.length ? `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Debts view" style="margin:0 0 12px">${[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${debtsStyle === k}" class="${debtsStyle === k ? "on" : ""}" data-act="debtsStyle" data-id="${k}">${l}</button>`).join("")}</div>` : "";
+    const body = x.k === "save" ? `<div class="btiles as-list goal-list">${x.list.map(goalRow).join("")}</div>` : x.k === "debt" ? `${seg}${false ? "" : `${single.length ? `<div class="debt-list">${single.map(debtRow).join("")}</div>` : ""}${groups.length ? `<div class="${x.cls}">${groups.map(card).join("")}</div>` : ""}`}` : `<div class="${x.cls}">${x.list.map(card).join("")}</div>`; html += `<h2 class="section-title" ${n ? 'style="margin-top:26px"' : ""}>${x.title}</h2>${body}${x.after ? x.after() : ""}`; });
   if (unused.length) html += `${used.length ? `<h2 class="section-title" style="margin-top:26px">Start something new</h2>` : ""}<div class="start-grid">${unused.map(x => `<button type="button" class="card start-tile" data-act="addGoal" data-id="${x.k}"><span class="h-ico">${icon(x.ico)}</span><div><b>Add a ${x.add.toLowerCase()}</b><span>${x.blurb}</span></div></button>`).join("")}</div>`;
   return html;
 },
