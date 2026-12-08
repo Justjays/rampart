@@ -1,0 +1,22 @@
+# Rebuilds site/foods-usda.json (the food list Life searches) from the USDA's FoodData Central.
+# Run it by hand from the Actions tab, or by pushing a change to tools/usda/ on a claude/** branch.
+# It uploads the new file as an artifact to review and commit; it never changes the site by itself.
+name: Build USDA food data
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/usda/**", ".github/workflows/usda-foods.yml"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/usda/build_foods.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foods-usda
+          path: site/foods-usda.json
+          retention-days: 7
