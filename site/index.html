@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IJqMhp6y2XkyKorFhKrrGI5+Oe+7N0oQ93Fv9VcjvE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="2f2b2da4c3d9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-K7OBZiciOsi9ZP9lCjCy0s/8yAv1wfE6jWFYTtTdiCE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="d7ac225838d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5850,6 +5850,27 @@ function setPayHours(d, h){
   for (const k of Object.keys(S.payHours)) if (k < addDays(todayISO(), -400)) delete S.payHours[k];
 }
 // Log a paycheck: its hours (if you use pay rates), what reached your bank, and whether to add it to your checking balance
+// Money from a paycheck that went to a separate account (not checking) and counts toward a goal.
+// Stored as a goal log entry, so the goal's monthly math already includes it. Editing replaces it.
+function asideField(tx){
+  const goals = S.goals.filter(g => g.type !== "debt");
+  if (!goals.length) return "";
+  const cur = tx && tx.aside ? tx.aside : S.payAside || null;
+  const sel = cur && goals.some(g => g.id === cur.gid) ? cur.gid : "";
+  return `<div class="field"><label>Set aside from this paycheck <span class="muted">(optional)</span></label>
+    <div class="row2"><select name="asideGoal"><option value="">Nothing</option>${goals.map(g => `<option value="${g.id}" ${g.id === sel ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select>
+    <input name="aside" inputmode="decimal" placeholder="0.00" value="${cur && sel ? cur.amt.toFixed(2) : ""}"></div>
+    <span class="muted small">Money that went to a separate account, not your checking. It counts toward that goal for this month.</span></div>`;
+}
+function applyAside(t, date, ap){
+  if (t.aside) { const og = S.goals.find(x => x.id === t.aside.gid); if (og) { og.log = (og.log || []).filter(l => l.id !== t.aside.lid); og.current = r2(Math.max(0, og.current - t.aside.amt)); } delete t.aside; }
+  const g = ap && S.goals.find(x => x.id === ap.gid);
+  if (!g) return;
+  g.log = g.log || []; const lid = uid();
+  g.log.push({id: lid, date, amount: ap.amt, item: null, from: "paycheck"});
+  g.current = r2((g.current || 0) + ap.amt);
+  t.aside = {gid: ap.gid, amt: ap.amt, lid}; S.payAside = {gid: ap.gid, amt: ap.amt};
+}
 function logPayModal(date, tx){
   const on = hoursOn(), h = tx && tx.hours ? Object.assign(defaultHours(), tx.hours) : plannedHours(date);
   const bal = acctBalance("checking"), md = matchDay("checking"), manual = !balAuto() && bal !== null && !tx;
@@ -5858,19 +5879,21 @@ function logPayModal(date, tx){
     ${on ? `<p class="note" style="margin-top:0">Enter the hours on this paycheck. Rampart works out the take-home, then you can match it to what hit your bank.</p>${hoursFields(h)}<div class="px-total" id="lpCalc"></div>` : `<p class="note" style="margin-top:0">${PR() || isSalary() ? "" : `Paid by the hour? <a href="#" data-act="pxSetupEst">Set up pay rates</a> to log paychecks from your hours. `}</p>`}
     <div class="field"><label>Amount that reached your bank</label><input name="amount" inputmode="decimal" required value="${(tx ? tx.amount : est).toFixed(2)}" id="lpAmt"><span class="muted small" id="lpHint">${on ? "Filled in from your hours. If your bank shows a different amount, type it here and Rampart learns your real deductions." : "Your usual take-home. Change it to the exact deposit."}</span></div>
     ${manual ? `<label class="check"><input type="checkbox" name="addBal" ${!md || md < date ? "checked" : ""}> <span>Add it to my checking balance <span class="muted" id="lpBal"></span></span></label>
-      <p class="note small" style="margin:2px 0 0">Leave this off if you already updated your balance after this paycheck came in.</p>` : ""}${stubLogSection(date)}`, fd => {
+      <p class="note small" style="margin:2px 0 0">Leave this off if you already updated your balance after this paycheck came in.</p>` : ""}${asideField(tx)}${stubLogSection(date)}`, fd => {
     const f = $("#mform");
     if (on && !checkHours(f)) return false;
     const a = num(fd.amount); if (a <= 0) { alertField("amount", "Enter the amount you got"); return false; }
     const nh = on ? readHours(f) : null, g = on ? payGross(nh) : 0;
     if (on && g > 0 && a > g * 1.02) { alertField("amount", `That's more than the ${money(g)} these hours pay before deductions. Check the hours or the amount`); return false; }
     if (!stubLogSave(fd, date)) return false;
+    const aside = fd.asideGoal && num(fd.aside) > 0 ? {gid: fd.asideGoal, amt: r2(num(fd.aside))} : null;
     const rec = {amount: a}; if (on) { rec.hours = nh; rec.gross = g; }
     if (tx) { Object.assign(tx, rec); if (!on && !isSalary()) { delete tx.hours; delete tx.gross; } }
     else {
       S.transactions.push(Object.assign({id: uid(), date, type: "income", desc: "Paycheck", catId: "", payday: date, created: Date.now()}, rec));
       if (manual && fd.addBal) S.acctBal.checking = {amount: r2(bal + a), at: Date.now() + 1};
     }
+    applyAside(tx || S.transactions[S.transactions.length - 1], date, aside);
     save(); toast(tx ? `${shortDate(date)} paycheck updated` : `Logged ${money(a)} for ${shortDate(date)}${manual && fd.addBal ? `. Checking is now ${money(r2(bal + a))}` : ""}`);
   }, tx ? "Save" : "Log paycheck");
   const f = $("#mform"), amt = f.elements.amount; let touched = !!tx;
