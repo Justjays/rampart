@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-USlyD8eXAidjggjw4vdcayLdaX/1wNUbbwfBRASYHA4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="25158382eacf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LGKyLRg6jWdGs5zESlqy/JVFpwwNHZ8OlkXexbq7s6A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="31905e60a4c6">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7290,6 +7290,7 @@ function avMenuHTML(){
       <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings and backups</span></button>
       <button type="button" data-act="avPrivacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>${priv ? "Show amounts" : "Hide amounts"}</span><em>${priv ? "On" : ""}</em></button>
       ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install Rampart</span><em>${installEvt ? "Ready" : ""}</em></button>`}
+      <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Phone notifications</span></button>
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
       <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span><em>${APP_VERSION}</em></button>
     </div>
@@ -9277,7 +9278,7 @@ async function pushSend(force){
 let _pushT = null;
 function pushSoon(){ if (!PU.on) return; clearTimeout(_pushT); _pushT = setTimeout(() => pushSend().catch(e => { PU.err = e && e.message || "Couldn't reach your relay."; pushSave(); }), 2500); }
 function pushCard(){
-  const head = `<div class="card st-card"><h2>Phone notifications</h2>`;
+  const head = `<div class="card st-card" id="pushCard"><h2>Phone notifications</h2>`;
   if (!pushOK()) return head + `<p class="note" style="margin:0">${isIOS && !isStandalone() ? "On iPhone, notifications only work in the Home Screen app. Add Rampart to your Home Screen (Share, then Add to Home Screen), open it from that icon, and come back here." : "This browser can't receive notifications from Rampart. On iPhone, open Rampart from its Home Screen icon."}</p></div>`;
   if (!PU.on) return head + `<p class="note" style="margin-top:0">Get a lock screen reminder at ${PUSH_HOUR} AM the day before a bill is due, and on the day. Your relay sends them. It only learns when to ping you and how many bills, never names or amounts.</p>
     <div class="field"><label for="pu_relay">Your relay address</label><input id="pu_relay" placeholder="https://sync.yourdomain.com" value="${esc(PU.relay || SY.relay || "")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
@@ -9315,6 +9316,7 @@ Object.assign(actions, {
       notify("Test sent. It should arrive in a few seconds. On iPhone, lock the screen or leave Rampart to see it.");
     } catch(e) { notify(e && e.message && !/fetch|network|load/i.test(e.message) ? e.message : `Couldn't reach your relay at ${PU.relay}.`); }
   },
+  pushGo(){ document.body.classList.remove("nav-open"); stTab = "app"; view = "settings"; render(); setTimeout(() => { const c = document.getElementById("pushCard"); if (c) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 140); }, 80); },
   async pushResend(){ try { await pushSend(true); render(); notify("Reminders updated."); } catch(e) { PU.err = e.message; pushSave(); render(); } },
   async pushOff(){
     try { await fetch(pushUrl(), {method: "DELETE", headers: {"x-auth": PU.auth}}); } catch(e) {}
