@@ -17,6 +17,9 @@
 // wording locked ("x") with its own key, which the relay never has; the phone unlocks it when the push arrives.
 // It wakes itself (a Durable Object alarm) at the next reminder time; the readable fallback is "A bill is due tomorrow". The signing key is made on first use and kept here.
 //
+// Recipe from a link (Life): POST /v1/recipe {"url"} -> {name, servings, time, ing, steps, nutrition, site, url}.
+// The relay reads the page's published recipe data and returns only that (see recipeFromLink below).
+//
 // Abuse limits: the relay holds at most MAX_BOXES mailboxes (set MAX_BOXES in wrangler.toml to change it), each at
 // most 20 MB, and only accepts locked Rampart copies. A stranger who finds the address can't read anything, and
 // can't fill your Cloudflare storage with junk either.
@@ -211,11 +214,91 @@ export class Push {
   }
 }
 
+// ================= Recipe from a link (Life): POST /v1/recipe {"url": "https://..."} -> the recipe, or {"error": ...} =================
+// A web page can't read other websites, so the relay fetches the recipe page for the app and reads the recipe data most
+// recipe sites publish for search engines (schema.org Recipe in JSON-LD). It only ever returns that recipe, never the
+// page itself, and only fetches ordinary public web addresses, so it can't be used to browse or to reach private networks.
+const RX_MAX = 3 * 1024 * 1024;
+const okHost = h => !!h && h.includes(".") && !/^[\d.]+$/.test(h) && !h.includes(":") && !/(^|\.)(localhost|local|internal|intranet|lan|home|arpa|test|invalid|example)$/i.test(h);
+function okUrl(s) {
+  let u; try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && !["80", "443"].includes(u.port)) || !okHost(u.hostname)) return null;
+  u.hash = ""; return u;
+}
+const ent = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", frac12: "½", frac14: "¼", frac34: "¾", deg: "°", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
+const clean = s => String(s == null ? "" : s).replace(/<[^>]*>/g, " ")
+  .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ent[e.toLowerCase()] ?? m)
+  .replace(/\s+/g, " ").trim().slice(0, 500);
+const isRecipe = o => o && typeof o === "object" && [].concat(o["@type"] || []).some(t => /(^|\/)Recipe$/i.test(String(t)));
+function findRecipe(x, depth = 0) {
+  if (!x || depth > 6) return null;
+  if (Array.isArray(x)) { for (const y of x) { const r = findRecipe(y, depth + 1); if (r) return r; } return null; }
+  if (typeof x !== "object") return null;
+  if (isRecipe(x)) return x;
+  for (const k of ["@graph", "mainEntity", "mainEntityOfPage", "itemListElement", "item"]) { const r = findRecipe(x[k], depth + 1); if (r) return r; }
+  return null;
+}
+function steps(x, out = [], depth = 0) {
+  if (!x || depth > 5 || out.length >= 60) return out;
+  if (typeof x === "string") { x.split(/\n+/).map(clean).filter(Boolean).forEach(s => out.push(s)); return out; }
+  if (Array.isArray(x)) { x.forEach(y => steps(y, out, depth + 1)); return out; }
+  if (typeof x === "object") {
+    if (x.itemListElement) { if (x.name && [].concat(x["@type"] || []).some(t => /Section/i.test(t))) out.push(clean(x.name) + ":"); steps(x.itemListElement, out, depth + 1); }
+    else if (x.text || x.name) out.push(clean(x.text || x.name));
+  }
+  return out;
+}
+function dur(s) {   // ISO 8601 "PT1H30M" -> "1 hr 30 min"
+  const m = String(s || "").match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/i); if (!m) return "";
+  const mins = (Number(m[1]) || 0) * 1440 + (Number(m[2]) || 0) * 60 + (Number(m[3]) || 0); if (!mins) return "";
+  const h = Math.floor(mins / 60), mm = mins % 60; return [h ? `${h} hr` : "", mm ? `${mm} min` : ""].filter(Boolean).join(" ");
+}
+const num = s => { const m = String(s == null ? "" : s).replace(/,/g, "").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : null; };
+function shape(r, url) {
+  const name = clean(Array.isArray(r.name) ? r.name[0] : r.name) || "Recipe";
+  const ing = [].concat(r.recipeIngredient || r.ingredients || []).map(clean).filter(Boolean).slice(0, 80);
+  const st = steps(r.recipeInstructions).slice(0, 60);
+  const y = [].concat(r.recipeYield || []).map(num).find(v => v > 0 && v < 200) || null;
+  const total = dur(r.totalTime) || (() => { const a = dur(r.prepTime), b = dur(r.cookTime); return a && b ? "" : a || b; })() || (() => {
+    const p = String(r.prepTime || "").match(/(\d+)H/i), q = String(r.prepTime || "").match(/(\d+)M/i), c = String(r.cookTime || "").match(/(\d+)H/i), d = String(r.cookTime || "").match(/(\d+)M/i);
+    const mins = (p ? p[1] * 60 : 0) + (q ? +q[1] : 0) + (c ? c[1] * 60 : 0) + (d ? +d[1] : 0); return mins ? dur(`PT${mins}M`) : ""; })();
+  const n = r.nutrition || {}, cal = num(n.calories);
+  const nutrition = cal ? { cal, p: num(n.proteinContent), c: num(n.carbohydrateContent), f: num(n.fatContent) } : null;
+  return { name: name.slice(0, 120), servings: y, time: total, ing, steps: st, nutrition, site: url.hostname.replace(/^www\./, ""), url: url.href };
+}
+async function readCapped(res) {
+  const rd = res.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > RX_MAX) { await rd.cancel(); break; } parts.push(value); }
+  const all = new Uint8Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+  return new TextDecoder().decode(all);
+}
+async function recipeFromLink(req) {
+  let body; try { body = await req.json(); } catch (e) { return reply({ error: "format" }, 400); }
+  let u = okUrl(body && body.url); if (!u) return reply({ error: "url" }, 400);
+  let res;
+  for (let hop = 0; hop < 5; hop++) {   // follow redirects by hand, checking every address on the way
+    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; RampartRecipe/1.0; +https://github.com/Justjays/rampart)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
+    catch (e) { return reply({ error: "site" }, 502); }
+    if (res.status >= 300 && res.status < 400 && res.headers.get("location")) { const nu = okUrl(new URL(res.headers.get("location"), u).href); if (!nu) return reply({ error: "url" }, 400); u = nu; continue; }
+    break;
+  }
+  if (!res || !res.ok) return reply({ error: "site", status: res ? res.status : 0 }, 502);
+  if (!/html|xml/i.test(res.headers.get("content-type") || "")) return reply({ error: "notpage" }, 422);
+  const html = await readCapped(res);
+  for (const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let j = null; const raw = m[1].trim().replace(/^<!\[CDATA\[|\]\]>$/g, "");
+    try { j = JSON.parse(raw); } catch (e) { try { j = JSON.parse(raw.replace(/[\u0000-\u001f]+/g, " ")); } catch (e2) { continue; } }
+    const r = findRecipe(j); if (r) { const out = shape(r, u); if (out.ing.length || out.steps.length) return reply(out); }
+  }
+  return reply({ error: "norecipe" }, 422);
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const path = new URL(req.url).pathname;
     if (path === "/v1/push-key") return reply({ key: (await vapid(env)).pub });
+    if (path === "/v1/recipe") return req.method === "POST" ? recipeFromLink(req) : reply({ error: "method" }, 405);
     const p = path.match(/^\/v1\/push\/([0-9a-f]{32})(\/test)?$/);
     if (p) return env.PUSH.get(env.PUSH.idFromName(p[1])).fetch(req);
     const m = path.match(/^\/v1\/box\/([0-9a-f]{32})$/);

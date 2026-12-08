@@ -108,7 +108,7 @@ Life is Rampart's food, meals and habits section, with three pages: **Today**, *
 - **Habits:** habits for the days you pick, with streaks, and to-dos with dates.
 - **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off and to-dos that are due, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
 
-**Life Labs** has new ideas you switch on one at a time. They all start off: faster logging, a target that learns, a fasting timer, barcode scanning, food and money, recipes that count their calories, paste a recipe, grocery aisles and pantry, household sharing, kinder habits, and a weekly check-in. Barcode scanning (only the barcode number goes to Open Food Facts) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
+**Life Labs** has new ideas you switch on one at a time. They all start off: faster logging, a target that learns, a fasting timer, barcode scanning, food and money, recipes that count their calories, recipes from a link (paste a recipe's web address and it's saved to Recipes, or paste the recipe's text), grocery aisles and pantry, household sharing, kinder habits, and a weekly check-in. Barcode scanning (only the barcode number goes to Open Food Facts), recipes from a link (only the link goes to your own relay) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
 
 ## Settings
 

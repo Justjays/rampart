@@ -288,7 +288,9 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
 
 ### Life 1.2 — Dec 8, 2026
-*Tighter, more useful rows*
+*Recipes from a link, and tighter rows*
+
+- **Recipes from a link** (Life Labs): paste a recipe's web address and Life saves it to Recipes by itself, with its name, servings, time, ingredients, steps, and calories and protein when the site lists them. Each saved recipe keeps an Open on the site button. Only the link goes to your own relay, which returns just the recipe. (Relay: new `POST /v1/recipe`; it updates itself if you deploy from GitHub.)
 
 - **Protein to go:** bars for protein, carbs, fat, fiber (14g per 1,000 calories) and sodium (2,300mg limit) with what's left, where today's calories came from, protein by meal, and high-protein foods you've logged before that still fit today. Tap one to log it.
 - **Dinner tonight and recipes:** a serving's numbers in one compact row, its calorie split, and how it fits in today's calories and protein. Ingredients and steps side by side on a computer.
