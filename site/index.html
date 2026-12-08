@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mGtzY82ZeD4u6hwr3wFLMQ2nS5naJ+xhcnvzSgikMrk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="3d6ddf5f3d65">
+<meta name="rampart-build" content="a80099f53222">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2088,16 +2088,19 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 
 /* Debts (1.5.1 test): one row per debt; tap to open the details below it */
 .debt-list{display:flex;flex-direction:column;gap:10px}
-.drow{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.drow > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:14px 18px;align-items:center;position:relative}
+.drow{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.drow > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 14px;padding:14px 34px 14px 18px;align-items:center;position:relative;min-width:0}
 .drow > summary::-webkit-details-marker{display:none}
-.drow > summary::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.drow > summary::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
 .drow[open] > summary::after{transform:translateY(-30%) rotate(225deg)}
 .drow > summary:hover{background:var(--hover,transparent)}
-.drow .d-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drow .d-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.drow .d-name > *{min-width:0;max-width:100%}
+.drow .d-meta{overflow-wrap:anywhere;line-height:1.35}
+.drow .d-meta .pill{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .drow .d-name b{font-size:15.5px;font-weight:650}
 .drow .d-meta{font-size:12.5px;color:var(--muted)}
-.drow .d-amt{font-size:16px;font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:14px}
+.drow .d-amt{font-size:16px;font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
 .drow .d-amt small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .drow .d-bar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
 .drow .d-bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
@@ -2110,7 +2113,7 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 
 /* Expandable rows everywhere (1.5.1 test): goals and bills use the same row as debts */
 .drow .d-top{display:flex;align-items:center;gap:10px;min-width:0}
-.drow .d-top b{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .d-top b{font-size:15.5px;font-weight:650;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .drow .d-top .cat-ico{margin:0;width:30px;height:30px;border-radius:10px;flex:0 0 auto}
 .drow .d-meta .pill{vertical-align:middle}
 .drow .d-notes .arrnote{margin:0}
@@ -2120,8 +2123,13 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .drow .d-acts .actions{display:flex;gap:8px;flex-wrap:wrap}
 .as-list.tl-list .drow,.as-list.goal-list .drow{border:0;border-radius:0;box-shadow:none;background:transparent}
 .as-list.tl-list .drow + .drow,.as-list.goal-list .drow + .drow{border-top:1px solid var(--line)}
-.as-list.tl-list .drow > summary,.as-list.goal-list .drow > summary{padding:12px 18px}
+.as-list.tl-list .drow > summary,.as-list.goal-list .drow > summary{padding:12px 34px 12px 18px}
 .as-list.tl-list .drow .d-body,.as-list.goal-list .drow .d-body{background:var(--panel-2)}
+
+/* Text consistency (1.5.1 test): hero numbers and year-in-review figures stay inside their cards on phones */
+@media (max-width:420px){ .card.stat.hero .val{font-size:24px} .card.hero .val{font-size:26px} }
+.card.hero{min-width:0} .card.hero .val{overflow-wrap:anywhere}
+.yir .yir-big b{overflow-wrap:anywhere;min-width:0}
 
 /* ---- Phone tidy-ups: Goals & debts ---- */
 @media (max-width:600px){
