@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6oe4wmy3X436p1hCLrVwzukmcRYItrmkY85fA0XlwJA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="4f58449e19d6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-43Ivjk+C+TQOTTOcSZInZpiNhw/8u7YLaqlpSLjGuh4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="a7a80cdc7dc9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3337,6 +3337,7 @@ networth(){
 },
 
 reports(){
+  if (repMode === "year") return repYearHTML();
   const prevM = addMonths(month, -1), cur = totals(month), pre = totals(prevM), past3 = [1, 2, 3].map(i => totals(addMonths(month, -i)));
   const avg3 = id => past3.reduce((a, t) => a + (t.byCat[id] || 0), 0) / 3;
   const ids = [...S.categories.map(c => c.id), ""].filter(id => cur.byCat[id] || pre.byCat[id] || avg3(id));
@@ -3356,7 +3357,7 @@ reports(){
   const placeRow = p => `<details class="drow"><summary><div class="d-name"><b>${esc(p.name)}</b><span class="d-meta">${p.n} time${p.n === 1 ? "" : "s"} this month</span></div><div class="d-amt">${money(p.total)}</div>
       <div class="d-bar"><i class="acc" style="width:${p.total / topMax * 100}%"></i></div></summary>
       <div class="d-body"><div class="d-facts"><div><span>Total this month</span>${money(p.total)}</div><div><span>Average each time</span>${money(r2(p.total / p.n))}</div><div><span>Times</span>${p.n}</div></div></div></details>`;
-  return `<div class="card nw-hero">
+  return repSeg() + `<div class="card nw-hero">
       <div class="label">Spent in ${monthLabel(month, {month: "long"})}</div>
       <div class="nw-big">${money(cur.spent)}</div>
       <div class="nw-sub">${summary}</div>
@@ -4298,6 +4299,15 @@ function calendarView(){
 }
 
 // ---------- year in review ----------
+// Reports has two modes: Month (the monthly report) and Year (the year in review, folded in).
+let repMode = "month";
+function repSeg(){ return `<div class="seg act-tabs" style="margin-bottom:14px"><button class="${repMode === "month" ? "on" : ""}" data-act="repMode" data-id="month">Month</button><button class="${repMode === "year" ? "on" : ""}" data-act="repMode" data-id="year">Year</button></div>`; }
+function repYearHTML(){
+  const years = [...new Set(S.transactions.map(t => t.date.slice(0, 4)))].sort().reverse();
+  if (!years.length) return repSeg() + `<div class="card"><div class="empty" style="padding:38px 10px"><b style="font-size:17px;color:var(--ink)">Your year in review</b><br>Import a year of bank transactions (a CSV from your bank's website) and see where it all went, month by month.<br><button class="btn primary" data-act="goSettings" data-id="import" style="margin-top:14px">Import a bank file</button></div></div>`;
+  if (!years.includes(histYear)) histYear = years[0];
+  return repSeg() + `<div class="toolbar" style="margin-bottom:14px"><div class="seg act-tabs">${years.map(y => `<button class="${y === histYear ? "on" : ""}" data-act="setYear" data-id="${y}">${y}</button>`).join("")}</div><div style="flex:1"></div><button class="btn" data-act="goSettings" data-id="import">Import a bank file</button></div>` + yearInReview(histYear);
+}
 function yearInReview(year){
   const rows = S.transactions.filter(t => t.date.startsWith(year) && !t.hidden).map(t => ({date: t.date, desc: t.desc, catId: t.catId || "", amount: t.type === "income" ? t.amount : -t.amount}));
   if (!rows.length) return `<div class="card"><div class="empty">No ${year} transactions to review yet.</div></div>`;
@@ -4982,7 +4992,7 @@ Object.assign(actions, {
 // ================= TIDY: grouped pages + customizable dashboard =================
 const GROUPS = {
   paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"]]},
-  goals: {title: "Progress", tabs: [["goals", "Goals & debts"], ["networth", "Net worth"], ["reports", "Reports"], ["year", "Year in review"]]}
+  goals: {title: "Progress", tabs: [["goals", "Goals & debts"], ["networth", "Net worth"], ["reports", "Reports"]]}
 };
 const GROUP_OF = {};
 for (const [g, d] of Object.entries(GROUPS)) d.tabs.forEach(([v]) => GROUP_OF[v] = g);
@@ -5700,7 +5710,8 @@ inbox(){
         ${inc ? `<span class="ib-cat muted">Deposit</span>` : `<select class="ib-cat" data-ibcat="${t.id}" aria-label="Category">${catOptions(t.catId)}</select>`}
         <div class="ib-acts"><button class="btn small ghost" data-act="inboxHide" data-id="${t.id}" title="Hide: don't show or count this">Hide</button><button class="btn small primary" data-act="inboxConfirm" data-id="${t.id}">✓ Confirm</button></div></div>`; }).join("")}</div>`;
 },
-year(){
+year(){ repMode = "year"; return views.reports(); },
+  yearOld(){
   const years = [...new Set(S.transactions.map(t => t.date.slice(0, 4)))].sort().reverse();
   if (!years.length) return `<div class="card"><div class="empty" style="padding:38px 10px"><b style="font-size:17px;color:var(--ink)">Your year in review</b><br>Import a year of bank transactions (a CSV from your bank's website) and see where it all went, month by month.<br><button class="btn primary" data-act="goSettings" data-id="import" style="margin-top:14px">Import a bank file</button></div></div>`;
   if (!years.includes(histYear)) histYear = years[0];
@@ -5721,7 +5732,8 @@ Object.assign(actions, {
     save(); toast(`Confirmed ${items.length} transaction${items.length === 1 ? "" : "s"}`);
   },
   inboxHide(id){ const t = S.transactions.find(x => x.id === id); if (!t) return; t.hidden = true; delete t.review; save(); toast("Hidden. It won't be shown or counted", () => { t.hidden = false; t.review = true; save(); }); },
-  setYear(y){ histYear = y; render(); }
+  setYear(y){ histYear = y; render(); },
+  repMode(k){ repMode = k === "year" ? "year" : "month"; render(); },
 });
 // ================= END LEDGER =================
 
@@ -9106,7 +9118,7 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
 const SIDENAV = [[null, [["dashboard", "Today", "home"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
-  ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"], ["year", "Year in review", "sparkle"]]],
+  ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
 const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 function sideHTML(){
