@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Pv9HYiMngGl4cdH8DNaBPcxRsPGW2KvMukL9jHagZVw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="e7c21052df85">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-aii+Muemp9Pb9dIWau1H1qrahb9Wf6gFEfS3Qf8RsBs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="2ed81528621e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3529,7 +3529,7 @@ settings(){
 };
 
 const SUBTITLES = {import:"Review before anything is added", bills:"Recurring bills, payment plans and subscriptions", paychecks:"What each paycheck needs to cover", networth:"What you own minus what you owe", reports:"How this month compares", history:"Your bank's records, kept separate", settings:"Imports, backups, accounts and the app"};
-const TITLES = {bypay:"Paychecks", transactions:"Transactions", import:"Import bank transactions", budget:"Budget", paychecks:"Paychecks", goals:"Goals & debts", networth:"Net worth", reports:"Reports", history:"Bank history", settings:"Settings"};
+const TITLES = {bypay:"Paychecks", transactions:"Transactions", import:"Import bank transactions", budget:"Budget", paychecks:"Paychecks", goals:"Progress", networth:"Net worth", reports:"Reports", history:"Bank history", settings:"Settings"};
 function render(){
   if (view === "debtplan") view = "goals";
   if (view === "paychecks" || view === "bypay") view = "budget";
@@ -5073,7 +5073,7 @@ Object.assign(actions, {
 // ================= TIDY: grouped pages + customizable dashboard =================
 const GROUPS = {
   paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"]]},
-  goals: {title: "Progress", tabs: [["goals", "Goals & debts"], ["networth", "Net worth"], ["reports", "Reports"]]}
+  goals: {title: "Progress", tabs: [["goals", "Progress"], ["networth", "Net worth"], ["reports", "Reports"]]}
 };
 const GROUP_OF = {};
 for (const [g, d] of Object.entries(GROUPS)) d.tabs.forEach(([v]) => GROUP_OF[v] = g);
@@ -9212,7 +9212,7 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
 const SIDENAV = [[null, [["dashboard", "Home", "home"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
-  ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
+  ["Progress", [["goals", "Progress", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
 const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 function sideHTML(){
