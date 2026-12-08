@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6.5 — Dec 8, 2026
+*New fonts*
+
+### Changed
+- **Four new fonts.** Figtree (the new default), Manrope, Plus Jakarta Sans and Lexend replace the old choices. All four are clean, modern and easy to read, and they're built into Rampart so they work offline. Pick one under Settings → App & display → Font.
+
 ## 1.6.4 — Dec 8, 2026
 *A softer look*
 
