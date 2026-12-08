@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+6qfFFPekeNt9f8cL0ElROOyCgRhqj6sr68QN7AKlpE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="3d529b7e3e7f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fsILmKKE22/6jOVHd4K8mowtgXBWt9iGh1Kq7BNcr5E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="b9efb6871bea">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1798,6 +1798,28 @@ td.c-name > .cat-ico{vertical-align:-8px}
 .lx-panel{margin-top:22px;scroll-margin-top:70px} .lx-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px} .lx-ph .labs-title{margin:0} .lx-ph > .btn{margin-left:auto}
 .lx-empty{margin-top:18px}
 @media (max-width:860px){ .lx-rows{grid-template-columns:1fr} .lx-list{padding:14px 12px} }
+/* Labs, second look (Dec 8): Home's hero on top, groups as payday-timeline segments, rows with an icon tile and a status pill */
+.lx2-hero{margin-bottom:22px} .lx2-of{font-size:18px;font-weight:600;color:rgba(242,250,246,.7);letter-spacing:0} .lx2-tools{margin-top:16px}
+.lx2-jump{text-decoration:none}
+.lx2-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px 20px;align-items:start}
+.lx2-seg{margin:0}
+.lx2-list{background:var(--panel-2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.lx2-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:0 14px 0 0;position:relative}
+.lx2-row + .lx2-row{border-top:1px solid var(--line)}
+.lx2-row:hover{background:var(--hover)}
+.lx2-row.open{background:var(--accent-soft)} .lx2-row.open::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.lx2-name{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:14px 4px 14px 18px;min-width:0}
+.lx2-name:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+.lx2-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text,var(--accent))} .lx2-ico .i{width:19px;height:19px}
+.lx2-row:not(.on) .lx2-ico{background:var(--panel);color:var(--muted)}
+.lx2-t{display:flex;flex-direction:column;gap:2px;min-width:0} .lx2-t b{font-size:15px;font-weight:600} .lx2-t span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.lx2-row:not(.on) .lx2-t b{color:var(--muted);font-weight:500}
+.lx2-chev{font-size:20px;color:var(--faint);transition:transform .2s;width:14px;text-align:center} .lx2-row.open .lx2-chev{transform:rotate(90deg);color:var(--accent)}
+.lx2-foot{margin:14px 4px 0}
+.lx2-sec{margin-top:30px}
+.lx2-panel{margin-top:16px;scroll-margin-top:70px;padding-top:4px}
+.lx2-ph{margin:0 2px 12px} .lx2-ph .tl-dot{background:var(--accent-soft);color:var(--accent-text,var(--accent))}
+@media (max-width:760px){ .lx2-hero .hh-side{display:none} .lx2-pill{display:none} .lx2-name{gap:10px;padding:12px 2px 12px 14px} .lx2-ico{width:34px;height:34px} .lx2-ph .tl-h small{display:none} }
 .labs-title{font-size:22px;margin:2px 0 12px;letter-spacing:-.02em}
 .labs-wrap.wide{grid-template-columns:1fr} .labs-wrap.wide .labs-col{display:none} .labs-back{margin:0 0 12px}
 .labs-main{min-width:0;scroll-margin-top:70px} .labs-title.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -7897,16 +7919,21 @@ function labIns(){
 // ---------- Labs layout (Dec 8 revamp, shared by money Labs and Life Labs): every feature is a row in one panel at the top;
 // tap rows to open them (as many as you like) and each opens full width below the list, in list order.
 function labsGrid(o){
+  const gi = o.groupIcons || {}, ic = o.icons || {}, order = o.groups.flatMap(g => g[1]), on = order.filter(o.isOn), open = on.filter(o.isOpen);
   const row = k => { const [, l, d] = o.F[k], isOn = o.isOn(k), op = isOn && o.isOpen(k);
-    return `<div class="lx-row ${isOn ? "on" : ""} ${op ? "open" : ""}"><button type="button" class="lx-name" data-act="${o.openAct}" data-id="${k}" aria-expanded="${op}" aria-controls="lx-${k}"><span class="lx-chk" aria-hidden="true">${op ? "✓" : ""}</span><span class="lx-t"><b>${l}</b><span>${d}</span></span></button>
+    return `<div class="lx2-row ${isOn ? "on" : ""} ${op ? "open" : ""}"><button type="button" class="lx2-name" data-act="${o.openAct}" data-id="${k}" aria-expanded="${op}" aria-controls="lx-${k}">
+        <span class="lx2-ico">${icon(ic[k] || "flask", "i")}</span><span class="lx2-t"><b>${l}</b><span>${d}</span></span><span class="pill ${op ? "soon" : isOn ? "paid" : ""} lx2-pill">${op ? "Open" : isOn ? "On" : "Off"}</span><span class="lx2-chev" aria-hidden="true">›</span></button>
       <label class="sw" title="${isOn ? "Turn off" : "Turn on"}"><input type="checkbox" role="switch" ${o.onAttr}="${k}" ${isOn ? "checked" : ""} aria-label="${esc(l)}"><i></i></label>${o.del ? o.del(k) : ""}</div>`; };
-  const order = o.groups.flatMap(g => g[1]), on = order.filter(o.isOn), open = on.filter(o.isOpen);
-  return `<div class="card lx-list"><div class="lx-head"><div><b>${o.title}</b><span class="muted small">${on.length} on · ${open.length} open · ${order.length} in Labs</span></div>
-      <div class="lx-tools">${on.length > open.length ? `<button type="button" class="btn small" data-act="${o.allAct}" data-id="1">Open all that are on</button>` : ""}${open.length ? `<button type="button" class="btn small ghost" data-act="${o.allAct}" data-id="0">Close all</button>` : ""}</div></div>
-    <p class="note small lx-hint">Tap a feature to open it below. Open as many as you like; tap again to close. The switch turns a feature on or off.</p>
-    ${o.groups.map(([g, keys]) => `<div class="lx-group">${g}</div><div class="lx-rows">${keys.map(row).join("")}</div>`).join("") || `<div class="empty">Labs is empty.</div>`}
-    ${o.footer || ""}</div>
-    ${open.length ? open.map(k => `<section class="lx-panel" id="lx-${k}"><div class="lx-ph"><h2 class="labs-title">${o.F[k][1]}</h2><button type="button" class="btn small ghost" data-act="${o.openAct}" data-id="${k}">Close</button></div><div class="labs-body">${o.body(k)}</div></section>`).join("")
+  const pct = order.length ? Math.round(on.length / order.length * 100) : 0;
+  return `<div class="card nw-hero home-hero lx2-hero"><div class="hh-main"><div class="label">${o.title}</div><div class="nw-big">${on.length}<small class="lx2-of"> of ${order.length} on</small></div>
+      <div class="nw-sub">${open.length ? `${open.length} open below` : on.length ? "Tap a feature to open it below" : "Turn a feature on to try it"} · open as many as you like</div>
+      <div class="ps-bar nw-bar"><i class="ps-free" style="width:${pct}%"></i></div>
+      <div class="d-acts lx2-tools">${on.length > open.length ? `<button type="button" class="btn small primary" data-act="${o.allAct}" data-id="1">Open all that are on</button>` : ""}${open.length ? `<button type="button" class="btn small" data-act="${o.allAct}" data-id="0">Close all</button>` : ""}</div></div>
+    <div class="hh-side"><div class="label">Groups</div><div class="hs-list">${o.groups.map(([g, keys]) => `<a href="#lxg-${esc(g).replace(/[^a-z0-9]/gi, "")}" class="hs-row lx2-jump"><span class="hs-ico">${icon(gi[g] || "flask", "i")}</span><span class="hs-name"><b>${g}</b><em>${keys.filter(o.isOn).length} on · ${keys.filter(k => o.isOn(k) && o.isOpen(k)).length} open</em></span><span class="hs-amt">${keys.length}</span></a>`).join("")}</div></div></div>
+    <div class="lx2-groups">${o.groups.map(([g, keys]) => `<div class="tl-seg lx2-seg" id="lxg-${esc(g).replace(/[^a-z0-9]/gi, "")}"><div class="tl-head"><span class="tl-dot">${icon(gi[g] || "flask")}</span><div class="tl-h"><b>${g}</b><small>${keys.filter(o.isOn).length} of ${keys.length} on</small></div></div>
+      <div class="lx2-list">${keys.map(row).join("")}</div></div>`).join("") || `<div class="card empty">Labs is empty.</div>`}</div>
+    ${o.footer ? `<div class="lx2-foot">${o.footer}</div>` : ""}
+    ${open.length ? `<div class="pn-section lx2-sec"><h3>Open features</h3></div>` + open.map(k => `<section class="lx2-panel" id="lx-${k}"><div class="tl-head lx2-ph"><span class="tl-dot">${icon(ic[k] || "flask")}</span><div class="tl-h"><b>${o.F[k][1]}</b><small>${o.F[k][2]}</small></div><button type="button" class="btn small" data-act="${o.openAct}" data-id="${k}">Close</button></div><div class="labs-body">${o.body(k)}</div></section>`).join("")
       : `<div class="card empty lx-empty">${on.length ? "Tap a feature above to open it here." : "Turn on a feature to try it. It opens here."}</div>`}`;
 }
 const labsScrollTo = k => requestAnimationFrame(() => { const m = document.getElementById("lx-" + k); if (m) m.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
@@ -7920,6 +7947,7 @@ Object.assign(views, {
     return labsGrid({title: "Labs features", groups: all, F, isOn: k => !!L.on[k], isOpen: k => labOpenSet.has(k) && !!LAB_VIEWS[k], openAct: "labOpen", allAct: "labAll", onAttr: "data-labon",
       del: k => `<button type="button" class="lf2-del" data-act="labRemove" data-id="${k}" aria-label="Delete ${esc(F[k][1])} from Labs" title="Delete from Labs">${icon("trash")}</button>`,
       footer: `${nGone ? `<details class="labs-gone"><summary>${nGone} deleted · bring one back</summary>${goneKeys.map(k => `<div class="lf2-gone"><span>${F[k][1]}</span><button class="btn small" data-act="labRestore" data-id="${k}">Bring back</button></div>`).join("")}</details>` : ""}<p class="note small" style="margin:12px 4px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p>`,
+      icons: {paid: "cash", shift: "clock", take: "target", tax: "receipt", stub: "list", back: "repeat", lean: "wallet"}, groupIcons: {"Pay and taxes": "cash", "Bills and spending": "receipt", "Planning": "calendar"},
       body: k => LAB_VIEWS[k]()});
   },
 });
@@ -10777,6 +10805,7 @@ function lifeLabsView(){
   if (!lplOpenSet) { const on = LPL_GROUPS.flatMap(g => g[1]).filter(lplOn); lplOpenSet = new Set(on.includes(lplTab) ? [lplTab] : on.filter(k => !LPL_DEFAULT_ON.includes(k)).slice(0, 1)); }
   return labsGrid({title: "Life Labs", groups: LPL_GROUPS, F, isOn: lplOn, isOpen: k => lplOpenSet.has(k), openAct: "lplOpen", allAct: "lplAll", onAttr: "data-lplon",
     footer: `<p class="note small" style="margin:12px 4px 0">When a feature is on, it also shows up on the Life page it belongs to, marked Labs. Turning one off only hides it; nothing is deleted.</p>`,
+    icons: {quick: "sparkle", adapt: "trend", fast: "clock", scan: "barcode", money: "cash", rcal: "book", paste: "list", aisle: "groceries", household: "people", kind: "heart", week: "calendar"}, groupIcons: {"Food log": "dining", "Meals and groceries": "groceries", "Habits and review": "check"},
     body: k => LPL_VIEWS[k]()});
 }
 
