@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JzPy0YdXq5UNyZpSiAZ2BP9Aog+U+HrlA+pOzPvxOb4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="671bdfda4a29">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-di1Q9536hw5Jip/n9Xt1y7bMlF8o8r8M476gigx5xMY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="d8253a448981">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3331,7 +3331,7 @@ const SUBTITLES = {import:"Review before anything is added", bills:"Recurring bi
 const TITLES = {bypay:"Paychecks", transactions:"Transactions", import:"Import bank transactions", budget:"Budget", paychecks:"Paychecks", goals:"Goals & debts", networth:"Net worth", reports:"Reports", history:"Bank history", settings:"Settings"};
 function render(){
   if (view === "debtplan") view = "goals";
-  if (view === "paychecks") view = "bypay";
+  if (view === "paychecks" || view === "bypay") view = "budget";
   if (view === "calendar") { view = "bills"; setBillsMode("calendar"); }   // Calendar now lives inside Bills (Dec 4)
   _tc = {}; try { syncAccts(); } catch(e) {}
   try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"]}, ha = HA[view], hb = $("#headAct");
@@ -4860,7 +4860,7 @@ Object.assign(actions, {
 
 // ================= TIDY: grouped pages + customizable dashboard =================
 const GROUPS = {
-  paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"], ["bypay", "Paychecks"]]},
+  paychecks: {title: "Plan", tabs: [["budget", "Budget"], ["bills", "Bills"]]},
   goals: {title: "Progress", tabs: [["goals", "Goals & debts"], ["networth", "Net worth"], ["reports", "Reports"], ["year", "Year in review"]]}
 };
 const GROUP_OF = {};
@@ -4906,6 +4906,10 @@ const pnTitle = (tools) => `<div class="pn-title"><div><span class="pn-rel">${re
 const pnSection = (label, right) => `<div class="pn-section"><h3>${label}</h3>${right ? `<div class="pn-tools">${right}</div>` : ""}</div>`;
 const psRow = (cls, label, v, note, neg) => `<div class="ps-row"><i class="${cls}"></i><span>${label}${note ? `<small>${note}</small>` : ""}</span><b class="${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</b></div>`;
 const psBar = (parts, tot) => `<div class="ps-bar">${parts.filter(p => p[1] > 0).map(([cls, v, label]) => `<i class="${cls}" style="width:${v / Math.max(tot, 1) * 100}%" title="${label}: ${money(v)}"></i>`).join("")}</div>`;
+Object.assign(actions, {
+  budPay(){ const el = document.getElementById("budPay"); if (el) el.scrollIntoView({behavior: "smooth", block: "start"}); },
+  budTop(){ window.scrollTo({top: 0, behavior: "smooth"}); }
+});
 Object.assign(actions, { monthGo(ym){ month = ym; render(); } });
 
 function monthIncome(ym){
@@ -4974,7 +4978,7 @@ budget(){
     : `<div class="card"><div class="bud-empty"><b>No budget categories yet.</b> Start with the ones most households use, or add your own. <button class="btn small primary" data-act="commonCats" style="margin-left:8px">Add common categories</button></div></div>`;
   const strip = monthStrip(ym => { const f = budgetFigures(ym); return {text: f.spent ? moneyShort(f.spent) : "—", neg: f.left < 0, bar: f.avail ? f.spent / f.avail : 0, barCls: f.left < 0 ? "bad" : f.avail && f.spent / f.avail >= .85 ? "warn" : ""}; });
   return `<div class="paynav-head">
-      <div class="pn-sched"><b>${mName}</b> · ${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}` : inc.income ? `${money(inc.income)} income logged` : "income not set up"} <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a></div>${status}</div>
+      <div class="pn-sched"><b>${mName}</b> · ${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}` : inc.income ? `${money(inc.income)} income logged` : "income not set up"} <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Jump to paychecks ↓</a>` : ""}</div>${status}</div>
     ${strip}
     ${pnTitle()}
     <div class="card paycard monthcard ${month === thisMonth() ? "current" : ""}">
@@ -4996,7 +5000,7 @@ budget(){
     </div>
     ${pnSection(`Categories <span class="muted">· ${S.categories.length}</span>`, `${S.categories.length ? `<button class="btn small" data-act="reorderCats">✎ Organize</button>` : ""}<button class="btn small" data-act="commonCats">＋ Common categories</button><button class="btn small primary" data-act="addCat">+ Add category</button>`)}
     ${list}
-    ${pnSection(`Paychecks <span class="muted">· each one and what it covers</span>`)}${labByPay()}`;
+    <div id="budPay">${pnSection(`Paychecks <span class="muted">· each one and what it covers</span>`, `<a href="#" class="small" data-act="budTop">Back to categories</a>`)}${labByPay()}</div>`;
 },
 
 bills(){
@@ -8952,7 +8956,7 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // ================= SIDEBAR (desktop) =================
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
 const SIDENAV = [[null, [["dashboard", "Today", "home"]]],
-  ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["bypay", "Paychecks", "cash"]]],
+  ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
   ["Progress", [["goals", "Goals & debts", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"], ["year", "Year in review", "sparkle"]]],
   ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
 const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
