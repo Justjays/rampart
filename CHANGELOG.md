@@ -2,6 +2,22 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.7 — Dec 8, 2026
+*Life joins Rampart*
+
+### New
+- **Life 1.0 is here.** Food and calories, meals and groceries, habits and to-dos, in their own section of the sidebar. Life has its own version numbers and its own patch notes (see [Life](#life) below).
+- **Patch notes for each side.** Switch between Money and Life at the top of Patch notes.
+
+### Changed
+- **A new sidebar order.** Your money pages, then Labs, then Life and Life Labs. Settings now sits on its own at the very bottom.
+- **One Settings for everything.** Settings has a new Life tab: show or hide Life, your daily target, Life reminders and Life Labs.
+- **On your phone,** Settings and backups moved to the bottom of your menu, under Life.
+
+### Behind the scenes
+- The relay knows Life reminders apart from bill reminders, so one never replaces the other. Update it once (it updates itself if you deploy from GitHub).
+- The USDA food list is saved with the rest of the app, so Life works offline from the first time you open Rampart.
+
 ## 1.6.2 — Dec 8, 2026
 *Reminders your way, and new fonts*
 
@@ -266,3 +282,18 @@ What changed in each Rampart release. The same notes are in the app under **your
 ## Before 1.0
 
 Rampart's first build was on November 14, 2026, and it was developed privately until the 1.0 relaunch on December 1, 2026. Every one of those earlier releases is listed in the app's patch notes (your menu → What's new → See all patch notes).
+
+## Life
+
+Life, Rampart's food, meals and habits section, keeps its own version numbers.
+
+### Life 1.0 — Dec 8, 2026
+*The first release*
+
+- **Today:** calories left, water, tonight's dinner, and today's habits and to-dos in one place.
+- **Food:** a log by meal with quick add ("2 eggs breakfast"), about 5,400 everyday foods from the USDA's FoodData Central with real portions, your own foods first in search, a daily calorie and protein target (never below 1,500 calories for men or 1,200 for women), weight and water.
+- **Meals:** a week of dinners, recipes with calories per serving you can log in one tap, and a grocery list.
+- **Habits:** habits for the days you pick, with streaks, and to-dos with dates that turn red when late.
+- **Life reminders:** habits you haven't checked off and to-dos that are due, on your phone at the hour you pick. They say Life in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Names are locked on your phone before they reach your relay.
+- **Life Labs:** eleven ideas, each with its own switch, all starting off: faster logging, a target that learns, a fasting timer, barcode scanning, food and money, recipes that count their calories, paste a recipe, grocery aisles and pantry, household sharing, kinder habits, and a weekly check-in.
+- **Your data:** stored in your save file with everything else, synced the same way, and each person in the save file has their own Life. Only barcode scanning and household sharing go online, and only when you switch them on.

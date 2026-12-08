@@ -10,7 +10,7 @@
 //
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
 //   GET  /v1/push-key       -> {"key": "..."}: the relay's public key, which the device needs to sign up for pushes
-//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "3days"|"tomorrow"|"today"|"late", "n": <count>, "b"?: <icon badge number>, "x"?: <locked wording>}]}
+//   PUT  /v1/push/<id>      -> body {"sub": <push subscription>, "reminders": [{"at": <ms>, "t": "3days"|"tomorrow"|"today"|"late"|"life", "n": <count>, "b"?: <icon badge number>, "x"?: <locked wording>}]}
 //   POST /v1/push/<id>/test -> sends one test notification now (?in=<seconds> schedules it, up to 10 minutes; ?next=1 sends the next real reminder now)
 //   DELETE /v1/push/<id>    -> forgets this device
 // The relay only learns WHEN to ping and how many bills. If the device wants names and amounts shown, it sends that
@@ -135,14 +135,15 @@ async function sendPush(env, sub, msg) {
     Authorization: `vapid t=${head}.${claims}.${sig}, k=${pub}`, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "normal" } });
   return r.status;
 }
-const KINDS = ["3days", "tomorrow", "today", "late"];
+const KINDS = ["3days", "tomorrow", "today", "late", "life"];   // "life": a Life reminder (habits and to-dos), shown with its own title and tag
 // What the relay sends. "x" is the full wording, locked by the device with a key the relay never sees; the phone unlocks it.
 // iOS already shows the app name above every notification, so the title says what it's about instead.
-const TITLES = { "3days": "Due in 3 days", tomorrow: "Due tomorrow", today: "Due today", late: "Past due", test: "Test reminder" };
-const msgFor = r => ({ title: TITLES[r.t] || "Bill reminder", body: words(r), tag: r.t === "test" ? "test" : "bills", ...(r.x ? { x: r.x } : {}), ...(r.b != null ? { b: r.b } : {}) });
+const TITLES = { "3days": "Due in 3 days", tomorrow: "Due tomorrow", today: "Due today", late: "Past due", life: "Life", test: "Test reminder" };
+const msgFor = r => ({ title: TITLES[r.t] || "Bill reminder", body: words(r), tag: r.t === "test" ? "test" : r.t === "life" ? "life" : "bills", ...(r.x ? { x: r.x } : {}), ...(r.b != null ? { b: r.b } : {}) });
 const words = r => {
   const n = Math.max(1, Math.min(99, Number(r.n) || 1));
   if (r.t === "test") return "Scheduled test: bill reminders are working.";
+  if (r.t === "life") return "You have things left on today's list.";
   const when = { today: "due today", tomorrow: "due tomorrow", "3days": "due in 3 days", late: "past due" }[r.t] || "due soon";
   return n === 1 ? `A bill is ${when}.` : `${n} bills are ${when}.`;
 };
@@ -197,10 +198,13 @@ export class Push {
   async alarm() {
     const s = this.ctx.storage, meta = await s.get("meta"); if (!meta) return;
     const now = Date.now(), due = meta.list.filter(r => r.at <= now + 30e3), rest = meta.list.filter(r => r.at > now + 30e3);
-    const last = due[due.length - 1];   // if several piled up (phone off, relay asleep), send only the newest one
-    if (last && now - last.at < 12 * 3600e3) {
-      const st = await sendPush(this.env, meta.sub, msgFor(last));
-      if (st === 404 || st === 410) { await this.forget(meta.id || ""); return; }
+    // if several piled up (phone off, relay asleep), send only the newest bill reminder and the newest Life reminder
+    for (const life of [false, true]) {
+      const g = due.filter(r => (r.t === "life") === life), last = g[g.length - 1];
+      if (last && now - last.at < 12 * 3600e3) {
+        const st = await sendPush(this.env, meta.sub, msgFor(last));
+        if (st === 404 || st === 410) { await this.forget(meta.id || ""); return; }
+      }
     }
     meta.list = rest; await s.put("meta", meta);
     if (rest.length) await s.setAlarm(rest[0].at);

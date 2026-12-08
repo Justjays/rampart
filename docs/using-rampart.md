@@ -1,11 +1,11 @@
 # Using Rampart: a short tour
 
-Rampart has three main areas, **Today**, **Plan** and **Progress**, plus **Labs** and **Settings**.
+Rampart has three money areas, **Today**, **Plan** and **Progress**, plus **Labs**. Under them is **Life** (food, meals, habits and to-dos) with its own **Life Labs**, and **Settings** for both.
 
 - **On a phone**, the bar at the bottom has Today, Plan, the **+** button (add a transaction from anywhere), Progress and More. Each area's pages appear as tabs across the top.
-- **On a computer**, everything is in the sidebar on the left.
+- **On a computer**, everything is in the sidebar on the left: your money pages, then Labs, then Life and Life Labs. Settings sits on its own at the very bottom.
 
-Tap your initial in the top corner to open **your menu**: profiles, your save file, Settings, Hide amounts, Install, Safety copies, What's new and the theme.
+Tap your initial in the top corner to open **your menu**: profiles, your save file, Life, Hide amounts, Install, Phone notifications, Safety copies, What's new, Settings and the theme.
 
 ---
 
@@ -97,6 +97,18 @@ Current Labs tools:
 
 Tools marked *hourly* are hidden when you're set to Salary. They come back if you switch.
 
+## Life
+
+Life is Rampart's food, meals and habits section. It has its own version number (it started at **Life 1.0**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+
+- **Today:** calories left, water, tonight's dinner, and today's habits and to-dos.
+- **Food:** a log by meal with a quick-add box ("2 eggs breakfast"), about 5,400 everyday foods from the USDA's FoodData Central with real portions, your own foods, a daily calorie and protein target, weight and water.
+- **Meals:** a week of dinners, recipes with calories per serving, and a grocery list.
+- **Habits:** habits for the days you pick, with streaks, and to-dos with dates.
+- **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off and to-dos that are due, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
+
+**Life Labs** has new ideas you switch on one at a time. They all start off: faster logging, a target that learns, a fasting timer, barcode scanning, food and money, recipes that count their calories, paste a recipe, grocery aisles and pantry, household sharing, kinder habits, and a weekly check-in. Barcode scanning (only the barcode number goes to Open Food Facts) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
+
 ## Settings
 
 | Tab | What's there |
@@ -106,6 +118,7 @@ Tools marked *hourly* are hidden when you're set to Salary. They come back if yo
 | **Save & backup** | Your save file, backups, automatic safety copies, and **Your devices** (sync) |
 | **Accounts & pay** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
 | **App & display** | Theme (**Light**, **Dim** or **Dark**), accent (**Brass** or **Mono**), font, text size and alerts |
+| **Life** | Show or hide Life, your daily target, Life reminders, Life Labs, and Life's version and patch notes |
 | **Start over** | Erase all data in your profile and go back to first-time setup (make a backup first) |
 
 <p align="center"><img src="images/themes.png" width="300" alt="Theme and accent settings"></p>
