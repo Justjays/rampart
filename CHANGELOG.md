@@ -8,6 +8,9 @@ What changed in each Rampart release. The same notes are in the app under **your
 ### Fixed
 - **Pop-ups always fit.** On a big screen or with a larger text size, What's new and other pop-ups could run off the top and bottom of the window, hiding the title and the Done button. Now they always fit: the title and buttons stay in view and only the middle scrolls.
 
+### Changed
+- **Reports is shorter.** Top places this month is gone; By category already covers where the money went.
+
 ## 1.5.9 — Dec 7, 2026
 *Balance tap is back*
 
