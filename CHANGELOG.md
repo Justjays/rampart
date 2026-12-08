@@ -2,6 +2,17 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.6 — Dec 8, 2026
+*Bill reminders on your phone*
+
+### New
+- **Phone notifications.** Turn them on in **Settings → App & display → Reminders** and get a lock screen reminder at 9 AM the day before a bill is due and on the day. On iPhone, open Rampart from its Home Screen icon first.
+- **Your relay sends them, and learns almost nothing.** It's told only when to ping you and how many bills (like "2 bills are due tomorrow"), never names or amounts. Reminders update by themselves when you add, change or pay a bill.
+- **Send a test** checks that a notification arrives.
+
+### Behind the scenes
+- The sync relay can now send notifications. Update it once (it updates itself if you deploy from GitHub).
+
 ## 1.5.11 — Dec 7, 2026
 *Savings on Home*
 

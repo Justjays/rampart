@@ -44,6 +44,14 @@ You set this up once, which takes about 10 minutes. It runs on Cloudflare's free
 
 That's it. From now on, changes on either device show up on the other within a few seconds of opening Rampart.
 
+## Phone notifications
+
+The same relay can send bill reminders to your phone. There's nothing extra to set up: it makes its own signing key the first time a device turns notifications on.
+
+In Rampart, go to **Settings → App & display → Reminders → Phone notifications**, check the relay address, and tap **Turn on notifications**, then **Send a test**. On iPhone this only works in the Home Screen app (iOS 16.4 or later).
+
+What the relay keeps for each device: its push sign-up from Apple or your browser, and a list of times with a count ("2 bills, tomorrow"). No bill names or amounts. Each device counts toward `MAX_BOXES` separately from sync mailboxes.
+
 ## Optional: use your own domain
 
 If your domain is on Cloudflare, you can use an address like `https://sync.yourdomain.com` instead. In the Cloudflare dashboard, go to **Workers & Pages**, then **rampart-relay**, then **Settings**, then **Domains & Routes**, then **Add**, then **Custom domain**, and enter `sync.yourdomain.com`. Then use that address in Rampart on both devices.

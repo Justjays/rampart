@@ -13,6 +13,10 @@ class_name = "Box"
 name = "REG"
 class_name = "Reg"
 
+[[durable_objects.bindings]]
+name = "PUSH"
+class_name = "Push"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Box"]
@@ -20,3 +24,7 @@ new_sqlite_classes = ["Box"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Reg"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Push"]
