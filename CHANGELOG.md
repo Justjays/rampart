@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.11 — Dec 7, 2026
+*Savings on Home*
+
+### New
+- **Savings on Home.** The In checking card now has a second side: your total in savings, and under it each savings account with its balance and when you last updated it. Tap an account to update its balance. On a phone it sits below checking.
+
 ## 1.5.10 — Dec 7, 2026
 *Pop-ups fit the window*
 
