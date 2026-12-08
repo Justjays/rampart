@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-J7sXqw/15oYVE37OuZuK4tNAaeVGfjfQCkWRxPTj+8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="6193d6592168">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+S0695RTJHeI174EOn10yygGEKE5aHqaAfB8wAxpw60='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="df0d8cf61f0c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2228,6 +2228,37 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .pn-sched{font-size:15px;color:var(--muted)}
 .pn-sched > b{color:var(--ink);font-size:17px;letter-spacing:-.01em}
 .pn-ok{padding:8px 14px}
+
+/* Budget, Welcome style: hero on top, the month's plan and categories as rows that open. */
+.bud-hero .nw-bar{background:rgba(255,255,255,.12)}
+.bud-hero-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:rgba(242,250,246,.78)}
+.bud-hero-foot a{color:#F2FAF6;text-decoration:underline;text-underline-offset:3px}
+.bud-hero-foot .pn-ok,.bud-hero-foot .pn-warn{background:rgba(255,255,255,.14);color:#F2FAF6}
+.bud-hero + .paynav{margin-top:14px}
+.bp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.bc-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 4px 10px;font-size:13px;color:var(--muted);font-weight:600}
+.bc-sub b{color:var(--faint);font-weight:600;margin-left:4px}
+.bc-sub em{font-style:normal;font-weight:500;color:var(--faint)}
+.bc-wrap > .bc-sub:first-child{margin-top:0}
+.bc-drow .d-meta.neg{color:var(--bad)}
+.bc-drow.over .d-name b{color:var(--bad)}
+.drow .d-bar i.warn{background:var(--warn)} .drow .d-bar i.bad{background:var(--bad)}
+.drow .d-facts em{font-style:normal} .drow .d-facts em.neg{color:var(--bad)}
+.bc-drow .bc-ctrls{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.bc-drow .bc-lines{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.bc-drow .bc-lines span{display:flex;justify-content:space-between;gap:10px}
+.bc-drow .bc-lines i{font-style:normal;color:var(--muted)}
+.bc-wrap .bc-add{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:10px;padding:16px;border-radius:22px;border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px}
+.bc-wrap .bc-add:hover{background:var(--hover);color:var(--ink)}
+.bp-plan .d-amt.neg{color:var(--bad)}
+
+/* Paychecks on Budget: soft rows like the rest, no outlined boxes. The current paycheck gets a sage edge on the left. */
+.bp-card{border:0 !important;border-radius:22px;background:var(--panel-2);box-shadow:none !important;padding:20px 22px}
+.bp-card.cur{background:var(--panel);box-shadow:inset 4px 0 0 var(--accent) !important}
+.bp-card.past{opacity:.7}
+.bp-card .bp-fold-sum{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 12px;border-radius:999px;background:var(--hover);color:var(--muted);font-weight:600;font-size:13px}
+.bp-card .bp-fold[open] > .bp-fold-sum{color:var(--ink)}
+.bp-card .bp-fold-sum::-webkit-details-marker{display:none}
 
 /* ---- Rampart 1.9.9: visual overhaul. Same behavior and numbers; new look. ---- */
 :root{
@@ -5135,7 +5166,7 @@ Object.assign(TITLES, {bills: "Bills"});
 const budOpen = new Set();
 window.budToggle = el => { if (el.open) budOpen.add(el.dataset.cat); else budOpen.delete(el.dataset.cat); };
 // toggle does not bubble, so listen in the capture phase (inline ontoggle handlers are blocked by the site policy)
-document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row")) budToggle(e.target); }, true);
+document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row, details.bc-drow")) budToggle(e.target); }, true);
 const relMonth = ym => { const n = monthsBetween(thisMonth(), ym); return n === 0 ? "This month" : n === -1 ? "Last month" : n === 1 ? "Next month" : n < 0 ? `${-n} months ago` : `${n} months ahead`; };
 const chipMonth = ym => ym === thisMonth() ? "Now" : monthLabel(ym, {month: "short"}) + (ym.slice(0, 4) !== thisMonth().slice(0, 4) ? " ’" + ym.slice(2, 4) : "");
 // Bills has two views: the list, and a calendar of the month (paydays, bills, to-dos, spending). The last one you used is remembered.
@@ -5196,57 +5227,66 @@ budget(){
   // one list of categories, grouped like Bills; click a row to open its settings
   const row = c => {
     const sp = F.byCat[c.id] || 0, cr = catCarry(c, month), a = catAvail(c, month), r = r2(a - sp), p = a > 0 ? sp / a : (sp ? 2 : 0), lines = c.items && c.items.length;
-    return `<details class="bc-row ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" ${budOpen.has(c.id) ? "open" : ""}>
-      <summary data-nums="${money(sp)} spent${a ? ` of ${money(a)}` : ""}">
-        <span class="bc-name"><a href="#" class="catlink" data-act="catTx" data-id="${c.id}" title="See ${mName}'s ${esc(c.name)} transactions">${esc(c.name)}</a>${lines ? `<em>${c.items.length} line${c.items.length === 1 ? "" : "s"}</em>` : ""}${c.rollover ? `<em class="${cr < 0 ? "neg" : ""}">${cr ? `${cr > 0 ? "+" : ""}${money(cr)} rolled in` : "rolls over"}</em>` : ""}</span>
-        <span class="bc-bar"><i class="${a ? barClass(p) : ""}" style="width:${a ? Math.min(100, p * 100) : 0}%"></i></span>
-        <span class="bc-num">${money(sp)}</span>
-        <span class="bc-num bc-lim">${a ? money(a) : "—"}</span>
-        <span class="bc-left ${a && r < 0 ? "neg" : a ? "" : "muted"}">${a ? (r < 0 ? `${money(-r)} over` : `${money(r)} left`) : "No limit"}</span>
-        <span class="bc-chev" aria-hidden="true">›</span>
+    const meta = [a ? (r < 0 ? `${money(-r)} over` : `${money(r)} left of ${money(a)}`) : "No limit set"];
+    if (lines) meta.push(`${c.items.length} line${c.items.length === 1 ? "" : "s"}`);
+    if (c.rollover) meta.push(cr ? `${cr > 0 ? "+" : ""}${money(cr)} rolled in` : "rolls over");
+    return `<details class="drow bc-drow ${a && r < 0 ? "over" : ""}" data-cat="${c.id}" ${budOpen.has(c.id) ? "open" : ""}>
+      <summary>
+        <div class="d-name"><b>${esc(c.name)}</b><span class="d-meta ${a && r < 0 ? "neg" : ""}">${meta.join(" · ")}</span></div>
+        <div class="d-amt">${money(sp)}<small>spent</small></div>
+        ${a ? `<div class="d-bar"><i class="${barClass(p)}" style="width:${Math.min(100, p * 100)}%"></i></div>` : ""}
       </summary>
-      <div class="bc-edit">
+      <div class="d-body">
+        <div class="d-facts">
+          <div><span>Spent in ${mName}</span>${money(sp)}</div>
+          <div><span>Limit</span>${a ? money(a) : "None"}</div>
+          <div><span>${a && r < 0 ? "Over by" : "Left"}</span><em class="${a && r < 0 ? "neg" : ""}">${a ? money(Math.abs(r)) : "—"}</em></div>
+          ${c.rollover ? `<div><span>Rolled in</span><em class="${cr < 0 ? "neg" : ""}">${cr ? `${cr > 0 ? "+" : "−"}${money(Math.abs(cr))}` : "Nothing yet"}</em></div>` : ""}
+        </div>
         ${lines ? `<div class="bc-lines">${c.items.map(x => `<span><i>${esc(x.name)}</i><b>${money(x.amount)}</b></span>`).join("")}</div>` : ""}
         <div class="bc-ctrls">
           ${lines ? `<span class="bc-limit"><span>Monthly limit</span><b>${money(c.budget || 0)}</b></span><button class="btn small" data-act="catLines" data-id="${c.id}">Edit lines</button>`
             : `<label class="bc-limit"><span>Monthly limit</span><input class="inline-input" data-budget="${c.id}" inputmode="decimal" value="${c.budget ? c.budget.toFixed(2) : ""}" placeholder="0.00"></label><button class="btn small" data-act="catLines" data-id="${c.id}">Break it down</button>`}
           <label class="check bc-roll" title="Carry what's left (or what you overspent) into next month"><input type="checkbox" data-roll="${c.id}" ${c.rollover ? "checked" : ""}> Roll over</label>
-          <span style="flex:1"></span>
+        </div>
+        <div class="d-acts">
+          <button class="btn small primary" data-act="catTx" data-id="${c.id}">See transactions</button>
           <button class="btn small" data-act="renameCat" data-id="${c.id}">Rename</button>
           <button class="btn small ghost bc-del" data-act="delCat" data-id="${c.id}">Delete</button>
-        </div></div></details>`;
+        </div>
+      </div></details>`;
   };
   const isOver = c => { const a = catAvail(c, month); return a > 0 && (F.byCat[c.id] || 0) > a; };
   const gOver = S.categories.filter(isOver), gOk = S.categories.filter(c => !isOver(c) && catAvail(c, month) > 0), gNone = S.categories.filter(c => !(catAvail(c, month) > 0));
-  const grp = (label, list, note) => list.length ? `<div class="bc-grp"><span>${label} <b>${list.length}</b></span>${note ? `<em>${note}</em>` : ""}</div>${list.map(row).join("")}` : "";
-  const uncRow = F.unc ? `<div class="bc-grp"><span>Needs a category <b>1</b></span></div><div class="bc-row bc-unc"><div class="bc-sum" data-nums="${money(F.unc)} spent"><span class="bc-name"><a href="#" class="catlink" data-act="catTx" data-id="">Uncategorized</a><em>tap to sort these</em></span><span class="bc-bar"></span><span class="bc-num">${money(F.unc)}</span><span class="bc-num bc-lim">—</span><span class="bc-left muted">Not counted</span><span class="bc-chev"></span></div></div>` : "";
-  const list = S.categories.length ? `<div class="card bc-card">
-      <div class="bc-head"><span>Category</span><span></span><span>Spent</span><span class="bc-lim">Limit</span><span>Left</span><span></span></div>
-      ${uncRow}${grp("Over the limit", gOver)}${grp("Within limits", gOk)}${grp("No limit set", gNone, "set one to start tracking")}
+  const grp = (label, list, note) => list.length ? `<div class="bc-sub"><span>${label} <b>${list.length}</b></span>${note ? `<em>${note}</em>` : ""}</div><div class="nw-list">${list.map(row).join("")}</div>` : "";
+  const uncRow = F.unc ? `<div class="bc-sub"><span>Needs a category <b>1</b></span></div><div class="nw-list"><details class="drow bc-drow">
+      <summary><div class="d-name"><b>Uncategorized</b><span class="d-meta">Not counted in your limits</span></div><div class="d-amt">${money(F.unc)}<small>spent</small></div></summary>
+      <div class="d-body"><p class="d-notes">These purchases don't have a category yet, so they aren't counted against any limit.</p><div class="d-acts"><button class="btn small primary" data-act="catTx" data-id="">Sort these</button></div></div></details></div>` : "";
+  const list = S.categories.length ? `<div class="bc-wrap">${uncRow}${grp("Over the limit", gOver)}${grp("Within limits", gOk)}${grp("No limit set", gNone, "set one to start tracking")}
       <button class="bc-add" data-act="addCat">+ Add category</button></div>`
     : `<div class="card"><div class="bud-empty"><b>No budget categories yet.</b> Start with the ones most households use, or add your own. <button class="btn small primary" data-act="commonCats" style="margin-left:8px">Add common categories</button></div></div>`;
   const strip = monthStrip(ym => { const f = budgetFigures(ym); return {text: f.spent ? moneyShort(f.spent) : "—", neg: f.left < 0, bar: f.avail ? f.spent / f.avail : 0, barCls: f.left < 0 ? "bad" : f.avail && f.spent / f.avail >= .85 ? "warn" : ""}; });
-  return `<div class="paynav-head">
-      <div class="pn-sched"><b>${mName}</b> · ${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}` : inc.income ? `${money(inc.income)} income logged` : "income not set up"} <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Jump to paychecks ↓</a>` : ""}</div>${status}</div>
+  const rolled = F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0);
+  const ao = obsForMonth(month).filter(o => o.auto), at = r2(ao.reduce((x, o) => x + o.amount, 0));
+  const planRow = (cls, label, v, meta, note, neg) => `<details class="drow bp-plan"><summary><div class="d-name"><b><i class="bp-dot ${cls}"></i>${label}</b><span class="d-meta">${meta}</span></div><div class="d-amt ${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</div></summary><div class="d-body"><p class="d-notes">${note}</p></div></details>`;
+  const plan = S.pay || inc.income ? `${pnSection(`Your month's plan <span class="muted">· where ${money(inc.income)} goes</span>`)}
+    <div class="nw-list">
+      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${obsForMonth(month).filter(o => !o.onPlan && !o.auto).length} this month`, "Every bill due this month. See the Bills tab for each one.")}
+      ${planRow("ps-every", "Everyday budget", sh.everyday, "your category limits", "Your category limits for the month. Bills aren't counted twice.")}
+      ${planRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share" : "none planned", sh.goals ? "This month's share of your savings goals and extra debt payments." : "Add goals on Progress to plan this part.")}
+      ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", free < 0 ? "Your plan is a little over what you'll earn. Trim a limit or move a goal date to even it out." : "Left after bills, your budget and goals. Use it however you like.", free < 0)}
+    </div>
+    ${at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""}` : "";
+  return `<div class="card nw-hero bud-hero">
+      <div class="label">${F.left < 0 ? "Over your limits" : "Left in your budget"} · ${monthLabel(month)}</div>
+      <div class="nw-big">${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}</div>
+      <div class="nw-sub">${money(F.spent)} spent of ${money(F.avail)}${rolled ? " (with roll over)" : ""}</div>
+      ${S.pay || inc.income ? `<div class="nw-bar">${[["ps-bills", bills], ["ps-every", sh.everyday], ["ps-goals", sh.goals], ["ps-free", Math.max(0, free)]].filter(x => x[1] > 0).map(([c, v]) => `<i class="${c}" style="width:${v / tot * 100}%"></i>`).join("")}</div>` : ""}
+      <div class="bud-hero-foot"><span>${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}${inc.logged ? ` · ${inc.logged} logged` : ""}` : inc.income ? `${money(inc.income)} income logged` : "Income not set up"} · <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Paychecks ↓</a>` : ""}</span>${status}</div>
+    </div>
     ${strip}
     ${pnTitle()}
-    <div class="card paycard monthcard ${month === thisMonth() ? "current" : ""}">
-      <div class="payhead"><div><div class="payday">${monthLabel(month)}</div>
-        <div class="muted small">${S.pay ? `${inc.days.length} payday${inc.days.length === 1 ? "" : "s"}${inc.days.length ? ` (${inc.days.map(shortDate).join(", ")})` : ""}${inc.logged ? ` · ${inc.logged} logged` : ""}` : "Spending against your monthly limits"}</div></div>
-        <div class="payright"><div class="payamt ${F.left < 0 ? "neg" : ""}">${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}</div><span class="muted small">${F.left < 0 ? "over your limits" : `left of ${money(F.avail)}`}</span></div></div>
-      ${S.pay || inc.income ? `<div class="paysplit">
-        ${psBar([["ps-bills", bills, "Bills"], ["ps-every", sh.everyday, "Everyday budget"], ["ps-goals", sh.goals, "Goals"], ["ps-free", Math.max(0, free), "Free to spend"]], tot)}
-        <div class="ps-rows">
-          ${psRow("ps-bills", "Bills &amp; plan payments", bills, `${obsForMonth(month).filter(o => !o.onPlan && !o.auto).length} this month · see the Bills tab`)}
-          ${psRow("ps-every", "Everyday budget", sh.everyday, "your category limits, bills not counted twice")}
-          ${psRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share of your goals" : "add goals on Progress to plan this part")}
-        </div>
-        <div class="payfoot"><span>${free < 0 ? "Your plan is a little over what you'll earn" : "Free to spend this month"}<small class="pf-note">${free < 0 ? "Trim a limit or move a goal date to even it out" : "Left after bills, your budget and goals. Use it however you like."}</small></span><b class="${free < 0 ? "neg" : "pos"}">${free < 0 ? "−" + money(-free) : money(free)}</b></div></div>` : ""}
-      ${(() => { const ao = obsForMonth(month).filter(o => o.auto), at = r2(ao.reduce((x, o) => x + o.amount, 0)); return at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""; })()}
-      <h3 class="pc-sub">Spending so far</h3>
-      <div class="ms-spend"><div class="ms-line"><span><b>${money(F.spent)}</b> spent of <b>${money(F.avail)}</b>${F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0) ? " (with roll over)" : ""}</span><span class="muted">${F.avail ? Math.round(pUsed * 100) + "%" : ""}</span></div>
-        <div class="bar"><i class="${barClass(pUsed)}" style="width:${Math.min(100, pUsed * 100)}%"></i></div></div>
-    </div>
+    ${plan}
     ${pnSection(`Categories <span class="muted">· ${S.categories.length}</span>`, `${S.categories.length ? `<button class="btn small" data-act="reorderCats">✎ Organize</button>` : ""}<button class="btn small" data-act="commonCats">＋ Common categories</button><button class="btn small primary" data-act="addCat">+ Add category</button>`)}
     ${list}
     <div id="budPay">${pnSection(`Paychecks <span class="muted">· each one and what it covers</span>`, `<a href="#" class="small" data-act="budTop">Back to categories</a>`)}${labByPay()}</div>`;
