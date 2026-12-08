@@ -2,6 +2,15 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.5.6 — Dec 7, 2026
+*Lined up*
+
+### Changed
+- **Rows line up again.** Lists you tap to open are one rounded panel with thin lines between rows, with the same spacing on Home, Budget, Net worth, Goals and Debts.
+- **Budget categories say how they're doing.** Each one shows what's left (or how much you're over), what you've spent of the limit, and a tag: a bill past due, a bill due soon, over, all used, or on track.
+- **Late bills are red.** A bill past its due date now shows in red on Bills, in your month's plan and on its category, instead of amber.
+- **Tidier pages.** The month strip fits every month on a computer and three whole months on a phone. Headings, cards, stat tiles and account cards share one edge. The net worth number fits on a phone.
+
 ## 1.5.5 — Dec 7, 2026
 *A new look*
 
