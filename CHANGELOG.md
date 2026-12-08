@@ -2,6 +2,17 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.9.9 (test, not yet live)
+
+- Today: one In checking hero with a bar of bills before payday against free to spend.
+- Bills before payday and Free to spend are expandable rows.
+- Needs you is one list of rows.
+- Removed the Next 60 days card from Today.
+- Net worth: hero, expandable item rows that show what's behind each one, and history rows.
+- Reports: spending hero, expandable category and top-places rows, and a Month / Year switch. Year in review now lives here.
+- Paychecks: optional "Set aside from this paycheck" to a goal, shown on each paycheck.
+- Paycheck hours: optional take-home that reached your bank.
+
 ## 1.5.1 — Dec 7, 2026
 *Bills, laid out by payday*
 
