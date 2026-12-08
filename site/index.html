@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Dg+Aj+8pfcTlTE6u9e8MOhSdIbVTTUuOM030tjii6gI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="e87f12541ef2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QOPiOKB8EPf2jXfS1twR+u1upaeMHWzHs7eKJB5y5jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="163af15eb5e1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2374,13 +2374,11 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 /* ---- 1.5.6 polish: alignment ---- */
 /* Month strip: every month fits on a computer; on a phone, three whole months show and the strip snaps to them */
 .pchip{box-sizing:border-box;min-width:0}
-@media (max-width:600px){ .pn-strip{scroll-snap-type:x mandatory;gap:6px} .pchip{flex:0 0 calc((100% - 12px) / 3);scroll-snap-align:center;padding:8px 10px} }
+@media (max-width:600px){ .pn-strip{scroll-snap-type:x proximity;gap:6px} .pchip{flex:0 0 calc((100% - 12px) / 3);scroll-snap-align:center;padding:8px 10px} }
 /* Section headings start on the same line as the cards under them */
 .pn-title,.pn-section,.bc-sub{margin-left:0;margin-right:0}
 /* Stat tiles in a row: labels, numbers and notes each sit on one shared line, even when a label wraps */
-.grid > .card.stat:has(> :nth-child(3):last-child){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:4px;align-content:start}
-.grid > .card.stat:has(> :nth-child(3):last-child) > *{margin:0}
-.grid > .card.stat:has(> :nth-child(3):last-child) > .label{align-self:end}
+@media (max-width:600px){ .grid > .card.stat > .label{line-height:1.4;min-height:2.8em;display:flex;align-items:flex-end} }
 /* Month / Year style switches are as wide as their buttons on a computer, not the whole page */
 @media (min-width:601px){ #view > .seg.act-tabs,#view .card > .seg.act-tabs{width:max-content;max-width:100%} }
 /* Big hero numbers stay inside their card on a phone */
@@ -2402,6 +2400,25 @@ h3.pc-sub{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spac
 .nw-list > .bc-drow[data-tone=late]{background:color-mix(in srgb,var(--pill-over) 7%,transparent);box-shadow:inset 3px 0 0 var(--pill-over)}
 /* Activity: day headings start where the rows under them start */
 .act-day{padding-left:2px;padding-right:2px}
+/* Summary card legends: wrapped lines sit close together on a phone */
+.nw-legend{row-gap:6px}
+/* Plan rows: a second note line starts at the left edge, not indented */
+.nw-txr > span{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px} .nw-txr > span > em{margin-left:0}
+.subtbl td.nowrap{white-space:nowrap}
+@media (max-width:600px){ .bc-drow .d-name{flex-direction:column;align-items:flex-start;gap:6px} }
+/* Bills calendar: every legend entry has its dot; the day card reads as a list on a phone */
+.cal-legend i.todo,.cal-dots i.todo{background:var(--blue)} .cal-legend i.date,.cal-dots i.date{background:#C9A7F0}
+.cal-legend{gap:8px 16px}
+.cal-detail .cal-sub{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none}
+.cal-detail table{width:100%} .cal-detail table.cal-tx td:nth-child(2){width:100%}
+@media (max-width:600px){ .cal-detail table.cal-tx td:first-child{display:none} .cal-detail table.cal-tx td{padding-left:0} .cal-detail table.cal-tx td:last-child{width:auto !important;padding-right:0} }
+/* Phone cards: a little less inner padding so lists and nested panels have room */
+@media (max-width:600px){ .card{padding:22px 20px} .card.hero,.card.nw-hero,.nw-hero{padding:26px 22px} }
+/* Activity on a phone: tags wrap under a long name instead of being cut off */
+@media (max-width:600px){ .act-desc{white-space:normal;overflow:visible} .act-desc .act-tag{display:inline-block;white-space:nowrap;margin-top:2px} }
+/* A switch with only one choice (one year of history) is as wide as its button */
+.seg.act-tabs:has(> button:only-child){width:max-content}
+.pchip .pc-d,.pchip b{white-space:nowrap}
 /* Security: breathing room between the top card and the status note */
 .sec-hero + .sec-status{margin-top:16px}
 /* Hide amounts: every dollar figure becomes the same short row of dots, in the number's own size and colour */
@@ -4494,9 +4511,9 @@ function calendarView(){
   let detail = "";
   if (sel) {
     const items = byDay[sel] || [], txs = S.transactions.filter(x => x.date === sel && !x.hidden);
-    detail = `<div class="card" style="margin-top:18px"><h2>${longDate(sel)}</h2>
+    detail = `<div class="card cal-detail" style="margin-top:18px"><h2>${longDate(sel)}</h2>
       ${items.some(x => x.kind !== "todo" && x.kind !== "date") ? `<table>${items.filter(x => x.kind !== "todo" && x.kind !== "date").map(x => x.kind === "pay" ? `<tr class="srow"><td class="c-name">Payday</td><td class="num c-amt pos">+${money(x.amount)}</td><td class="c-st"><span class="pill paid">Income</span></td></tr>` : obRow([...obs].find(o => o.key === x.key), true)).join("")}</table>` : ""}
-      ${txs.length ? `<h2 style="margin-top:${items.length ? 18 : 0}px">Transactions</h2><table>${txs.map(txRow).join("")}</table>` : ""}
+      ${txs.length ? `<h3 class="cal-sub" style="margin-top:${items.length ? 18 : 4}px">Transactions</h3><table class="cal-tx">${txs.map(txRow).join("")}</table>` : ""}
       ${!items.length && !txs.length ? `<div class="empty">Nothing on this day.</div>` : ""}</div>`;
   }
   return `<div class="grid g4 cal-stats">
@@ -5510,11 +5527,11 @@ bills(){
   }).join("")}</div>` : `<div class="card empty">No payment plans. Use these when you owe a set amount and pay it off over several payments (a power bill split in two, a medical bill over 6 months…).</div>`;
   const subsAll = S.bills.filter(isSub), subs = subsAll.filter(b => !isPaused(b, month)), subsP = subsAll.filter(b => isPaused(b, month)), subMonthly = r2(subs.reduce((a, b) => a + b.amount / freqN(b), 0)), pausedSave = r2(subsP.reduce((a, b) => a + b.amount / freqN(b), 0));
   html += pnSection(`Subscriptions${subs.length ? ` <span class="muted">· ${money(subMonthly)}/mo · ${money(subMonthly * 12)}/yr${subsP.length ? ` · ${subsP.length} paused, saving ${money(pausedSave)}/mo` : ""}</span>` : ""}`) + `<div class="card">`;
-  html += subsAll.length ? `<table class="subtbl"><tr><th>Subscription</th><th class="num">Charge</th><th class="num">Per month</th><th class="num hide-sm">Per year</th><th class="hide-sm"></th><th></th></tr>
+  html += subsAll.length ? `<table class="subtbl"><tr><th>Subscription</th><th class="num">Charge</th><th class="num hide-sm">Per month</th><th class="num hide-sm">Per year</th><th class="hide-sm"></th><th></th></tr>
     ${subs.sort((a, b) => b.amount / freqN(b) - a.amount / freqN(a)).map(b => { const m = b.amount / freqN(b);
-      return `<tr><td><b>${esc(b.name)}</b></td><td class="num muted">${money(b.amount)} / ${({1: "mo", 3: "3 mo", 6: "6 mo", 12: "yr"})[freqN(b)]}</td><td class="num">${money(m)}</td><td class="num hide-sm"><b>${money(m * 12)}</b></td>
+      return `<tr><td><b>${esc(b.name)}</b></td><td class="num muted nowrap">${money(b.amount)} / ${({1: "mo", 3: "3 mo", 6: "6 mo", 12: "yr"})[freqN(b)]}</td><td class="num hide-sm">${money(m)}</td><td class="num hide-sm"><b>${money(m * 12)}</b></td>
       <td class="hide-sm"><div class="bar"><i class="acc" style="width:${subMonthly ? m / subMonthly * 100 : 0}%"></i></div></td><td class="num"><button class="btn small ghost" data-act="pauseBill" data-id="${b.id}"><svg class="i pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>Pause</button></td></tr>`; }).join("")}
-    ${subsP.map(b => { const m = b.amount / freqN(b); return `<tr class="pausedrow"><td><b>${esc(b.name)}</b> <span class="pill pausepill">Paused</span><div class="arrnote">since ${monthLabel(b.pause.from, {month: "short", year: "numeric"})}${b.pause.until ? ` · back ${monthLabel(b.pause.until, {month: "short"})}` : ""}</div></td><td class="num muted">${money(b.amount)} / ${({1: "mo", 3: "3 mo", 6: "6 mo", 12: "yr"})[freqN(b)]}</td><td class="num muted">${money(m)}</td><td class="num hide-sm muted">${money(m * 12)}</td><td class="hide-sm"></td><td class="num"><button class="btn small primary" data-act="resumeBill" data-id="${b.id}">Resume</button></td></tr>`; }).join("")}</table>
+    ${subsP.map(b => { const m = b.amount / freqN(b); return `<tr class="pausedrow"><td><b>${esc(b.name)}</b> <span class="pill pausepill">Paused</span><div class="arrnote">since ${monthLabel(b.pause.from, {month: "short", year: "numeric"})}${b.pause.until ? ` · back ${monthLabel(b.pause.until, {month: "short"})}` : ""}</div></td><td class="num muted nowrap">${money(b.amount)} / ${({1: "mo", 3: "3 mo", 6: "6 mo", 12: "yr"})[freqN(b)]}</td><td class="num hide-sm muted">${money(m)}</td><td class="num hide-sm muted">${money(m * 12)}</td><td class="hide-sm"></td><td class="num"><button class="btn small primary" data-act="resumeBill" data-id="${b.id}">Resume</button></td></tr>`; }).join("")}</table>
     <p class="note" style="margin-bottom:0">Bills in the Subscriptions category, or marked “This is a subscription,” show up here. Anything you'd cancel to save ${money(subMonthly * 12)} a year?</p>`
     : `<div class="empty">No subscriptions tracked. When adding a bill, tick “This is a subscription” (or use the Subscriptions category).</div>`;
   return html + `</div>` + bnplSection();
@@ -9779,7 +9796,7 @@ initSaveFile();
     const list = []; while (w.nextNode()) list.push(w.currentNode);
     for (const n of list) {
       const s = n.nodeValue, f = document.createDocumentFragment(); let last = 0;
-      s.replace(RE, (m, i) => { f.append(s.slice(last, i)); const o = document.createElement("span"), r = document.createElement("span");
+      s.replace(RE, (m, i) => { f.append(s.slice(last, i)); const o = document.createElement("r-m"), r = document.createElement("r-v");   // own tags, so no page style for spans touches them
         o.className = "mv"; o.dataset.m = (/^[−-]/.test(m) ? "−" : /^\+/.test(m) ? "+" : "") + "$••••"; r.className = "mv-r"; r.textContent = m; o.append(r); f.append(o); last = i + m.length; return m; });
       f.append(s.slice(last)); n.replaceWith(f);
     }
