@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mGtzY82ZeD4u6hwr3wFLMQ2nS5naJ+xhcnvzSgikMrk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="a80099f53222">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lT4N2iu5+hvF6gdxP4JscJ6n3BdgemFn2n6lcy4W1cI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="23755fc9822e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3805,9 +3805,10 @@ const actions = {
     if (dep) {
       modal(`Log paycheck — ${longDate(date)}`, `<p style="margin-top:0">This deposit is already in Rampart:</p>
         <div class="card" style="padding:12px 14px;margin:0 0 12px"><b>${esc(dep.desc)}</b> · <b class="pos">+${money(dep.amount)}</b> <span class="muted small">· ${shortDate(dep.date)}</span></div>
-        <p class="note">Count it as this paycheck so it isn't added twice?</p>
+        <div class="field"><label>Amount that reached your bank</label><input name="amount" inputmode="decimal" value="${dep.amount.toFixed(2)}"></div>
+        <p class="note">Count it as this paycheck so it isn't added twice? You can correct the amount above first.</p>
         <button type="button" class="btn small ghost" data-act="logPayNew" data-id="${date}">No, it's something else. Log a new paycheck</button>`,
-        () => { dep.payday = date; delete dep.notPay; save(); toast(`Marked ${money(dep.amount)} as your ${shortDate(date)} paycheck`); }, "Yes, that's it");
+        fd => { const a = num(fd.amount); if (a > 0) dep.amount = r2(a); dep.payday = date; delete dep.notPay; save(); toast(`Marked ${money(dep.amount)} as your ${shortDate(date)} paycheck`); }, "Yes, that's it");
       return;
     }
     actions.logPayNew(date);
@@ -5105,10 +5106,11 @@ bills(){
   const toneOf = cls => cls === "over" ? "late" : cls === "soon" || cls === "grace" ? "soon" : cls === "paid" ? "paid" : "";
   const editB = b => `<button class="btn small bt-x" data-act="editBill" data-id="${b.id}">Edit</button>`, delB = b => `<button class="btn small ghost bt-x bt-hide" data-act="delBill" data-id="${b.id}" title="Delete bill">Delete</button>`;
   const acts = b => editB(b) + delB(b);
-  // 1.5.1 test: each bill is one row; tap it to open its notes and actions below.
-  const tile = ({cls = "", tone = "", badge, name, sub, notes = "", amt, due, pill, btns}) => `<details class="drow bill-exp ${cls}" data-tone="${tone}">
-      <summary><div class="d-name"><span class="d-top">${badge}<b>${name}</b></span>${sub ? `<span class="d-meta">${sub}</span>` : ""}<span class="d-meta">${pill}</span></div><div class="d-amt">${amt}${due ? `<small>${due}</small>` : ""}</div></summary>
-      <div class="d-body">${notes ? `<div class="d-notes">${notes}</div>` : ""}<div class="d-acts">${btns}</div></div></details>`;
+  const tile = ({cls = "", tone = "", badge, name, sub, notes = "", amt, due, pill, btns}) => `<div class="btile srow ${cls}" data-tone="${tone}">
+      <div class="bt-top">${badge}<div class="c-name"><b>${name}</b>${sub ? `<span class="bt-sub">${sub}</span>` : ""}${notes}</div></div>
+      <div class="bt-fig"><span class="c-amt">${amt}</span>${due ? `<span class="c-due">${due}</span>` : ""}</div>
+      <div class="c-st">${pill}</div>
+      <div class="c-act"><div class="actions">${btns}</div><button type="button" class="bt-more" aria-label="More for ${name}" title="More">•••</button></div></div>`;
   const pausedRow = b => { const p = b.pause, m = b.amount / freqN(b);
     return tile({cls: "pausedrow", badge: billBadge(b), name: esc(b.name), sub: esc(catName(b.catId)),
       notes: `<div class="arrnote">Since ${monthLabel(p.from, {month: "short", year: "numeric"})}${p.until ? ` · back ${monthLabel(p.until, {month: "short", year: "numeric"})}` : ""} · saving ${money(m)}/mo</div>`,
