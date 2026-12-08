@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Pmvhy2vf8qCnqcvoXg2vZ9RLc9nT0ceLsw9jJAXWCrU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0dab0df8f763">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Rj8SxrMNKIkWTFbwwW64glqWBgDRSyFJEr/6x/2LUI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="742cae570855">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2108,6 +2108,21 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .drow .d-acts{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:760px){ .drow .d-facts{grid-template-columns:1fr 1fr} }
 
+/* Expandable rows everywhere (1.5.1 test): goals and bills use the same row as debts */
+.drow .d-top{display:flex;align-items:center;gap:10px;min-width:0}
+.drow .d-top b{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .d-top .cat-ico{margin:0;width:30px;height:30px;border-radius:10px;flex:0 0 auto}
+.drow .d-meta .pill{vertical-align:middle}
+.drow .d-notes .arrnote{margin:0}
+.drow.dim{opacity:.7} .drow.paidrow .d-amt{color:var(--muted)}
+.drow[data-tone=late]{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.drow[data-tone=soon]{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.drow .d-acts .actions{display:flex;gap:8px;flex-wrap:wrap}
+.as-list.tl-list .drow,.as-list.goal-list .drow{border:0;border-radius:0;box-shadow:none;background:transparent}
+.as-list.tl-list .drow + .drow,.as-list.goal-list .drow + .drow{border-top:1px solid var(--line)}
+.as-list.tl-list .drow > summary,.as-list.goal-list .drow > summary{padding:12px 18px}
+.as-list.tl-list .drow .d-body,.as-list.goal-list .drow .d-body{background:var(--panel-2)}
+
 /* ---- Phone tidy-ups: Goals & debts ---- */
 @media (max-width:600px){
   .goal-adds{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -3235,12 +3250,15 @@ goals(){
   const fundTile = {k: "fund", ico: "calendar", add: "Sinking fund", blurb: "Spread out costs that don't come monthly, like registration, Christmas or a yearly bill."};
   const used = secs.filter(x => x.list.length), unused = secs.filter(x => !x.list.length).flatMap(x => x.k === "save" ? [x, fundTile] : [x]);
   // 1.5.1 test: savings goals and sinking funds as slim rows in one panel, like Bills and Home; debts keep their cards and plan.
-  const goalRow = g => { const p = g.target ? g.current / g.target : 0, left = Math.max(0, g.target - g.current), done = left <= 0;
+  const goalRow = g => { const p = g.target ? g.current / g.target : 0, left = Math.max(0, g.target - g.current), done = left <= 0, gm = goalMonthly(g, thisMonth());
     const when = g.date ? (g.type === "fund" ? "due " : "by ") + monthLabel(g.date.slice(0, 7), {month: "short", year: "numeric"}) : "";
-    return `<div class="btile srow goal-row" data-tone="${done ? "paid" : ""}"><div class="bt-top"><span class="cat-ico">${icon(g.type === "fund" ? "calendar" : "piggy")}</span><div class="c-name"><b>${esc(g.name)}</b><span class="bt-sub">${[when, g.repeat ? "yearly" : "", done ? "Reached ✓" : `${Math.round(p * 100)}%`].filter(Boolean).join(" · ")}</span></div></div>
-      <div class="bt-fig"><span class="c-amt">${money(g.current)}</span><span class="c-due">of ${money(g.target)}</span></div>
-      <div class="goal-bar"><i class="${done ? "" : "acc"}" style="width:${Math.min(100, p * 100)}%"></i></div>
-      <div class="c-act"><div class="actions"><button class="btn small primary" data-act="contrib" data-id="${g.id}">Add money</button><button class="btn small bt-x" data-act="editGoal" data-id="${g.id}">Edit</button></div></div></div>`; };
+    const plan = done ? (g.type === "fund" ? "Fully funded ✓" : "Goal reached ✓") : gm && gm.skipped ? `Skipped this month` : gm ? `${money(gm.monthly)}/mo` : "—";
+    return `<details class="drow">
+      <summary><div class="d-name"><b>${esc(g.name)}</b><span class="d-meta">${[when, g.repeat ? "yearly" : "", done ? "Reached ✓" : `${Math.round(p * 100)}%`].filter(Boolean).join(" · ")}</span></div><div class="d-amt">${money(g.current)}<small>of ${money(g.target)}</small></div>
+        <div class="d-bar"><i class="${done ? "" : "acc"}" style="width:${Math.min(100, p * 100)}%"></i></div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Saved so far</span>${money(g.current)}</div><div><span>Still to save</span>${done ? "Nothing" : money(left)}</div><div><span>Set aside each month</span>${plan}</div><div><span>${g.type === "fund" ? "Due" : "Target date"}</span>${when || "No date"}</div></div>
+        ${g.notes ? `<p class="d-notes">${esc(g.notes)}</p>` : ""}
+        <div class="d-acts"><button class="btn small primary" data-act="contrib" data-id="${g.id}">Add money</button><button class="btn small" data-act="editGoal" data-id="${g.id}">Edit</button>${gm && left > 0 ? `<button class="btn small ghost" data-act="skipGoal" data-id="${g.id}">${gm.skipped ? "Undo skip" : "Skip this month"}</button>` : ""}<button class="btn small ghost" data-act="delGoal" data-id="${g.id}">Delete</button></div></div></details>`; };
   // Debts: rows (1.5.1 test) or the original cards; the last one you picked is remembered.
   let debtsStyle = (() => { try { return localStorage.getItem("rampart-debts-style") === "cards" ? "cards" : "rows"; } catch(e) { return "rows"; } })();
   Object.assign(actions, { debtsStyle(k){ debtsStyle = k === "cards" ? "cards" : "rows"; try { localStorage.setItem("rampart-debts-style", debtsStyle); } catch(e) {} render(); } });
@@ -5078,11 +5096,10 @@ bills(){
   const toneOf = cls => cls === "over" ? "late" : cls === "soon" || cls === "grace" ? "soon" : cls === "paid" ? "paid" : "";
   const editB = b => `<button class="btn small bt-x" data-act="editBill" data-id="${b.id}">Edit</button>`, delB = b => `<button class="btn small ghost bt-x bt-hide" data-act="delBill" data-id="${b.id}" title="Delete bill">Delete</button>`;
   const acts = b => editB(b) + delB(b);
-  const tile = ({cls = "", tone = "", badge, name, sub, notes = "", amt, due, pill, btns}) => `<div class="btile srow ${cls}" data-tone="${tone}">
-      <div class="bt-top">${badge}<div class="c-name"><b>${name}</b>${sub ? `<span class="bt-sub">${sub}</span>` : ""}${notes}</div></div>
-      <div class="bt-fig"><span class="c-amt">${amt}</span>${due ? `<span class="c-due">${due}</span>` : ""}</div>
-      <div class="c-st">${pill}</div>
-      <div class="c-act"><div class="actions">${btns}</div><button type="button" class="bt-more" aria-label="More for ${name}" title="More">•••</button></div></div>`;
+  // 1.5.1 test: each bill is one row; tap it to open its notes and actions below.
+  const tile = ({cls = "", tone = "", badge, name, sub, notes = "", amt, due, pill, btns}) => `<details class="drow bill-exp ${cls}" data-tone="${tone}">
+      <summary><div class="d-name"><span class="d-top">${badge}<b>${name}</b></span>${sub ? `<span class="d-meta">${sub}</span>` : ""}<span class="d-meta">${pill}</span></div><div class="d-amt">${amt}${due ? `<small>${due}</small>` : ""}</div></summary>
+      <div class="d-body">${notes ? `<div class="d-notes">${notes}</div>` : ""}<div class="d-acts">${btns}</div></div></details>`;
   const pausedRow = b => { const p = b.pause, m = b.amount / freqN(b);
     return tile({cls: "pausedrow", badge: billBadge(b), name: esc(b.name), sub: esc(catName(b.catId)),
       notes: `<div class="arrnote">Since ${monthLabel(p.from, {month: "short", year: "numeric"})}${p.until ? ` · back ${monthLabel(p.until, {month: "short", year: "numeric"})}` : ""} · saving ${money(m)}/mo</div>`,
