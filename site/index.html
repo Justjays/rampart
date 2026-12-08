@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4swSu1Q++aGFsMQVKEZA2L4aKvxOJ5Wiv2ntcMrmqR0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="6b394aa3ab04">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-cFEKTJChuYMovr2mW8i5oQV+z03o5cgQr4yfGupEGx0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="23295d253429">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2614,6 +2614,48 @@ button.lp-row:hover{background:var(--hover)}
   .lp-hero .lp-cups i{width:10px;height:14px}
   .lp-hero .lp-cups{gap:4px}
 }
+/* Dec 8 restyle: Life pages built from Home's pieces */
+.lp-hhero .nw-big{display:block}
+.lp-bigbtn:focus-visible{outline:2px solid #F2FAF6;outline-offset:4px;border-radius:8px}
+.lp-pct{font-size:.5em;font-weight:600;margin-left:2px;opacity:.8}
+.lp-hhero .hs-amt small{font-size:12.5px;font-weight:500;opacity:.7}
+.nw-bar .lp-miss,.nw-legend .lp-miss{background:rgba(242,250,246,.22)}
+.lp-hhero .hh-side > .label{margin-bottom:2px}
+.lp-hhero .hs-list{margin-top:10px}
+.lp-qbar{margin-bottom:12px}
+.lp-qbar .qb-prev{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.lp-qbar .qb-prev kbd{font-size:11px}
+.lp-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.lp-grid{align-items:stretch}
+.lp-grid > .card{margin:0;display:flex;flex-direction:column}
+.lp-tile .c-amt{font-variant-numeric:tabular-nums}
+.lp-plus{color:var(--faint);font-size:20px;font-weight:300;line-height:1}
+.lp-add{padding-left:18px}
+.lp-add input{border:0 !important;background:transparent !important;box-shadow:none !important;padding-left:0}
+.lp-add input[type=date]{border:1px solid var(--line) !important;padding-left:10px}
+.lp-hico{flex:0 0 auto}
+.lp-week .lp-wbars{height:150px;margin-bottom:22px}
+.lp-wbars button em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp-wbars button.on em{color:var(--ink)}
+.lp-wbars button span{bottom:-20px}
+.lp-wbars button i{max-width:40px;border-radius:9px 9px 4px 4px}
+.lp-wtop{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lp-wtop b{font-size:32px;font-weight:700;letter-spacing:-.03em}
+.lp-wtop b small{font-size:15px;font-weight:500;color:var(--muted)}
+.lp-spark{height:110px;margin-top:16px}
+.lp-spark polyline{stroke:var(--good);stroke-width:2.5}
+.lp-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:6px}
+.lp-results{border-radius:18px}
+.lp-hhero .hero-upd{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+@media (max-width:700px){
+  .lp-tools{justify-content:stretch} .lp-tools .btn{flex:1}
+  .lp-week .lp-wbars{height:130px;gap:5px}
+  .lp-wbars button em{font-size:9.5px}
+}
+.lp-tile[data-act]{cursor:pointer} .lp-tile[data-act]:hover{background:var(--hover)}
+.lp-h2r{display:flex;align-items:center;gap:12px}
+.lp-habit .lp-main{flex:1 1 200px}
+.lp-habit .lp-dots{margin-left:auto}
 </style>
 </head>
 <body>
@@ -9689,75 +9731,98 @@ const lpDinner = d => { const w = LP().week[d]; if (!w) return null; const r = w
 const lpMacroLine = x => [x.p != null ? `${g1(x.p)}g protein` : "", x.c ? `${g1(x.c)}g carbs` : "", x.f ? `${g1(x.f)}g fat` : ""].filter(Boolean).join(" · ");
 const lpBar = (v, of, cls = "") => `<div class="lp-bar"><i class="${v > of * 1.05 ? "over" : cls}" style="width:${of ? Math.min(100, v / of * 100) : 0}%"></i></div>`;
 
-// ---------- small shared pieces
-function lpTodayCard(){
-  const t = lpTargets(), tot = lpTotals(todayISO()), w = LP().water[todayISO()] || 0, hs = LP().habits.filter(h => lpDue(h, todayISO())), hd = hs.filter(h => lpDid(h, todayISO())).length;
-  const left = t ? t.cal - tot.cal : 0;
-  return `<div class="card lp-hero">
-    <button type="button" class="lp-stat" data-act="go" data-id="lifefood"><span>Calories</span><b>${kc(tot.cal)}</b><small>${t ? (left >= 0 ? `${kc(left)} left of ${kc(t.cal)}` : `${kc(-left)} over ${kc(t.cal)}`) : "Set a daily target"}</small>${t ? lpBar(tot.cal, t.cal) : ""}</button>
-    <div class="lp-stat"><span>Water</span><b>${w}<em> of ${t ? t.water : 8} cups</em></b><div class="lp-cups">${[...Array(Math.max(t ? t.water : 8, w))].map((_, i) => `<i class="${i < w ? "on" : ""}"></i>`).join("")}</div><div class="lp-mini"><button type="button" class="btn small" data-act="lpWater" data-id="-1" aria-label="One less cup">−</button><button type="button" class="btn small primary" data-act="lpWater" data-id="1">+ Cup</button></div></div>
-    <button type="button" class="lp-stat" data-act="go" data-id="lifehabits"><span>Habits</span><b>${hd}<em> of ${hs.length}</em></b><small>${!LP().habits.length ? "Add your first habit" : hs.length && hd === hs.length ? "All done today ✓" : hs.length ? `${hs.length - hd} still to do today` : "Nothing due today"}</small>${hs.length ? lpBar(hd, hs.length, "good") : ""}</button>
-  </div>`;
+// ---------- small shared pieces (Dec 8 restyle: built from Home's pieces: the hero, the payday timeline, cards with a count)
+const LP_MEAL_ICO = {breakfast: "coffee", lunch: "dining", dinner: "dining", snack: "bag"};
+const lpCheck = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+// The hero: calories left in the big number, eaten vs left in the bar (like bills vs free to spend), and a side list
+function lpHero(day, sideLabel, side){
+  const t = lpTargets(), tot = lpTotals(day), left = t ? t.cal - tot.cal : 0, td = day === todayISO();
+  const pct = t ? Math.min(100, tot.cal / Math.max(t.cal, tot.cal, 1) * 100) : 0;
+  const main = t ? `<div class="label">${td ? "Calories left today" : `Calories left · ${lpDayLabel(day)}`}</div>
+      <button type="button" class="nw-big hero-bal" data-act="lpAdd" title="Log food">${left < 0 ? "−" : ""}${kc(Math.abs(left))}</button>
+      <div class="nw-sub">${left < 0 ? `${kc(-left)} over your ${kc(t.cal)} target` : `${kc(tot.cal)} eaten of your ${kc(t.cal)} target`}${td && lpDinner(day) ? ` · Dinner: ${esc(lpDinner(day).name)}` : ""}</div>
+      <div class="ps-bar nw-bar"><i class="ps-bills" style="width:${pct}%"></i>${left > 0 ? `<i class="ps-free" style="width:${100 - pct}%"></i>` : ""}</div>
+      <div class="nw-legend"><span><i class="ps-bills"></i>Eaten <b>${kc(tot.cal)}</b></span><span><i class="ps-free"></i>Left <b>${kc(Math.max(0, left))}</b></span></div>`
+    : `<div class="label">Calories ${td ? "today" : `· ${lpDayLabel(day)}`}</div><div class="nw-big">${kc(tot.cal)}</div>
+      <div class="hero-upd"><a href="#" data-act="lpSetup">Set a daily target</a><span>to see what's left each day</span></div>`;
+  return `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main">${main}</div><div class="hh-side"><div class="label">${sideLabel}</div><div class="hs-list">${side}</div></div></div>`;
 }
-const lpCheckRow = (on, act, id, title, meta, extra = "") => `<div class="lp-row ${on ? "done" : ""}"><button type="button" class="lp-chk ${on ? "on" : ""}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-label="${on ? "Mark not done" : "Mark done"}">${on ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ""}</button><div class="lp-main"><b>${title}</b>${meta ? `<span>${meta}</span>` : ""}</div>${extra}</div>`;
+const lpHs = (act, id, ico, name, sub, amt, title = "") => `<a href="#" class="hs-row" data-act="${act}" ${id != null ? `data-id="${id}"` : ""} ${title ? `title="${title}"` : ""}><span class="hs-ico">${icon(ico, "i")}</span><span class="hs-name"><b>${name}</b><em>${sub}</em></span><span class="hs-amt">${amt}</span></a>`;
+const lpWaterHs = day => { const t = lpTargets(), w = LP().water[day] || 0, goal = t ? t.water : 8;
+  return lpHs("lpWater", 1, "water", "Water", w >= goal ? "Goal reached ✓" : "Tap to add a cup", `${w} <small>/ ${goal} cups</small>`, "Add a cup of water"); };
+const lpCheckRow = (on, act, id, title, meta, extra = "") => `<div class="lp-row ${on ? "done" : ""}"><button type="button" class="lp-chk ${on ? "on" : ""}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-label="${on ? "Mark not done" : "Mark done"}">${on ? lpCheck : ""}</button><div class="lp-main"><b>${title}</b>${meta ? `<span>${meta}</span>` : ""}</div>${extra}</div>`;
 function lpTodoRow(t){
   const td = todayISO(), late = t.date && t.date < td && !t.done;
-  const when = t.date ? (late ? `<span class="lp-late">Late · ${shortDate(t.date)}</span>` : lpDayLabel(t.date)) : "Someday";
-  return lpCheckRow(t.done, "lpTodo", t.id, esc(t.text), when, `<button type="button" class="lp-x" data-act="lpTodoDel" data-id="${t.id}" aria-label="Delete to-do">×</button>`);
+  const when = t.date ? (late ? `<span class="pill over">Late · ${shortDate(t.date)}</span>` : t.date === td && !t.done ? `<span class="pill soon">Today</span>` : lpDayLabel(t.date)) : "Someday";
+  return lpCheckRow(t.done, "lpTodo", t.id, esc(t.text), `To-do · ${when}`, `<button type="button" class="lp-x" data-act="lpTodoDel" data-id="${t.id}" aria-label="Delete to-do">×</button>`);
 }
-const lpAddForm = (kind, ph, extra = "") => `<form class="lp-add" data-lpform="${kind}"><input name="t" placeholder="${ph}" autocomplete="off" maxlength="200">${extra}<button class="btn small primary" type="submit">Add</button></form>`;
+const lpAddForm = (kind, ph, extra = "") => `<form class="lp-add" data-lpform="${kind}"><span class="lp-plus" aria-hidden="true">+</span><input name="t" placeholder="${ph}" autocomplete="off" maxlength="200">${extra}<button class="btn small primary" type="submit">Add</button></form>`;
+// A row in Home's timeline style: icon tile, name and sub, a pill, the figure, and one button
+const lpTile = ({ico, name, sub, pill, amt, small, btn, tone = "", act, id}) => `<div class="btile srow hm-row lp-tile" data-tone="${tone}" ${act ? `data-act="${act}" data-id="${id}" role="button" tabindex="0"` : ""}><div class="bt-top"><span class="cat-ico">${icon(ico)}</span><div class="c-name"><b>${name}</b><span class="bt-sub">${sub || ""}</span></div></div>
+  <div class="bt-fig"><span class="c-amt">${amt}</span><span class="c-due">${small || ""}</span></div><div class="c-st">${pill || ""}</div><div class="c-act"><div class="actions">${btn || ""}</div></div></div>`;
+const lpSeg = (dotIco, title, sub, right, rows, foot) => `<div class="tl-seg"><div class="tl-head"><span class="tl-dot">${icon(dotIco)}</span><div class="tl-h"><b>${title}</b><small>${sub}</small></div><span class="tl-in">${right}</span></div>${rows ? `<div class="btiles as-list tl-list">${rows}</div>` : ""}${foot ? `<div class="tl-foot">${foot}</div>` : ""}</div>`;
 
 // ================= views =================
 function lifeTodayView(){
-  const d = LP(), td = todayISO(), hs = d.habits.filter(h => lpDue(h, td));
-  const todos = d.todos.filter(t => !t.done ? (!t.date || t.date <= td) : t.doneAt === td).sort((a, b) => (a.done - b.done) || String(a.date || "9").localeCompare(String(b.date || "9")));
-  const din = lpDinner(td), wl = lpWeights(), last = wl[wl.length - 1];
-  return `${lpTodayCard()}
-  <div class="lp-cols"><div>
-    <h2 class="section-title">Today's list</h2>
-    <div class="nw-list lp-list">${hs.map(h => lpCheckRow(lpDid(h, td), "lpHabit", h.id, esc(h.name), `Habit · ${lpStreak(h) ? `${lpStreak(h)}-day streak` : lpDaysText(h)}`)).join("")}
-      ${todos.map(lpTodoRow).join("")}
-      ${!hs.length && !todos.length ? `<div class="lp-none">Nothing on today's list. Add a to-do below, or set up habits on the <button type="button" class="linkbtn" data-act="go" data-id="lifehabits">Habits</button> page.</div>` : ""}
-      ${lpAddForm("todo", "Add a to-do for today")}</div>
-  </div><div>
-    <h2 class="section-title">Dinner tonight</h2>
-    <div class="nw-list lp-list"><button type="button" class="lp-row lp-link" data-act="lpDinnerPick" data-id="${td}"><span class="lp-ic">${icon("dining", "i")}</span><div class="lp-main"><b>${din ? esc(din.name) : "Nothing planned yet"}</b><span>${din && din.r && din.r.cal ? `${kc(din.r.cal)} cal a serving` : din ? "Tap to change" : "Pick a recipe or type what's for dinner"}</span></div><em>›</em></button></div>
-    <h2 class="section-title" style="margin-top:22px">Weight</h2>
-    <div class="nw-list lp-list"><button type="button" class="lp-row lp-link" data-act="lpWeigh"><span class="lp-ic">${icon("scale", "i")}</span><div class="lp-main"><b>${last ? `${last.lb} lb` : "No weigh-ins yet"}</b><span>${last ? `Last weighed ${lpDayLabel(last.date).toLowerCase() === "today" ? "today" : shortDate(last.date)}${wl.length > 1 ? ` · ${lpChange(wl)}` : ""}` : "Log your weight to see your trend"}</span></div><em>Log</em></button></div>
-  </div></div>`;
+  const d = LP(), td = todayISO(), t = lpTargets(), tot = lpTotals(td), hs = d.habits.filter(h => lpDue(h, td)), hd = hs.filter(h => lpDid(h, td)).length;
+  const todos = d.todos.filter(x => !x.done ? (!x.date || x.date <= td) : x.doneAt === td).sort((a, b) => (a.done - b.done) || String(a.date || "9").localeCompare(String(b.date || "9")));
+  const wl = lpWeights(), last = wl[wl.length - 1], din = lpDinner(td);
+  const side = lpWaterHs(td) + lpHs("go", "lifehabits", "check", "Habits", !d.habits.length ? "Add your first habit" : hs.length && hd === hs.length ? "All done today ✓" : `${hs.length - hd} still to do`, `${hd} <small>/ ${hs.length}</small>`)
+    + lpHs("lpWeigh", null, "scale", "Weight", last ? (wl.length > 1 ? lpChange(wl) : `on ${shortDate(last.date)}`) : "Log a weigh-in", last ? `${last.lb} <small>lb</small>` : "Add");
+  const open = hs.length - hd + todos.filter(x => !x.done).length;
+  const items = hs.map(h => lpCheckRow(lpDid(h, td), "lpHabit", h.id, esc(h.name), `Habit · ${lpStreak(h) ? `<b class="lp-streak">${lpStreak(h)}-day streak</b>` : lpDaysText(h)}`)).join("") + todos.map(lpTodoRow).join("");
+  const days = lpWeekDays(0).filter(x => x >= td), dinners = days.map(x => [x, lpDinner(x)]);
+  return `${lpHero(td, "Today", side)}
+    <div class="nw-list" style="margin-top:14px">
+      <details class="drow"><summary><div class="d-name"><b>Protein to go</b><span class="d-meta">${t ? `${g1(tot.p)}g of ${t.p}g so far` : "Set a target to track protein"}</span></div><div class="d-amt">${t ? `${Math.max(0, t.p - g1(tot.p))}g` : "—"}</div></summary>
+        <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(tot.p)}g${t ? ` of ${t.p}g` : ""}</div><div><span>Carbs</span>${g1(tot.c)}g${t ? ` of ${t.c}g` : ""}</div><div><span>Fat</span>${g1(tot.f)}g${t ? ` of ${t.f}g` : ""}</div></div><div class="d-acts"><button class="btn small primary" data-act="go" data-id="lifefood">Open Food</button></div></div></details>
+      <details class="drow"><summary><div class="d-name"><b>Dinner tonight</b><span class="d-meta">${din ? esc(din.name) : "Nothing planned yet"}</span></div><div class="d-amt">${din && din.r && din.r.cal ? `${kc(din.r.cal)} <small>cal</small>` : "—"}</div></summary>
+        <div class="d-body">${din && din.r ? `<div class="d-facts"><div><span>A serving</span>${kc(din.r.cal)} cal</div><div><span>Protein</span>${g1(din.r.p)}g</div><div><span>Time</span>${esc(din.r.time || "—")}</div></div>` : ""}<div class="d-acts">${din && din.r ? `<button class="btn small primary" data-act="lpRecipeLog" data-id="${din.r.id}">Log a serving</button>` : ""}<button class="btn small" data-act="lpDinnerPick" data-id="${td}">${din ? "Change" : "Plan dinner"}</button></div></div></details>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Today's list <span class="muted small-h">${open ? `${open} to do` : items ? "All done ✓" : ""}</span></h2>
+      <div class="nw-list lp-list">${items || `<div class="lp-none">Nothing on today's list. Add a to-do below, or set up habits on the <button type="button" class="linkbtn" data-act="go" data-id="lifehabits">Habits</button> page.</div>`}${lpAddForm("todo", "Add a to-do for today")}</div></div>
+    ${pnSection("Coming up, dinners this week", `<button type="button" class="btn small" data-act="lpMealsGo" data-id="week">Plan the week</button>`)}
+    <div class="tl">${lpSeg("dining", "Rest of the week", `${dinners.filter(x => x[1]).length} of ${dinners.length} nights planned`, "", dinners.map(([x, dn]) => lpTile({ico: "dining", name: dn ? esc(dn.name) : `<span class="muted">Nothing planned</span>`, sub: dn && dn.r ? [dn.r.time ? esc(dn.r.time) : "", dn.r.fav ? "★ Favorite" : ""].filter(Boolean).join(" · ") || "Recipe" : dn ? "Typed in" : "Pick a recipe or type it", pill: `<span class="pill ${x === td ? "soon" : ""}">${x === td ? "Tonight" : longDate(x)}</span>`, amt: dn && dn.r && dn.r.cal ? kc(dn.r.cal) : "—", small: dn && dn.r && dn.r.cal ? "cal a serving" : "", btn: `<button class="btn small" data-act="lpDinnerPick" data-id="${x}">${dn ? "Change" : "Plan"}</button>`, act: "lpDinnerPick", id: x})).join(""), d.recipes.length ? "" : `<a href="#" data-act="lpMealsGo" data-id="recipes">Save a few recipes</a> to plan with calories`)}</div>`;
 }
 function lpChange(wl){ const a = wl.find(x => x.date >= addDays(todayISO(), -30)) || wl[0], b = wl[wl.length - 1], ch = Math.round((b.lb - a.lb) * 10) / 10;
   return ch === 0 ? "no change in 30 days" : `${ch > 0 ? "up" : "down"} ${Math.abs(ch)} lb since ${shortDate(a.date)}`; }
-
-function lifeFoodView(){
-  const d = LP(), t = lpTargets(), tot = lpTotals(lpDay), es = lpEntries(lpDay);
-  const left = t ? t.cal - tot.cal : 0;
-  const head = `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><b>${lpDayLabel(lpDay)}</b><button type="button" class="btn small" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button>${lpDay !== todayISO() ? `<button type="button" class="btn small ghost" data-act="lpDayStep" data-id="0">Back to today</button>` : ""}</div>`;
-  const sum = t ? `<div class="card lp-sum"><div class="lp-big"><span>Eaten</span><b>${kc(tot.cal)}</b><small>of ${kc(t.cal)} cal</small></div><div class="lp-big"><span>${left >= 0 ? "Left" : "Over"}</span><b class="${left < 0 ? "lp-over" : ""}">${kc(Math.abs(left))}</b><small>${left >= 0 ? "to go today" : "past your target"}</small></div>
-      <div class="lp-macros">${[["Protein", tot.p, t.p], ["Carbs", tot.c, t.c], ["Fat", tot.f, t.f]].map(([l, v, of]) => `<div><span>${l}</span><b>${g1(v)}<em> / ${of}g</em></b>${lpBar(v, of, l === "Protein" ? "good" : "")}</div>`).join("")}</div>
-      ${lpBar(tot.cal, t.cal)}</div>`
-    : `<div class="card lp-setup"><span class="lp-ic big">${icon("target", "i")}</span><div><b>Set your daily target</b><span>Answer a few questions and Life works out how many calories and how much protein fit your goal. You can also just type a number.</span></div><button type="button" class="btn primary" data-act="lpSetup">Set it up</button></div>`;
-  const meals = LP_MEALS.map(([k, l]) => { const list = es.filter(e => (e.meal || "snack") === k), sub = list.reduce((a, e) => a + e.cal * (Number(e.qty) || 1), 0);
-    return `<div class="lp-meal"><div class="lp-mhead"><h3>${l}</h3><span>${list.length ? `${kc(sub)} cal` : ""}</span><button type="button" class="btn small" data-act="lpAdd" data-id="${k}">+ Add</button></div>
-      ${list.length ? `<div class="nw-list">${list.map(lpEntryRow).join("")}</div>` : `<button type="button" class="lp-empty" data-act="lpAdd" data-id="${k}">Nothing logged for ${l.toLowerCase()}</button>`}</div>`; }).join("");
-  const w = d.water[lpDay] || 0;
-  return `${head}${sum}<div class="lp-cols lp-cols-food"><div>${meals}</div><div>
-    <h2 class="section-title">Water</h2>
-    <div class="card lp-water"><b>${w} <em>of ${t ? t.water : 8} cups</em></b><div class="lp-cups">${[...Array(Math.max(t ? t.water : 8, w))].map((_, i) => `<i class="${i < w ? "on" : ""}"></i>`).join("")}</div><div class="lp-mini"><button type="button" class="btn small" data-act="lpWater" data-id="-1" aria-label="One less cup">−</button><button type="button" class="btn small primary" data-act="lpWater" data-id="1">+ Cup</button></div></div>
-    <h2 class="section-title" style="margin-top:22px">Last 7 days</h2>${lpWeekChart(t)}
-    <h2 class="section-title" style="margin-top:22px">Weight</h2>${lpWeightCard()}
-    <h2 class="section-title" style="margin-top:22px">Your target</h2>
-    <div class="card lp-target">${t ? `<div class="d-facts"><div><span>Calories a day</span>${kc(t.cal)}${Number(d.me.calOverride) ? " (your number)" : ""}</div><div><span>Protein</span>${t.p}g</div><div><span>Carbs</span>${t.c}g</div><div><span>Fat</span>${t.f}g</div></div>` : `<p class="note" style="margin:0">No target yet.</p>`}
-      <div class="d-acts"><button type="button" class="btn small" data-act="lpSetup">${t ? "Change target" : "Set a target"}</button></div><p class="note small" style="margin:10px 0 0">An estimate to guide you, not medical advice. It never goes below ${d.me.sex === "m" ? "1,500" : "1,200"} calories.</p></div>
-    <h2 class="section-title" style="margin-top:22px">My foods</h2>
-    ${d.foods.length ? `<div class="nw-list">${d.foods.slice().sort((a, b) => a.name.localeCompare(b.name)).map(lpFoodRow).join("")}</div>` : `<p class="note">Foods you save show up first when you search. Save one from any logged item, or add one here.</p>`}
-    <div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpFoodNew">Add a food</button></div>
-  </div></div>`;
+// Quick add, like Home's: "2 eggs breakfast", "banana", "chicken breast 1.5 dinner"
+function lpQuickParse(s){
+  let q = String(s || "").trim().toLowerCase(), qty = 1, meal = "";
+  const mm = q.match(/\b(breakfast|lunch|dinner|snacks?)\b/); if (mm) { meal = mm[1].startsWith("snack") ? "snack" : mm[1]; q = q.replace(mm[0], " "); }
+  const qm = q.match(/(^|\s)(\d+(?:\.\d+)?|½|half)(?:\s*x)?(\s|$)/); if (qm) { qty = qm[2] === "½" || qm[2] === "half" ? 0.5 : Number(qm[2]); q = q.replace(qm[0], " "); }
+  q = q.replace(/\s+/g, " ").trim(); const sing = w => w.replace(/(ies)$/, "y").replace(/(es|s)$/, "");
+  const hit = q && lpSearch(q.split(" ").map(sing).join(" "))[0];
+  return {q, qty: qty > 0 && qty < 50 ? qty : 1, meal, hit};
 }
-function lpEntryRow(e){ const q = Number(e.qty) || 1;
-  return `<details class="drow"><summary><div class="d-name"><b>${esc(e.name)}</b><span class="d-meta">${[q !== 1 ? `${q} × ${esc(e.serving || "serving")}` : esc(e.serving || ""), e.p ? `${g1(e.p * q)}g protein` : ""].filter(Boolean).join(" · ")}</span></div><div class="d-amt">${kc(e.cal * q)}<small>cal</small></div></summary>
-    <div class="d-body"><div class="d-facts"><div><span>Calories</span>${kc(e.cal * q)}</div><div><span>Protein</span>${g1((e.p || 0) * q)}g</div><div><span>Carbs</span>${g1((e.c || 0) * q)}g</div><div><span>Fat</span>${g1((e.f || 0) * q)}g</div></div>
-    <div class="d-acts"><button type="button" class="btn small primary" data-act="lpEntryEdit" data-id="${e.id}">Change</button><button type="button" class="btn small" data-act="lpEntryCopy" data-id="${e.id}">Log again today</button>${LP().foods.some(f => f.name.toLowerCase() === e.name.toLowerCase()) ? "" : `<button type="button" class="btn small ghost" data-act="lpEntrySave" data-id="${e.id}">Save to my foods</button>`}<button type="button" class="btn small ghost" data-act="lpEntryDel" data-id="${e.id}">Delete</button></div></div></details>`; }
+const lpQuickPrev = v => { if (!v || !v.trim()) return ""; const p = lpQuickParse(v); if (!p.q) return "";
+  return p.hit ? `<span>Log <b>${p.qty !== 1 ? `${p.qty} × ` : ""}${esc(p.hit.x.name)}</b> · ${kc(p.hit.x.cal * p.qty)} cal · ${(LP_MEALS.find(m => m[0] === (p.meal || lpMealGuess())) || [])[1]}</span>` : `<span>No match for “${esc(p.q)}”. Press Enter to type it in.</span>`; };
+function lpFavs(){ const n = {}, last = {}; Object.keys(LP().log).sort().slice(-21).forEach(day => LP().log[day].forEach(e => { const k = e.name.toLowerCase(); n[k] = (n[k] || 0) + 1; last[k] = e; }));
+  return Object.keys(n).filter(k => n[k] > 1).sort((a, b) => n[b] - n[a]).slice(0, 8).map(k => last[k]); }
+function lifeFoodView(){
+  const d = LP(), t = lpTargets(), tot = lpTotals(lpDay), es = lpEntries(lpDay), td = lpDay === todayISO();
+  const favs = lpFavs();
+  const quick = `<form class="qbar lp-qbar" id="lpQbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="lpQIn" placeholder="Quick add: 2 eggs breakfast" aria-label="Quick add food"><kbd class="qb-key">↵</kbd><div class="qb-prev" id="lpQPrev"></div></form>
+    ${favs.length ? `<div class="qfav" aria-label="Foods you log often">${favs.map(f => `<button type="button" class="qfav-chip" data-act="lpFav" data-id="${esc(f.name)}" title="Log ${esc(f.name)}">${esc(f.name.replace(/,.*$/, ""))} <b>${kc(f.cal)}</b></button>`).join("")}</div>` : ""}`;
+  const nav = `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><b>${lpDayLabel(lpDay)}</b><button type="button" class="btn small" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button>${td ? "" : `<button type="button" class="btn small ghost" data-act="lpDayStep" data-id="0">Back to today</button>`}</div>`;
+  const side = (t ? [["Protein", tot.p, t.p, "target"], ["Carbs", tot.c, t.c, "pie"], ["Fat", tot.f, t.f, "heart"]] : [["Protein", tot.p, 0, "target"], ["Carbs", tot.c, 0, "pie"], ["Fat", tot.f, 0, "heart"]])
+    .map(([l, v, of, ic]) => lpHs("lpSetup", null, ic, l, of ? (v >= of ? (l === "Protein" ? "Goal reached ✓" : "At your target") : `${of - g1(v)}g to go`) : "No target yet", `${g1(v)}${of ? ` <small>/ ${of}g</small>` : "<small>g</small>"}`)).join("") + lpWaterHs(lpDay);
+  const segs = LP_MEALS.map(([k, l]) => { const list = es.filter(e => (e.meal || "snack") === k), sub = list.reduce((a, e) => a + e.cal * (Number(e.qty) || 1), 0);
+    return lpSeg(LP_MEAL_ICO[k], l, list.length ? `${list.length} item${list.length > 1 ? "s" : ""}${list.some(e => e.p) ? ` · ${g1(list.reduce((a, e) => a + (e.p || 0) * (Number(e.qty) || 1), 0))}g protein` : ""}` : `Nothing logged yet`, list.length ? `${kc(sub)} <small>cal</small>` : "",
+      list.map(e => { const q = Number(e.qty) || 1; return lpTile({ico: LP_MEAL_ICO[k], name: esc(e.name), sub: [q !== 1 ? `${q} × ${esc(e.serving || "serving")}` : esc(e.serving || "1 serving"), e.p ? `${g1(e.p * q)}g protein` : ""].filter(Boolean).join(" · "), amt: kc(e.cal * q), small: "cal", btn: `<button class="btn small" data-act="lpEntryEdit" data-id="${e.id}">Change</button>`, act: "lpEntryEdit", id: e.id}); }).join(""),
+      `<a href="#" data-act="lpAdd" data-id="${k}">+ Add to ${l.toLowerCase()}</a>`); }).join("");
+  return `${quick}${nav}${lpHero(lpDay, "Today's macros", side)}
+    ${t ? "" : `<div class="banner" style="margin-top:14px"><span><b>No daily target yet.</b> Answer a few questions and Life works out your calories and protein. You can also type your own number.</span><button class="btn small primary" data-act="lpSetup">Set it up</button></div>`}
+    ${pnSection("Meals", `<button type="button" class="btn small" data-act="lpAdd">+ Log food</button>`)}<div class="tl">${segs}</div>
+    ${pnSection("Your week")}
+    <div class="t-grid lp-grid"><div class="card"><h2>Last 7 days <span class="muted small-h">${t ? `target ${kc(t.cal)}` : ""}</span></h2>${lpWeekChart(t)}</div><div class="card"><h2>Weight <button type="button" class="btn small primary" data-act="lpWeigh">Log weight</button></h2>${lpWeightCard()}</div></div>
+    ${pnSection("Target and foods")}
+    <div class="t-grid lp-grid"><div class="card"><h2>My foods <span class="muted small-h">${d.foods.length ? `${d.foods.length} saved` : ""}</span></h2>
+      ${d.foods.length ? `<div class="nw-list">${d.foods.slice().sort((a, b) => a.name.localeCompare(b.name)).map(lpFoodRow).join("")}</div>` : `<p class="note" style="margin:0">Foods you save show up first when you search. Save one from any logged item, or add one here.</p>`}
+      <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small" data-act="lpFoodNew">Add a food</button></div></div>
+    <div class="card lp-target"><h2>Your target</h2>${t ? `<div class="d-facts"><div><span>Calories a day</span>${kc(t.cal)}${Number(d.me.calOverride) ? " (your number)" : ""}</div><div><span>Protein</span>${t.p}g</div><div><span>Carbs</span>${t.c}g</div><div><span>Fat</span>${t.f}g</div></div>` : `<p class="note" style="margin:0 0 12px">No target yet.</p>`}
+      <div class="d-acts"><button type="button" class="btn small" data-act="lpSetup">${t ? "Change target" : "Set a target"}</button></div><p class="note small" style="margin:12px 0 0">An estimate to guide you, not medical advice. It never goes below ${d.me.sex === "m" ? "1,500" : "1,200"} calories.</p></div></div>`;
+}
 function lpFoodRow(f){
   return `<details class="drow"><summary><div class="d-name"><b>${esc(f.name)}</b><span class="d-meta">${esc(f.serving || "1 serving")}${f.p ? ` · ${g1(f.p)}g protein` : ""}</span></div><div class="d-amt">${kc(f.cal)}<small>cal</small></div></summary>
     <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(f.p)}g</div><div><span>Carbs</span>${g1(f.c)}g</div><div><span>Fat</span>${g1(f.f)}g</div><div><span>Serving</span>${esc(f.serving || "1 serving")}</div></div>
@@ -9765,19 +9830,19 @@ function lpFoodRow(f){
 function lpWeekChart(t){
   const days = [...Array(7)].map((_, i) => addDays(lpDay, i - 6)), vals = days.map(d => lpTotals(d).cal), top = Math.max(t ? t.cal * 1.2 : 0, ...vals, 1);
   const logged = vals.filter(v => v > 0), avg = logged.length ? logged.reduce((a, b) => a + b, 0) / logged.length : 0;
-  return `<div class="card lp-week"><div class="lp-wbars">${t ? `<i class="lp-tline" style="bottom:${t.cal / top * 100}%" title="Target ${kc(t.cal)}"></i>` : ""}${days.map((d, i) => `<button type="button" class="${d === lpDay ? "on" : ""}" data-act="lpDayGo" data-id="${d}" aria-label="${longDate(d)}: ${kc(vals[i])} calories"><i class="${t && vals[i] > t.cal * 1.05 ? "over" : ""}" style="height:${vals[i] / top * 100}%"></i><span>${LP_DOW[parseISO(d).getDay()].slice(0, 1)}</span></button>`).join("")}</div>
-    <p class="note small" style="margin:10px 0 0">${logged.length ? `Average ${kc(avg)} cal on the ${logged.length} day${logged.length > 1 ? "s" : ""} you logged${t ? `, ${avg <= t.cal ? `${kc(t.cal - avg)} under` : `${kc(avg - t.cal)} over`} your target` : ""}.` : "Log a few days to see your week."}</p></div>`;
+  return `<div class="lp-week"><div class="lp-wbars">${t ? `<i class="lp-tline" style="bottom:${t.cal / top * 100}%" title="Target ${kc(t.cal)}"></i>` : ""}${days.map((d, i) => `<button type="button" class="${d === lpDay ? "on" : ""}" data-act="lpDayGo" data-id="${d}" aria-label="${longDate(d)}: ${kc(vals[i])} calories"><em>${vals[i] ? kc(vals[i]) : ""}</em><i class="${t && vals[i] > t.cal * 1.05 ? "over" : ""}" style="height:${vals[i] / top * 100}%"></i><span>${LP_DOW[parseISO(d).getDay()]}</span></button>`).join("")}</div>
+    <p class="note small" style="margin:10px 0 0">${logged.length ? `Average <b>${kc(avg)}</b> cal on the ${logged.length} day${logged.length > 1 ? "s" : ""} you logged${t ? `, ${avg <= t.cal ? `${kc(t.cal - avg)} under` : `${kc(avg - t.cal)} over`} your target` : ""}. Tap a day to open it.` : "Log a few days to see your week."}</p></div>`;
 }
 function lpWeightCard(){
   const wl = lpWeights().filter(x => x.date >= addDays(todayISO(), -90)), last = wl[wl.length - 1], goal = Number(LP().me.goalWeight) || 0;
   let svg = "";
-  if (wl.length > 1) { const lo = Math.min(...wl.map(x => x.lb), goal || 1e9) - 1, hi = Math.max(...wl.map(x => x.lb), goal || 0) + 1, t0 = parseISO(wl[0].date), span = Math.max(1, daysBetween(wl[0].date, last.date));
-    const X = d => 6 + daysBetween(wl[0].date, d) / span * 288, Y = v => 70 - (v - lo) / (hi - lo) * 62;
-    svg = `<svg class="lp-spark" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">${goal ? `<line x1="0" x2="300" y1="${Y(goal)}" y2="${Y(goal)}" class="goal"/>` : ""}<polyline points="${wl.map(x => `${X(x.date).toFixed(1)},${Y(x.lb).toFixed(1)}`).join(" ")}"/>${wl.map(x => `<circle cx="${X(x.date).toFixed(1)}" cy="${Y(x.lb).toFixed(1)}" r="2.6"/>`).join("")}</svg>`; void t0; }
-  return `<div class="card lp-weight"><div class="lp-wtop"><div><b>${last ? `${last.lb} lb` : "—"}</b><span>${last ? (wl.length > 1 ? lpChange(lpWeights()) : `on ${shortDate(last.date)}`) : "No weigh-ins yet"}${goal && last ? ` · ${Math.abs(Math.round((last.lb - goal) * 10) / 10)} lb to your goal of ${goal}` : ""}</span></div><button type="button" class="btn small primary" data-act="lpWeigh">Log weight</button></div>${svg}
-    ${wl.length ? `<div class="d-acts" style="margin-top:8px"><button type="button" class="btn small ghost" data-act="lpWeighList">All weigh-ins</button></div>` : ""}</div>`;
+  if (wl.length > 1) { const lo = Math.min(...wl.map(x => x.lb), goal || 1e9) - 1, hi = Math.max(...wl.map(x => x.lb), goal || 0) + 1, span = Math.max(1, daysBetween(wl[0].date, last.date));
+    const X = d => 6 + daysBetween(wl[0].date, d) / span * 288, Y = v => 70 - (v - lo) / (hi - lo) * 62, pts = wl.map(x => `${X(x.date).toFixed(1)},${Y(x.lb).toFixed(1)}`);
+    svg = `<svg class="lp-spark" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lpSg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--good)" stop-opacity=".28"/><stop offset="1" stop-color="var(--good)" stop-opacity="0"/></linearGradient></defs>${goal ? `<line x1="0" x2="300" y1="${Y(goal)}" y2="${Y(goal)}" class="goal"/>` : ""}<polygon points="${pts[0].split(",")[0]},76 ${pts.join(" ")} ${pts[pts.length - 1].split(",")[0]},76" fill="url(#lpSg)"/><polyline points="${pts.join(" ")}"/></svg>
+      <div class="lp-axis"><span>${shortDate(wl[0].date)}</span>${goal ? `<span>Goal ${goal} lb (dashed)</span>` : ""}<span>${lpDayLabel(last.date)}</span></div>`; }
+  return `<div class="lp-wtop"><b>${last ? `${last.lb} <small>lb</small>` : "—"}</b><span>${last ? (wl.length > 1 ? lpChange(lpWeights()) : `on ${shortDate(last.date)}`) : "No weigh-ins yet. Log one to start your trend."}${goal && last ? ` · ${Math.abs(Math.round((last.lb - goal) * 10) / 10)} lb to your goal` : ""}</span></div>${svg}
+    ${wl.length ? `<div class="d-acts" style="margin-top:10px"><button type="button" class="btn small ghost" data-act="lpWeighList">All weigh-ins</button></div>` : ""}`;
 }
-
 function lifeMealsView(){
   const tabs = [["week", "This week"], ["recipes", "Recipes"], ["grocery", "Grocery list"]];
   const seg = `<div class="seg act-tabs lp-seg" role="tablist" aria-label="Meals">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${lpMealTab === k}" class="${lpMealTab === k ? "on" : ""}" data-act="lpMealTab" data-id="${k}">${l}${k === "grocery" && LP().grocery.filter(g => !g.done).length ? ` <i class="navbadge">${LP().grocery.filter(g => !g.done).length}</i>` : ""}</button>`).join("")}</div>`;
@@ -9786,11 +9851,16 @@ function lifeMealsView(){
 function lpWeekHTML(){
   const days = lpWeekDays(lpWeek), td = todayISO(), d = LP();
   const label = lpWeek === 0 ? "This week" : lpWeek === 1 ? "Next week" : lpWeek === -1 ? "Last week" : `Week of ${shortDate(days[0])}`;
-  return `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpWeekStep" data-id="-1" aria-label="Previous week">‹</button><b>${label}</b><button type="button" class="btn small" data-act="lpWeekStep" data-id="1" aria-label="Next week">›</button><span style="flex:1"></span>
-    ${d.recipes.some(r => r.fav) ? `<button type="button" class="btn small" data-act="lpFillWeek">Fill empty days from favorites</button>` : ""}<button type="button" class="btn small" data-act="lpWeekGrocery">Add to grocery list</button></div>
-  <div class="nw-list lp-list">${days.map(day => { const din = lpDinner(day), past = day < td;
-    return `<button type="button" class="lp-row lp-link ${day === td ? "lp-today" : ""} ${past ? "past" : ""}" data-act="lpDinnerPick" data-id="${day}"><span class="lp-day"><b>${LP_DOW[parseISO(day).getDay()]}</b><small>${parseISO(day).getDate()}</small></span><div class="lp-main"><b>${din ? esc(din.name) : `<span class="muted">Nothing planned</span>`}</b><span>${din && din.r ? [din.r.cal ? `${kc(din.r.cal)} cal a serving` : "", din.r.time ? esc(din.r.time) : ""].filter(Boolean).join(" · ") || "Recipe" : din ? "Typed in" : day === td ? "Tonight" : ""}</span></div><em>›</em></button>`; }).join("")}</div>
-  ${!d.recipes.length ? `<p class="note" style="margin-top:12px">Save a few recipes on the Recipes tab and you can plan the week from them, see calories per serving, and send ingredients to the grocery list in one tap.</p>` : ""}`;
+  const planned = days.map(x => lpDinner(x)).filter(Boolean), cals = planned.filter(x => x.r && x.r.cal);
+  const tools = `${d.recipes.some(r => r.fav) ? `<button type="button" class="btn small" data-act="lpFillWeek">Fill empty days from favorites</button>` : ""}<button type="button" class="btn small" data-act="lpWeekGrocery">Add to grocery list</button>`;
+  return `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpWeekStep" data-id="-1" aria-label="Previous week">‹</button><b>${label}</b><button type="button" class="btn small" data-act="lpWeekStep" data-id="1" aria-label="Next week">›</button></div>
+  <div class="tl">${lpSeg("calendar", `Dinners · ${shortDate(days[0])} to ${shortDate(days[6])}`, `${planned.length} of 7 days planned${cals.length ? ` · about ${kc(cals.reduce((a, x) => a + x.r.cal, 0) / cals.length)} cal a serving` : ""}`, "",
+    days.map(day => { const din = lpDinner(day), past = day < td;
+      return lpTile({ico: "dining", tone: past ? "paid" : "", name: din ? esc(din.name) : `<span class="muted">Nothing planned</span>`, sub: din && din.r ? [din.r.time ? esc(din.r.time) : "", din.r.fav ? "★ Favorite" : "", din.r.servings ? `${din.r.servings} servings` : ""].filter(Boolean).join(" · ") || "Recipe" : din ? "Typed in" : "Pick a recipe or type it",
+        pill: `<span class="pill ${day === td ? "soon" : past ? "paid" : ""}">${day === td ? "Tonight" : longDate(day)}</span>`, amt: din && din.r && din.r.cal ? kc(din.r.cal) : "—", small: din && din.r && din.r.cal ? "cal a serving" : "",
+        btn: `<button class="btn small ${din ? "" : "primary"}" data-act="lpDinnerPick" data-id="${day}">${din ? "Change" : "Plan"}</button>`, act: "lpDinnerPick", id: day}); }).join(""), "")}</div>
+  <div class="lp-tools">${tools}</div>
+  ${!d.recipes.length ? `<div class="banner" style="margin-top:14px"><span>Save a few recipes and you can plan the week from them, see calories per serving, and send ingredients to the grocery list in one tap.</span><button class="btn small primary" data-act="lpMealsGo" data-id="recipes">Add recipes</button></div>` : ""}`;
 }
 function lpRecipesHTML(){
   const rs = LP().recipes.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || a.name.localeCompare(b.name));
@@ -9805,33 +9875,54 @@ function lpRecipesHTML(){
 }
 function lpGroceryHTML(){
   const g = LP().grocery, open = g.filter(x => !x.done), done = g.filter(x => x.done);
-  return `<div class="nw-list lp-list">${lpAddForm("grocery", "Add an item, like milk or 2 lb chicken")}
+  return `<div class="card"><h2>Grocery list <span class="muted small-h">${open.length ? `${open.length} to buy` : ""}</span></h2><div class="nw-list lp-list">${lpAddForm("grocery", "Add an item, like milk or 2 lb chicken")}
     ${open.map(x => lpCheckRow(false, "lpGroc", x.id, `${esc(x.text)}${x.n > 1 ? ` <span class="muted">×${x.n}</span>` : ""}`, x.from ? `For ${esc(x.from)}` : "", `<button type="button" class="lp-x" data-act="lpGrocDel" data-id="${x.id}" aria-label="Remove">×</button>`)).join("")}
-    ${!open.length ? `<div class="lp-none">${g.length ? "Everything's in the cart." : "The list is empty. Add items here, or send a recipe's ingredients from Recipes or This week."}</div>` : ""}</div>
-  ${done.length ? `<h2 class="section-title" style="margin-top:22px">In the cart <span class="muted" style="font-weight:400">· ${done.length}</span></h2><div class="nw-list lp-list">${done.map(x => lpCheckRow(true, "lpGroc", x.id, esc(x.text), "")).join("")}</div><div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpGrocClear">Clear the cart</button></div>` : ""}`;
+    ${!open.length ? `<div class="lp-none">${g.length ? "Everything's in the cart." : "The list is empty. Add items here, or send a recipe's ingredients from Recipes or This week."}</div>` : ""}</div></div>
+  ${done.length ? `${pnSection(`In the cart · ${done.length}`)}<div class="nw-list lp-list">${done.map(x => lpCheckRow(true, "lpGroc", x.id, esc(x.text), "")).join("")}</div><div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpGrocClear">Clear the cart</button></div>` : ""}`;
 }
 
 function lifeHabitsView(){
   const d = LP(), td = todayISO(), days = [...Array(7)].map((_, i) => addDays(td, i - 6));
-  const habits = d.habits.length ? `<div class="nw-list lp-list">${d.habits.map(h => { const s = lpStreak(h);
-    return `<div class="lp-row lp-habit"><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}</span></div>
-      <div class="lp-dots">${days.map(day => { const due = lpDue(h, day), on = lpDid(h, day); return `<button type="button" class="${on ? "on" : ""} ${due ? "" : "off"} ${day === td ? "today" : ""}" data-act="lpHabitDay" data-id="${h.id}|${day}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${longDate(day)}"><small>${LP_DOW[parseISO(day).getDay()].slice(0, 1)}</small><i>${on ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ""}</i></button>`; }).join("")}</div>
-      <button type="button" class="lp-x" data-act="lpHabitEdit" data-id="${h.id}" aria-label="Edit habit">⋯</button></div>`; }).join("")}</div>`
-    : `<div class="card lp-setup"><span class="lp-ic big">${icon("check", "i")}</span><div><b>Start a habit</b><span>Drink water, walk 20 minutes, take vitamins, read. Pick the days, tap to check off, and watch your streak grow.</span></div><button type="button" class="btn primary" data-act="lpHabitEdit">Add a habit</button></div>`;
+  const due = d.habits.filter(h => lpDue(h, td)), dn = due.filter(h => lpDid(h, td)).length, best = d.habits.reduce((a, h) => Math.max(a, lpStreak(h)), 0);
+  const week = days.reduce((a, day) => { d.habits.forEach(h => { if (lpDue(h, day) && (!h.created || day >= h.created)) { a.due++; if (lpDid(h, day)) a.done++; } }); return a; }, {due: 0, done: 0});
+  const pct = week.due ? Math.round(week.done / week.due * 100) : 0;
   const open = d.todos.filter(t => !t.done).sort((a, b) => String(a.date || "9999").localeCompare(String(b.date || "9999"))), doneT = d.todos.filter(t => t.done).sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt))).slice(0, 8);
-  const grp = [["Late", open.filter(t => t.date && t.date < td)], ["Today", open.filter(t => t.date === td)], ["Coming up", open.filter(t => t.date > td)], ["Someday", open.filter(t => !t.date)]].filter(x => x[1].length);
-  return `<div class="lp-cols"><div><h2 class="section-title">Habits ${d.habits.length ? `<button type="button" class="btn small" data-act="lpHabitEdit" style="float:right">Add a habit</button>` : ""}</h2>${habits}</div>
-  <div><h2 class="section-title">To-dos</h2><div class="nw-list lp-list">${lpAddForm("todo2", "Add a to-do", `<input type="date" name="d" aria-label="Due date (optional)">`)}
+  const late = open.filter(t => t.date && t.date < td);
+  const side = lpHs("go", "lifehabits", "check", "Done today", due.length ? (dn === due.length ? "All done ✓" : `${due.length - dn} still to do`) : "Nothing due today", `${dn} <small>/ ${due.length}</small>`)
+    + lpHs("go", "lifehabits", "trend", "Best streak", best ? "Keep it going" : "Check something off today", `${best} <small>days</small>`)
+    + lpHs("go", "lifehabits", "list", "Open to-dos", late.length ? `${late.length} late` : open.length ? "None late" : "All clear", `${open.length}`);
+  const hero = `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Habits this week</div><div class="nw-big">${pct}<small class="lp-pct">%</small></div>
+    <div class="nw-sub">${week.due ? `${week.done} of ${week.due} check-offs in the last 7 days` : "Add a habit to start tracking"}</div>
+    <div class="ps-bar nw-bar"><i class="ps-free" style="width:${pct}%"></i>${pct < 100 ? `<i class="lp-miss" style="width:${100 - pct}%"></i>` : ""}</div>
+    <div class="nw-legend"><span><i class="ps-free"></i>Done <b>${week.done}</b></span><span><i class="lp-miss"></i>Missed <b>${week.due - week.done}</b></span></div></div>
+    <div class="hh-side"><div class="label">Today</div><div class="hs-list">${side}</div></div></div>`;
+  const habits = d.habits.length ? `<div class="nw-list lp-list">${d.habits.map(h => { const s = lpStreak(h);
+    return `<div class="lp-row lp-habit"><span class="cat-ico lp-hico">${icon(lpHabitIcon(h.name))}</span><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}</span></div>
+      <div class="lp-dots">${days.map(day => { const du = lpDue(h, day), on = lpDid(h, day); return `<button type="button" class="${on ? "on" : ""} ${du ? "" : "off"} ${day === td ? "today" : ""}" data-act="lpHabitDay" data-id="${h.id}|${day}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${longDate(day)}"><small>${LP_DOW[parseISO(day).getDay()].slice(0, 1)}</small><i>${on ? lpCheck : ""}</i></button>`; }).join("")}</div>
+      <button type="button" class="lp-x" data-act="lpHabitEdit" data-id="${h.id}" aria-label="Edit habit">⋯</button></div>`; }).join("")}</div>`
+    : `<p class="note" style="margin:0">Drink water, walk 20 minutes, take vitamins, read. Pick the days, tap to check off, and watch your streak grow.</p><div class="d-acts" style="margin-top:12px"><button type="button" class="btn small primary" data-act="lpHabitEdit">Add a habit</button></div>`;
+  const grp = [["Late", late], ["Today", open.filter(t => t.date === td)], ["Coming up", open.filter(t => t.date > td)], ["Someday", open.filter(t => !t.date)]].filter(x => x[1].length);
+  return `${hero}
+  <div class="t-grid lp-grid" style="margin-top:16px"><div class="card"><h2>Habits <span class="lp-h2r"><span class="muted small-h">last 7 days</span>${d.habits.length ? `<button type="button" class="btn small" data-act="lpHabitEdit">Add a habit</button>` : ""}</span></h2>${habits}</div>
+  <div class="card"><h2>To-dos <span class="muted small-h">${open.length ? `${open.length} open` : ""}</span></h2><div class="nw-list lp-list">${lpAddForm("todo2", "Add a to-do", `<input type="date" name="d" aria-label="Due date (optional)">`)}
     ${grp.map(([l, list]) => `<div class="lp-grp">${l}</div>${list.map(lpTodoRow).join("")}`).join("")}
     ${!open.length ? `<div class="lp-none">No open to-dos.</div>` : ""}</div>
-    ${doneT.length ? `<h2 class="section-title" style="margin-top:22px">Done lately</h2><div class="nw-list lp-list">${doneT.map(lpTodoRow).join("")}</div>` : ""}</div></div>`;
+    ${doneT.length ? `<details class="lp-more" style="margin-top:14px"><summary>Done lately · ${doneT.length}</summary><div class="nw-list lp-list" style="margin-top:10px">${doneT.map(lpTodoRow).join("")}</div></details>` : ""}</div></div>`;
 }
+const lpHabitIcon = n => { const s = n.toLowerCase(); return /water|drink/.test(s) ? "water" : /walk|run|gym|workout|exercise|lift|yoga|steps/.test(s) ? "dumbbell" : /read|book|study/.test(s) ? "book" : /vitamin|med|pill/.test(s) ? "health" : /soda|sugar|snack|eat|cook|veg|fruit/.test(s) ? "groceries" : /sleep|bed/.test(s) ? "clock" : /money|spend|save/.test(s) ? "piggy" : /call|text|family|kid/.test(s) ? "people" : "sparkle"; };
 Object.assign(views, {lifetoday: lifeTodayView, lifefood: lifeFoodView, lifemeals: lifeMealsView, lifehabits: lifeHabitsView});
 GROUPS.life = {title: "Life", tabs: [["lifetoday", "Today"], ["lifefood", "Food"], ["lifemeals", "Meals"], ["lifehabits", "Habits"]]};
 LP_VIEWS.forEach(v => GROUP_OF[v] = "life");
 
 // ---------- inputs on the page (to-do and grocery add boxes)
 function lpBind(){
+  const qi = $("#lpQIn"), qf = $("#lpQbar");
+  if (qi && qf) { qi.oninput = () => { $("#lpQPrev").innerHTML = lpQuickPrev(qi.value); };
+    qf.onsubmit = e => { e.preventDefault(); const p = lpQuickParse(qi.value); if (!p.q) return; const d = LP(), meal = p.meal || (lpDay === todayISO() ? lpMealGuess() : "snack");
+      if (!p.hit) { lpAddMeal = meal; lpFoodModal(null, true); const n = $("#mform").elements.name; if (n) n.value = p.q.replace(/^./, c => c.toUpperCase()); return; }
+      const x = p.hit.x, l = d.log[lpDay] = d.log[lpDay] || [], en = {id: uid(), name: x.name, serving: x.serving || "", cal: x.cal, p: x.p || 0, c: x.c || 0, f: x.f || 0, qty: p.qty, meal}; l.push(en); save();
+      toast(`Logged ${p.qty !== 1 ? `${p.qty} × ` : ""}${x.name} · ${kc(x.cal * p.qty)} cal`, () => { const i = l.indexOf(en); if (i >= 0) l.splice(i, 1); save(); });
+      const ni = $("#lpQIn"); if (ni) ni.focus(); }; }
   $$("form[data-lpform]").forEach(f => f.onsubmit = e => { e.preventDefault(); const k = f.dataset.lpform, t = (f.elements.t.value || "").trim(); if (!t) return;
     const d = LP();
     if (k === "todo") d.todos.push({id: uid(), text: t, date: todayISO(), done: false});
@@ -9852,6 +9943,8 @@ function lpSearch(q){
   d.recipes.forEach(r => r.cal && push("recipe:" + r.id, {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}, "Recipe"));
   Object.keys(d.log).sort().reverse().slice(0, 30).forEach(day => d.log[day].forEach(e => push("entry:" + day + ":" + e.id, e, "Recent")));
   LP_STARTER.forEach((f, i) => push("starter:" + i, f, ""));
+  if (s) { const ws = s.split(/\s+/), sc = n => { n = n.toLowerCase(); return n.startsWith(s) ? 0 : ws.every(w => new RegExp(`(^|[^a-z])${w.replace(/[^a-z0-9]/g, "")}`).test(n)) ? 1 : 2; };
+    out.forEach((o, i) => o.i = i); out.sort((a, b) => sc(a.x.name) - sc(b.x.name) || a.i - b.i); }
   return out.slice(0, s ? 40 : 14);
 }
 function lpFindKey(key){ const [k, a, b] = String(key).split(":"), d = LP();
@@ -9957,7 +10050,12 @@ Object.assign(actions, {
   lpFoodNew(){ lpFoodModal(null, false); },
   lpFoodEdit(id){ const f = LP().foods.find(x => x.id === id); if (f) lpFoodModal(f, false); },
   async lpFoodDel(id){ const d = LP(), f = d.foods.find(x => x.id === id); if (f && await ask(`Remove "${f.name}" from my foods? Days you logged it stay as they are.`)) { d.foods = d.foods.filter(x => x.id !== id); save(); } },
-  lpEntryEdit(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (e) lpLogModal(e, e.meal, e); },
+  lpEntryEdit(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; lpLogModal(e, e.meal, e);
+    $("#mbody").insertAdjacentHTML("beforeend", `<div class="d-acts" style="margin-top:6px">${lpDay !== todayISO() ? `<button type="button" class="btn small" data-act="lpEntryCopy" data-id="${e.id}">Log again today</button>` : ""}${LP().foods.some(f => f.name.toLowerCase() === e.name.toLowerCase()) ? "" : `<button type="button" class="btn small" data-act="lpEntrySave" data-id="${e.id}">Save to my foods</button>`}<button type="button" class="btn small ghost" data-act="lpEntryDel" data-id="${e.id}">Delete</button></div>`);
+    $$("#mbody .d-acts [data-act]").forEach(b => b.addEventListener("click", () => setTimeout(() => $("#modal").open && $("#modal").close(), 0))); },
+  lpMealsGo(tab){ lpMealTab = ["week", "recipes", "grocery"].includes(tab) ? tab : "week"; actions.go("lifemeals"); },
+  lpFav(name){ const f = lpFavs().find(x => x.name === name); if (!f) return; const d = LP(), l = d.log[lpDay] = d.log[lpDay] || [], e = {...f, id: uid(), qty: 1, meal: lpMealGuess()}; l.push(e); save();
+    toast(`Logged ${f.name} · ${kc(f.cal)} cal`, () => { const i = l.indexOf(e); if (i >= 0) l.splice(i, 1); save(); }); },
   lpEntryCopy(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; const d = LP(), td = todayISO(); (d.log[td] = d.log[td] || []).push({...e, id: uid()}); save(); toast(`Logged ${e.name} for today`); },
   lpEntrySave(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; LP().foods.push({id: uid(), name: e.name, serving: e.serving || "", cal: e.cal, p: e.p || 0, c: e.c || 0, f: e.f || 0}); save(); toast(`${e.name} saved to my foods`); },
   lpEntryDel(id){ const d = LP(), l = d.log[lpDay] || [], i = l.findIndex(x => x.id === id); if (i < 0) return; const [e] = l.splice(i, 1); save(); toast(`Removed ${e.name}`, () => { l.splice(i, 0, e); save(); }); },
