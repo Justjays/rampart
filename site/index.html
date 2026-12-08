@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0veEejeUcoGZB17TbQeylGG28FrOne9HdXoBuRxYFZU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="7fdca4af93ae">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4swSu1Q++aGFsMQVKEZA2L4aKvxOJ5Wiv2ntcMrmqR0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="6b394aa3ab04">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2480,6 +2480,140 @@ dialog#modal[open] #mbody{border-top:1px solid transparent}
   .home-hero .hh-side{padding-left:0;border-left:0;border-top:1px solid rgba(242,250,246,.16);margin-top:22px;padding-top:20px}
   .hh-side .hs-big{font-size:28px}
 }
+/* ================= LIFE (test, Dec 8, 2026): same panels, rows and buttons as the money pages ================= */
+.lp-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 !important;overflow:hidden;margin-bottom:22px}
+.lp-stat{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:22px 24px;min-width:0;cursor:default}
+button.lp-stat{cursor:pointer} button.lp-stat:hover{background:var(--hover)}
+.lp-stat + .lp-stat{border-left:1px solid var(--line)}
+.lp-stat > span{font-size:13px;font-weight:600;color:var(--muted)}
+.lp-stat > b{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.lp-stat > b em,.lp-big b em,.lp-macros b em,.lp-water b em{font-style:normal;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.lp-stat > small{font-size:13px;color:var(--muted)}
+.lp-bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.lp-bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.lp-bar i.good{background:var(--good)} .lp-bar i.over{background:var(--warn)}
+.lp-cups{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.lp-cups i{width:14px;height:18px;border-radius:3px 3px 6px 6px;border:1.5px solid var(--line);background:transparent}
+.lp-cups i.on{background:color-mix(in srgb,#38BDF8 70%,transparent);border-color:transparent}
+.lp-mini{display:flex;gap:8px;margin-top:8px}
+.lp-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+.lp-cols-food{margin-top:22px}
+.lp-list{padding:0}
+.lp-row{display:flex;align-items:center;gap:14px;padding:14px 22px;min-height:30px;width:100%;box-sizing:border-box;text-align:left}
+.nw-list > .lp-row + .lp-row,.nw-list > .lp-grp + .lp-row,.nw-list > .lp-add + .lp-row,.nw-list > .lp-row + .lp-add,.nw-list > .lp-add + .lp-grp,.nw-list > .lp-row + .lp-grp,.nw-list > .lp-none + .lp-add,.nw-list > .lp-add + .lp-none,.nw-list > .lp-row + .lp-none{border-top:1px solid var(--line)}
+button.lp-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 22px;width:100%;cursor:pointer}
+.nw-list > button.lp-row + button.lp-row{border-top:1px solid var(--line)}
+button.lp-row:hover{background:var(--hover)}
+.lp-row em{font-style:normal;color:var(--faint);font-size:14px;font-weight:600}
+.lp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lp-main > b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.lp-main > span{font-size:13px;color:var(--muted)}
+.lp-row.done .lp-main > b{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
+.lp-row.past{opacity:.6}
+.lp-row.lp-today{box-shadow:inset 3px 0 0 var(--accent)}
+.lp-chk{all:unset;cursor:pointer;flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box}
+.lp-chk:hover{border-color:var(--accent)}
+.lp-chk.on{background:var(--good);border-color:var(--good);color:#fff}
+.lp-chk svg.i,.lp-dots i svg.i{width:14px;height:14px;stroke-width:3}
+.lp-x{all:unset;cursor:pointer;flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--faint);font-size:18px}
+.lp-x:hover{background:var(--hover);color:var(--ink)}
+.lp-late{color:var(--bad);font-weight:600}
+.lp-ic{flex:0 0 auto;width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.lp-ic svg.i{width:19px;height:19px}
+.lp-ic.big{width:46px;height:46px;border-radius:14px} .lp-ic.big svg.i{width:23px;height:23px}
+.lp-none{padding:16px 22px;color:var(--muted);font-size:14px}
+.lp-grp{padding:12px 22px 4px;font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.lp-add{display:flex;gap:8px;padding:12px 14px 12px 22px;align-items:center}
+.lp-add input{flex:1 1 140px;min-width:0;width:auto}
+.lp-add{flex-wrap:wrap}
+.lp-add input[type=date]{flex:0 1 150px}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent-text);font-weight:600}
+.lp-daynav{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.lp-daynav > b{font-size:17px;min-width:110px;text-align:center;white-space:nowrap}
+.lp-sum{display:grid;grid-template-columns:auto auto 1fr;gap:10px 34px;align-items:start}
+.lp-sum > .lp-bar{grid-column:1 / -1;height:8px;margin-top:4px}
+.lp-big{display:flex;flex-direction:column;gap:2px}
+.lp-big span{font-size:13px;font-weight:600;color:var(--muted)}
+.lp-big b{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.lp-big b.lp-over{color:var(--warn)}
+.lp-big small{font-size:13px;color:var(--muted)}
+.lp-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-self:center}
+.lp-macros span{font-size:12px;font-weight:600;color:var(--muted)}
+.lp-macros b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.lp-macros .lp-bar{margin-top:5px}
+.lp-setup{display:flex;align-items:center;gap:16px}
+.lp-setup > div{flex:1;display:flex;flex-direction:column;gap:3px}
+.lp-setup > div b{font-size:16px} .lp-setup > div span{font-size:14px;color:var(--muted);line-height:1.5}
+.lp-meal + .lp-meal{margin-top:20px}
+.lp-mhead{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.lp-mhead h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.lp-mhead span{flex:1;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.lp-empty{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:15px 22px;border:1.5px dashed var(--line);border-radius:22px;color:var(--faint);font-size:14px}
+.lp-empty:hover{border-color:var(--accent);color:var(--ink)}
+.lp-water b{font-size:24px;font-variant-numeric:tabular-nums}
+.lp-week .lp-wbars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:120px;align-items:end}
+.lp-wbars button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;position:relative;z-index:1}
+.lp-wbars button i{display:block;width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 3px 3px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.lp-wbars button.on i{background:var(--accent);box-shadow:none}
+.lp-wbars button i.over{background:color-mix(in srgb,var(--warn) 55%,transparent);box-shadow:none}
+.lp-wbars button span{font-size:11px;font-weight:600;color:var(--faint);position:absolute;bottom:-18px}
+.lp-wbars{margin-bottom:18px}
+.lp-tline{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.6;z-index:2;pointer-events:none}
+.lp-wtop{display:flex;align-items:center;gap:12px}
+.lp-wtop > div{flex:1;display:flex;flex-direction:column;gap:2px}
+.lp-wtop b{font-size:24px;font-variant-numeric:tabular-nums} .lp-wtop span{font-size:13px;color:var(--muted)}
+.lp-spark{display:block;width:100%;height:80px;margin-top:12px;overflow:visible}
+.lp-spark polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lp-spark circle{fill:var(--accent)}
+.lp-spark line.goal{stroke:var(--good);stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.lp-target .d-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-bottom:14px}
+.lp-target .d-facts > div{display:flex;flex-direction:column;gap:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.lp-target .d-facts span{font-size:12px;font-weight:600;color:var(--muted)}
+.lp-results{display:flex;flex-direction:column;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:16px}
+.lp-res{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px}
+.lp-res + .lp-res{border-top:1px solid var(--line)}
+.lp-res:hover,.lp-res:focus-visible{background:var(--hover)}
+.lp-res div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px} .lp-res b{font-size:14.5px;font-weight:600} .lp-res span{font-size:12.5px;color:var(--muted)}
+.lp-res em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lp-qchips{display:flex;gap:6px;margin:-4px 0 12px}
+.lp-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lp-more{margin:4px 0 8px} .lp-more > summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent-text)}
+.lp-seg{margin:0 0 16px;display:inline-flex}
+.lp-day{flex:0 0 42px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.lp-day b{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase} .lp-day small{font-size:19px;font-weight:700}
+.lp-star{color:#E3A008}
+.lp-rtext{margin:12px 0 4px} .lp-rtext h4{margin:0 0 6px;font-size:13px;color:var(--muted)} .lp-rtext ul,.lp-rtext ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.lp-habit{flex-wrap:wrap}
+.lp-streak{color:var(--good);font-weight:600}
+.lp-dots{display:flex;gap:6px}
+.lp-dots button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.lp-dots small{font-size:10.5px;font-weight:600;color:var(--faint)}
+.lp-dots button.today small{color:var(--accent-text)}
+.lp-dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box}
+.lp-dots button.on i{background:var(--good);border-color:var(--good);color:#fff}
+.lp-dots button.off i{border-style:dashed;opacity:.45}
+.lp-dots button:hover i{border-color:var(--accent)}
+.lp-dows{display:flex;flex-wrap:wrap;gap:6px}
+.lp-dows label{cursor:pointer} .lp-dows input{position:absolute;opacity:0;pointer-events:none}
+.lp-dows span{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted)}
+.lp-dows input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lp-dows input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:980px){ .lp-cols{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .lp-hero{grid-template-columns:1fr 1fr} .lp-hero > .lp-stat:first-child{grid-column:1 / -1;border-bottom:1px solid var(--line)}
+  .lp-hero > .lp-stat:nth-child(2){border-left:0}
+  .lp-stat{padding:16px 18px} .lp-stat > b{font-size:26px}
+  .lp-sum{grid-template-columns:1fr 1fr;gap:12px 18px} .lp-macros{grid-column:1 / -1}
+  .lp-row,button.lp-row{padding:13px 16px} .lp-add{padding:10px 10px 10px 16px} .lp-none,.lp-grp{padding-left:16px;padding-right:16px}
+  .lp-add input[type=date]{flex:1 1 120px}
+  .lp-habit .lp-dots{width:100%;justify-content:space-between;order:3}
+  .lp-setup{flex-wrap:wrap} .lp-setup > .btn{width:100%}
+  .lp-seg{display:flex}
+  .lp-daynav > b{min-width:0;flex:1}
+  .lp-daynav > span{display:none}
+  .lp-hero .lp-cups i{width:10px;height:14px}
+  .lp-hero .lp-cups{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -3730,13 +3864,13 @@ function render(){
   if (view === "paychecks" || view === "bypay") view = "budget";
   if (view === "calendar") { view = "bills"; setBillsMode("calendar"); }   // Calendar now lives inside Bills (Dec 4)
   _tc = {}; try { syncAccts(); } catch(e) {}
-  try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"]}, ha = HA[view], hb = $("#headAct");
+  try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"], lifetoday: ["lpAdd", "Log food"], lifefood: ["lpAdd", "Log food"], lifemeals: ["lpRecipeEdit", "Add recipe"], lifehabits: ["lpHabitEdit", "Add habit"]}, ha = HA[view], hb = $("#headAct");
     if (hb) { hb.style.display = ha ? "" : "none"; if (ha) { hb.dataset.act = ha[0]; hb.querySelector("span").textContent = ha[1]; } } } catch(e) {}
   $("#title").textContent = sectionLabel() || (GROUPS[GROUP_OF[view]] || {}).title || TITLES[view];
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
-  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay"].includes(view) ? "none" : "";
+  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay", "lifetoday", "lifefood", "lifemeals", "lifehabits"].includes(view) ? "none" : "";
   $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === groupOf(view) || groupOf(b.dataset.view) === groupOf(view) || (view === "import" && b.dataset.view === (imp && imp.target !== "main" ? "history" : "transactions"))));
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
@@ -3766,6 +3900,7 @@ function bindHistCats(){
 }
 function bindViewInputs(){
   if (view === "transactions") bindBank();
+  if (typeof isLife === "function" && isLife(view)) try { lpBind(); } catch(e) {}
   const s = $("#txSearch"); if (s) s.oninput = () => { txSearch = s.value; $("#txTable").innerHTML = txTable(); };
   const c = $("#txCat"); if (c) c.onchange = () => { txCat = optVal(c.value); $("#txTable").innerHTML = txTable(); };
   $$("[data-budget]").forEach(inp => inp.onchange = () => { const k = cat(inp.dataset.budget); if (k) { k.budget = num(inp.value); save(); } });
@@ -7127,6 +7262,8 @@ views.settings = () => {
     </div>
     ${pnSection("Reminders")}
     <div class="card st-card"><h2>Alerts</h2><label class="check"><input type="checkbox" id="alertsOn" ${S.alertsOn ? "checked" : ""}> Show a friendly reminder (once a day) for bills that are past their date or due within 3 days</label></div>
+    ${pnSection("Life")}
+    <div class="card st-card"><h2>Life section</h2><label class="check"><input type="checkbox" data-act="lpToggleOff" ${ROOT().lifeOff ? "" : "checked"}> Show Life (food, meals, habits and to-dos) at the bottom of the sidebar and in the More menu</label><p class="note small" style="margin-bottom:0">Turning it off only hides it. Nothing you logged is deleted.</p></div>
     ${pnSection("Security &amp; install")}${typeof securityCard === "function" ? securityCard().replace('style="margin-bottom:16px"', "") : ""}
     ${pnSection("About")}
     <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
@@ -7286,6 +7423,7 @@ function avMenuHTML(){
     <div class="avm-file">${fileChipHTML()}</div>
     <div class="avm-list">
       <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings and backups</span></button>
+      ${ROOT().lifeOff ? "" : `<button type="button" data-act="avGo" data-id="lifetoday">${icon("sun", "i")}<span>Life</span><em>Food, meals, habits</em></button>`}
       <button type="button" data-act="avPrivacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>${priv ? "Show amounts" : "Hide amounts"}</span><em>${priv ? "On" : ""}</em></button>
       ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install Rampart</span><em>${installEvt ? "Ready" : ""}</em></button>`}
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
@@ -9397,6 +9535,7 @@ const ICON = {
   plane: '<path d="M2.5 13.5 21 6.5l-3 13-5.5-4.5-3 3.5v-5l8-7-9.5 5.5z"/>',
   piggy: '<path d="M5 11c0-3.3 3.1-6 7-6s7 2.7 7 6c1.2 0 2 .8 2 2s-.8 2-2 2c-.6 1.3-1.6 2.3-3 3v2h-3v-1.5h-3V21H7v-2.5C5.8 17.4 5 15.3 5 13"/><path d="M5 11H3.5M10 5.5 9 3"/><circle cx="15" cy="10" r=".8"/>',
   card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   dumbbell: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
   book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
@@ -9469,14 +9608,410 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 const SIDENAV = [[null, [["dashboard", "Home", "home"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
   ["Progress", [["goals", "Progress", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
-  ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]]];
+  ["More", [["labs", "Labs", "flask"], ["settings", "Settings", "gear"]]],
+  ["Life", [["lifetoday", "Today", "sun"], ["lifefood", "Food", "dining"], ["lifemeals", "Meals", "book"], ["lifehabits", "Habits", "check"]]]];   // Life (test): its own section, under everything else
 const SIDE_OF = {transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 function sideHTML(){
   const cur = SIDE_OF[view] || view, n = (() => { try { return inboxItems().length; } catch(e) { return 0; } })();
-  return SIDENAV.map(([label, items]) => `${label ? `<div class="side-label">${label}</div>` : ""}${items.map(([v, l, ic]) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`).join("")}`).join("");
+  return SIDENAV.filter(([label]) => !(label === "Life" && ROOT().lifeOff)).map(([label, items]) => `${label ? `<div class="side-label">${label}</div>` : ""}${items.map(([v, l, ic]) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`).join("")}`).join("");
 }
 const sideMode = () => innerWidth >= 861;
 // ================= END SIDEBAR =================
+// ================= LIFE (test, Dec 8, 2026): food & calories, meals, habits & to-dos =================
+// Its own section at the bottom of the sidebar. Everything lives in S.lp, so each person in the save file has their own.
+// Starter foods are rough everyday values (USDA-style). Every entry can be edited, and your own foods come first in search.
+const LP_STARTER = [
+  ["Egg, large", "1 egg", 72, 6, 0, 5], ["Egg whites", "3 large", 51, 11, 1, 0], ["Bacon", "1 slice", 43, 3, 0, 3], ["Breakfast sausage", "2 links", 170, 9, 1, 14],
+  ["Oatmeal, dry oats", "1/2 cup", 150, 5, 27, 3], ["Cereal", "1 cup", 110, 3, 23, 1], ["Granola", "1/2 cup", 210, 5, 32, 8], ["Bagel, plain", "1 medium", 277, 11, 55, 1],
+  ["Toast, whole wheat", "1 slice", 80, 4, 14, 1], ["Bread, white", "1 slice", 75, 2, 14, 1], ["Tortilla, flour 8\"", "1", 146, 4, 25, 4], ["Pancakes", "2 medium", 180, 5, 28, 5],
+  ["Milk, 2%", "1 cup", 122, 8, 12, 5], ["Milk, skim", "1 cup", 83, 8, 12, 0], ["Greek yogurt, plain nonfat", "6 oz", 100, 17, 6, 1], ["Yogurt, flavored", "6 oz", 150, 6, 25, 2],
+  ["Cottage cheese, 2%", "1/2 cup", 90, 12, 5, 3], ["Cheddar cheese", "1 oz", 115, 7, 0, 9], ["String cheese", "1 stick", 80, 7, 1, 6], ["Butter", "1 tbsp", 102, 0, 0, 12],
+  ["Peanut butter", "2 tbsp", 190, 7, 7, 16], ["Almonds", "1 oz (23)", 164, 6, 6, 14], ["Banana", "1 medium", 105, 1, 27, 0], ["Apple", "1 medium", 95, 0, 25, 0],
+  ["Orange", "1 medium", 62, 1, 15, 0], ["Strawberries", "1 cup", 49, 1, 12, 0], ["Blueberries", "1 cup", 84, 1, 21, 0], ["Grapes", "1 cup", 104, 1, 27, 0],
+  ["Avocado", "1/2 fruit", 120, 2, 6, 11], ["Broccoli", "1 cup", 31, 3, 6, 0], ["Carrots", "1 medium", 25, 1, 6, 0], ["Spinach, raw", "2 cups", 14, 2, 2, 0],
+  ["Side salad, no dressing", "2 cups", 20, 1, 4, 0], ["Ranch dressing", "2 tbsp", 130, 0, 2, 13], ["Potato, baked", "1 medium", 161, 4, 37, 0], ["Sweet potato", "1 medium", 103, 2, 24, 0],
+  ["Rice, white cooked", "1 cup", 205, 4, 45, 0], ["Rice, brown cooked", "1 cup", 216, 5, 45, 2], ["Pasta, cooked", "1 cup", 220, 8, 43, 1], ["Black beans", "1/2 cup", 114, 8, 20, 0],
+  ["Chicken breast, cooked", "4 oz", 187, 35, 0, 4], ["Chicken thigh, cooked", "4 oz", 202, 28, 0, 9], ["Ground beef 85%, cooked", "4 oz", 283, 29, 0, 17], ["Ground turkey 93%, cooked", "4 oz", 213, 27, 0, 11],
+  ["Salmon, cooked", "4 oz", 233, 25, 0, 14], ["Tuna, canned in water", "1 can", 120, 26, 0, 1], ["Shrimp, cooked", "4 oz", 112, 27, 0, 0], ["Tofu, firm", "1/2 cup", 181, 22, 4, 11],
+  ["Hummus", "2 tbsp", 70, 2, 4, 5], ["Olive oil", "1 tbsp", 119, 0, 0, 14], ["Protein shake (whey)", "1 scoop", 120, 24, 3, 2], ["Protein bar", "1 bar", 200, 20, 22, 7],
+  ["Granola bar", "1 bar", 100, 2, 18, 3], ["Rice cake", "1", 35, 1, 7, 0], ["Chips", "1 oz", 152, 2, 15, 10], ["Popcorn, popped", "3 cups", 93, 3, 19, 1],
+  ["Ice cream, vanilla", "1/2 cup", 137, 2, 16, 7], ["Chocolate chip cookie", "1 medium", 78, 1, 10, 4], ["Pizza, cheese", "1 large slice", 285, 12, 36, 10], ["Cheeseburger", "1", 300, 15, 33, 12],
+  ["French fries", "medium", 320, 4, 43, 15], ["Burrito, chicken", "1", 650, 35, 70, 22], ["Turkey sandwich", "1", 350, 24, 38, 10], ["Ramen, instant", "1 pack", 380, 9, 52, 14],
+  ["Coffee, black", "1 cup", 2, 0, 0, 0], ["Coffee creamer", "1 tbsp", 35, 0, 5, 2], ["Latte, 2% milk", "16 oz", 190, 13, 18, 7], ["Orange juice", "1 cup", 112, 2, 26, 0],
+  ["Soda", "12 oz can", 140, 0, 39, 0], ["Energy drink", "16 oz can", 210, 0, 54, 0], ["Beer", "12 oz", 153, 2, 13, 0], ["Wine", "5 oz glass", 123, 0, 4, 0]
+].map(([name, serving, cal, p, c, f]) => ({name, serving, cal, p, c, f, starter: 1}));
+const LP_MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"], ["snack", "Snacks"]];
+const LP_ACT = [["1.2", "Mostly sitting"], ["1.375", "On my feet some of the day"], ["1.55", "On my feet most of the day"], ["1.725", "Hard physical work or daily workouts"]];
+const LP_GOAL = [["lose1", "Lose about 1 lb a week", -500], ["lose05", "Lose about 1/2 lb a week", -250], ["keep", "Stay where I am", 0], ["gain05", "Gain about 1/2 lb a week", 250]];
+const LP_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const LP_VIEWS = ["lifetoday", "lifefood", "lifemeals", "lifehabits"];
+const isLife = v => LP_VIEWS.includes(v);
+function LP(){
+  const d = S.lp = S.lp && typeof S.lp === "object" ? S.lp : {};
+  d.me = d.me || {}; d.log = d.log || {}; d.water = d.water || {}; if (!Array.isArray(d.weights)) d.weights = [];
+  for (const k of ["foods", "recipes", "grocery", "habits", "todos"]) if (!Array.isArray(d[k])) d[k] = [];
+  d.week = d.week || {}; d.done = d.done || {};
+  return d;
+}
+let lpDay = todayISO(), lpMealTab = "week", lpWeek = 0;
+const kc = n => Math.round(n || 0).toLocaleString("en-US");
+const g1 = n => Math.round(n || 0);
+const lpNum = v => { const x = parseFloat(String(v ?? "").replace(/[^0-9.\-]/g, "")); return isFinite(x) ? x : 0; };
+const lpDayLabel = d => d === todayISO() ? "Today" : d === addDays(todayISO(), -1) ? "Yesterday" : d === addDays(todayISO(), 1) ? "Tomorrow" : longDate(d);
+// ---------- targets: Mifflin-St Jeor, times how active you are, plus or minus your goal, never below a safe floor
+function lpTargets(){
+  const m = LP().me, w = lpLastWeight() || Number(m.weight) || 0;
+  let cal = Number(m.calOverride) || 0, auto = 0;
+  if (w && m.heightIn && m.age && m.sex) {
+    const bmr = 10 * w * 0.4536 + 6.25 * m.heightIn * 2.54 - 5 * m.age + (m.sex === "m" ? 5 : -161);
+    const adj = (LP_GOAL.find(g => g[0] === m.goal) || LP_GOAL[2])[2];
+    auto = Math.max(m.sex === "m" ? 1500 : 1200, Math.round((bmr * (Number(m.act) || 1.375) + adj) / 10) * 10);
+  }
+  if (!cal) cal = auto;
+  if (!cal) return null;
+  const p = Number(m.protein) || (w ? Math.round(w * 0.7 / 5) * 5 : Math.round(cal * 0.25 / 4)), f = Math.round(cal * 0.3 / 9), c = Math.max(0, Math.round((cal - p * 4 - f * 9) / 4));
+  return {cal, auto, p, c, f, water: Number(m.water) || 8};
+}
+const lpEntries = d => LP().log[d] || [];
+function lpTotals(d){ const t = {cal: 0, p: 0, c: 0, f: 0}; lpEntries(d).forEach(e => { const q = Number(e.qty) || 1; t.cal += e.cal * q; t.p += (e.p || 0) * q; t.c += (e.c || 0) * q; t.f += (e.f || 0) * q; }); return t; }
+const lpWeights = () => LP().weights.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+const lpLastWeight = () => { const w = lpWeights(); return w.length ? w[w.length - 1].lb : 0; };
+// ---------- habits: due on the weekdays you picked; a streak counts back through due days you checked off
+const lpDue = (h, d) => !h.days || !h.days.length || h.days.includes(parseISO(d).getDay());
+const lpDid = (h, d) => (LP().done[d] || []).includes(h.id);
+function lpStreak(h){ let n = 0, d = todayISO(); if (!lpDid(h, d)) d = addDays(d, -1);
+  for (let i = 0; i < 400; i++, d = addDays(d, -1)) { if (h.created && d < h.created) break; if (!lpDue(h, d)) continue; if (lpDid(h, d)) n++; else break; } return n; }
+const lpDaysText = h => !h.days || !h.days.length || h.days.length === 7 ? "Every day" : h.days.length === 5 && !h.days.includes(0) && !h.days.includes(6) ? "Weekdays" : h.days.slice().sort().map(i => LP_DOW[i]).join(", ");
+// ---------- the week of dinners starts on Monday
+function lpWeekDays(off = 0){ const t = parseISO(todayISO()), back = (t.getDay() + 6) % 7; const mon = addDays(todayISO(), -back + off * 7); return [...Array(7)].map((_, i) => addDays(mon, i)); }
+const lpRecipe = id => LP().recipes.find(r => r.id === id);
+const lpDinner = d => { const w = LP().week[d]; if (!w) return null; const r = w.recipeId && lpRecipe(w.recipeId); return r ? {name: r.name, r} : w.text ? {name: w.text} : null; };
+const lpMacroLine = x => [x.p != null ? `${g1(x.p)}g protein` : "", x.c ? `${g1(x.c)}g carbs` : "", x.f ? `${g1(x.f)}g fat` : ""].filter(Boolean).join(" · ");
+const lpBar = (v, of, cls = "") => `<div class="lp-bar"><i class="${v > of * 1.05 ? "over" : cls}" style="width:${of ? Math.min(100, v / of * 100) : 0}%"></i></div>`;
+
+// ---------- small shared pieces
+function lpTodayCard(){
+  const t = lpTargets(), tot = lpTotals(todayISO()), w = LP().water[todayISO()] || 0, hs = LP().habits.filter(h => lpDue(h, todayISO())), hd = hs.filter(h => lpDid(h, todayISO())).length;
+  const left = t ? t.cal - tot.cal : 0;
+  return `<div class="card lp-hero">
+    <button type="button" class="lp-stat" data-act="go" data-id="lifefood"><span>Calories</span><b>${kc(tot.cal)}</b><small>${t ? (left >= 0 ? `${kc(left)} left of ${kc(t.cal)}` : `${kc(-left)} over ${kc(t.cal)}`) : "Set a daily target"}</small>${t ? lpBar(tot.cal, t.cal) : ""}</button>
+    <div class="lp-stat"><span>Water</span><b>${w}<em> of ${t ? t.water : 8} cups</em></b><div class="lp-cups">${[...Array(Math.max(t ? t.water : 8, w))].map((_, i) => `<i class="${i < w ? "on" : ""}"></i>`).join("")}</div><div class="lp-mini"><button type="button" class="btn small" data-act="lpWater" data-id="-1" aria-label="One less cup">−</button><button type="button" class="btn small primary" data-act="lpWater" data-id="1">+ Cup</button></div></div>
+    <button type="button" class="lp-stat" data-act="go" data-id="lifehabits"><span>Habits</span><b>${hd}<em> of ${hs.length}</em></b><small>${!LP().habits.length ? "Add your first habit" : hs.length && hd === hs.length ? "All done today ✓" : hs.length ? `${hs.length - hd} still to do today` : "Nothing due today"}</small>${hs.length ? lpBar(hd, hs.length, "good") : ""}</button>
+  </div>`;
+}
+const lpCheckRow = (on, act, id, title, meta, extra = "") => `<div class="lp-row ${on ? "done" : ""}"><button type="button" class="lp-chk ${on ? "on" : ""}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-label="${on ? "Mark not done" : "Mark done"}">${on ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ""}</button><div class="lp-main"><b>${title}</b>${meta ? `<span>${meta}</span>` : ""}</div>${extra}</div>`;
+function lpTodoRow(t){
+  const td = todayISO(), late = t.date && t.date < td && !t.done;
+  const when = t.date ? (late ? `<span class="lp-late">Late · ${shortDate(t.date)}</span>` : lpDayLabel(t.date)) : "Someday";
+  return lpCheckRow(t.done, "lpTodo", t.id, esc(t.text), when, `<button type="button" class="lp-x" data-act="lpTodoDel" data-id="${t.id}" aria-label="Delete to-do">×</button>`);
+}
+const lpAddForm = (kind, ph, extra = "") => `<form class="lp-add" data-lpform="${kind}"><input name="t" placeholder="${ph}" autocomplete="off" maxlength="200">${extra}<button class="btn small primary" type="submit">Add</button></form>`;
+
+// ================= views =================
+function lifeTodayView(){
+  const d = LP(), td = todayISO(), hs = d.habits.filter(h => lpDue(h, td));
+  const todos = d.todos.filter(t => !t.done ? (!t.date || t.date <= td) : t.doneAt === td).sort((a, b) => (a.done - b.done) || String(a.date || "9").localeCompare(String(b.date || "9")));
+  const din = lpDinner(td), wl = lpWeights(), last = wl[wl.length - 1];
+  return `${lpTodayCard()}
+  <div class="lp-cols"><div>
+    <h2 class="section-title">Today's list</h2>
+    <div class="nw-list lp-list">${hs.map(h => lpCheckRow(lpDid(h, td), "lpHabit", h.id, esc(h.name), `Habit · ${lpStreak(h) ? `${lpStreak(h)}-day streak` : lpDaysText(h)}`)).join("")}
+      ${todos.map(lpTodoRow).join("")}
+      ${!hs.length && !todos.length ? `<div class="lp-none">Nothing on today's list. Add a to-do below, or set up habits on the <button type="button" class="linkbtn" data-act="go" data-id="lifehabits">Habits</button> page.</div>` : ""}
+      ${lpAddForm("todo", "Add a to-do for today")}</div>
+  </div><div>
+    <h2 class="section-title">Dinner tonight</h2>
+    <div class="nw-list lp-list"><button type="button" class="lp-row lp-link" data-act="lpDinnerPick" data-id="${td}"><span class="lp-ic">${icon("dining", "i")}</span><div class="lp-main"><b>${din ? esc(din.name) : "Nothing planned yet"}</b><span>${din && din.r && din.r.cal ? `${kc(din.r.cal)} cal a serving` : din ? "Tap to change" : "Pick a recipe or type what's for dinner"}</span></div><em>›</em></button></div>
+    <h2 class="section-title" style="margin-top:22px">Weight</h2>
+    <div class="nw-list lp-list"><button type="button" class="lp-row lp-link" data-act="lpWeigh"><span class="lp-ic">${icon("scale", "i")}</span><div class="lp-main"><b>${last ? `${last.lb} lb` : "No weigh-ins yet"}</b><span>${last ? `Last weighed ${lpDayLabel(last.date).toLowerCase() === "today" ? "today" : shortDate(last.date)}${wl.length > 1 ? ` · ${lpChange(wl)}` : ""}` : "Log your weight to see your trend"}</span></div><em>Log</em></button></div>
+  </div></div>`;
+}
+function lpChange(wl){ const a = wl.find(x => x.date >= addDays(todayISO(), -30)) || wl[0], b = wl[wl.length - 1], ch = Math.round((b.lb - a.lb) * 10) / 10;
+  return ch === 0 ? "no change in 30 days" : `${ch > 0 ? "up" : "down"} ${Math.abs(ch)} lb since ${shortDate(a.date)}`; }
+
+function lifeFoodView(){
+  const d = LP(), t = lpTargets(), tot = lpTotals(lpDay), es = lpEntries(lpDay);
+  const left = t ? t.cal - tot.cal : 0;
+  const head = `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><b>${lpDayLabel(lpDay)}</b><button type="button" class="btn small" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button>${lpDay !== todayISO() ? `<button type="button" class="btn small ghost" data-act="lpDayStep" data-id="0">Back to today</button>` : ""}</div>`;
+  const sum = t ? `<div class="card lp-sum"><div class="lp-big"><span>Eaten</span><b>${kc(tot.cal)}</b><small>of ${kc(t.cal)} cal</small></div><div class="lp-big"><span>${left >= 0 ? "Left" : "Over"}</span><b class="${left < 0 ? "lp-over" : ""}">${kc(Math.abs(left))}</b><small>${left >= 0 ? "to go today" : "past your target"}</small></div>
+      <div class="lp-macros">${[["Protein", tot.p, t.p], ["Carbs", tot.c, t.c], ["Fat", tot.f, t.f]].map(([l, v, of]) => `<div><span>${l}</span><b>${g1(v)}<em> / ${of}g</em></b>${lpBar(v, of, l === "Protein" ? "good" : "")}</div>`).join("")}</div>
+      ${lpBar(tot.cal, t.cal)}</div>`
+    : `<div class="card lp-setup"><span class="lp-ic big">${icon("target", "i")}</span><div><b>Set your daily target</b><span>Answer a few questions and Life works out how many calories and how much protein fit your goal. You can also just type a number.</span></div><button type="button" class="btn primary" data-act="lpSetup">Set it up</button></div>`;
+  const meals = LP_MEALS.map(([k, l]) => { const list = es.filter(e => (e.meal || "snack") === k), sub = list.reduce((a, e) => a + e.cal * (Number(e.qty) || 1), 0);
+    return `<div class="lp-meal"><div class="lp-mhead"><h3>${l}</h3><span>${list.length ? `${kc(sub)} cal` : ""}</span><button type="button" class="btn small" data-act="lpAdd" data-id="${k}">+ Add</button></div>
+      ${list.length ? `<div class="nw-list">${list.map(lpEntryRow).join("")}</div>` : `<button type="button" class="lp-empty" data-act="lpAdd" data-id="${k}">Nothing logged for ${l.toLowerCase()}</button>`}</div>`; }).join("");
+  const w = d.water[lpDay] || 0;
+  return `${head}${sum}<div class="lp-cols lp-cols-food"><div>${meals}</div><div>
+    <h2 class="section-title">Water</h2>
+    <div class="card lp-water"><b>${w} <em>of ${t ? t.water : 8} cups</em></b><div class="lp-cups">${[...Array(Math.max(t ? t.water : 8, w))].map((_, i) => `<i class="${i < w ? "on" : ""}"></i>`).join("")}</div><div class="lp-mini"><button type="button" class="btn small" data-act="lpWater" data-id="-1" aria-label="One less cup">−</button><button type="button" class="btn small primary" data-act="lpWater" data-id="1">+ Cup</button></div></div>
+    <h2 class="section-title" style="margin-top:22px">Last 7 days</h2>${lpWeekChart(t)}
+    <h2 class="section-title" style="margin-top:22px">Weight</h2>${lpWeightCard()}
+    <h2 class="section-title" style="margin-top:22px">Your target</h2>
+    <div class="card lp-target">${t ? `<div class="d-facts"><div><span>Calories a day</span>${kc(t.cal)}${Number(d.me.calOverride) ? " (your number)" : ""}</div><div><span>Protein</span>${t.p}g</div><div><span>Carbs</span>${t.c}g</div><div><span>Fat</span>${t.f}g</div></div>` : `<p class="note" style="margin:0">No target yet.</p>`}
+      <div class="d-acts"><button type="button" class="btn small" data-act="lpSetup">${t ? "Change target" : "Set a target"}</button></div><p class="note small" style="margin:10px 0 0">An estimate to guide you, not medical advice. It never goes below ${d.me.sex === "m" ? "1,500" : "1,200"} calories.</p></div>
+    <h2 class="section-title" style="margin-top:22px">My foods</h2>
+    ${d.foods.length ? `<div class="nw-list">${d.foods.slice().sort((a, b) => a.name.localeCompare(b.name)).map(lpFoodRow).join("")}</div>` : `<p class="note">Foods you save show up first when you search. Save one from any logged item, or add one here.</p>`}
+    <div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpFoodNew">Add a food</button></div>
+  </div></div>`;
+}
+function lpEntryRow(e){ const q = Number(e.qty) || 1;
+  return `<details class="drow"><summary><div class="d-name"><b>${esc(e.name)}</b><span class="d-meta">${[q !== 1 ? `${q} × ${esc(e.serving || "serving")}` : esc(e.serving || ""), e.p ? `${g1(e.p * q)}g protein` : ""].filter(Boolean).join(" · ")}</span></div><div class="d-amt">${kc(e.cal * q)}<small>cal</small></div></summary>
+    <div class="d-body"><div class="d-facts"><div><span>Calories</span>${kc(e.cal * q)}</div><div><span>Protein</span>${g1((e.p || 0) * q)}g</div><div><span>Carbs</span>${g1((e.c || 0) * q)}g</div><div><span>Fat</span>${g1((e.f || 0) * q)}g</div></div>
+    <div class="d-acts"><button type="button" class="btn small primary" data-act="lpEntryEdit" data-id="${e.id}">Change</button><button type="button" class="btn small" data-act="lpEntryCopy" data-id="${e.id}">Log again today</button>${LP().foods.some(f => f.name.toLowerCase() === e.name.toLowerCase()) ? "" : `<button type="button" class="btn small ghost" data-act="lpEntrySave" data-id="${e.id}">Save to my foods</button>`}<button type="button" class="btn small ghost" data-act="lpEntryDel" data-id="${e.id}">Delete</button></div></div></details>`; }
+function lpFoodRow(f){
+  return `<details class="drow"><summary><div class="d-name"><b>${esc(f.name)}</b><span class="d-meta">${esc(f.serving || "1 serving")}${f.p ? ` · ${g1(f.p)}g protein` : ""}</span></div><div class="d-amt">${kc(f.cal)}<small>cal</small></div></summary>
+    <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(f.p)}g</div><div><span>Carbs</span>${g1(f.c)}g</div><div><span>Fat</span>${g1(f.f)}g</div><div><span>Serving</span>${esc(f.serving || "1 serving")}</div></div>
+    <div class="d-acts"><button type="button" class="btn small primary" data-act="lpPickFood" data-id="mine:${f.id}">Log it</button><button type="button" class="btn small" data-act="lpFoodEdit" data-id="${f.id}">Edit</button><button type="button" class="btn small ghost" data-act="lpFoodDel" data-id="${f.id}">Delete</button></div></div></details>`; }
+function lpWeekChart(t){
+  const days = [...Array(7)].map((_, i) => addDays(lpDay, i - 6)), vals = days.map(d => lpTotals(d).cal), top = Math.max(t ? t.cal * 1.2 : 0, ...vals, 1);
+  const logged = vals.filter(v => v > 0), avg = logged.length ? logged.reduce((a, b) => a + b, 0) / logged.length : 0;
+  return `<div class="card lp-week"><div class="lp-wbars">${t ? `<i class="lp-tline" style="bottom:${t.cal / top * 100}%" title="Target ${kc(t.cal)}"></i>` : ""}${days.map((d, i) => `<button type="button" class="${d === lpDay ? "on" : ""}" data-act="lpDayGo" data-id="${d}" aria-label="${longDate(d)}: ${kc(vals[i])} calories"><i class="${t && vals[i] > t.cal * 1.05 ? "over" : ""}" style="height:${vals[i] / top * 100}%"></i><span>${LP_DOW[parseISO(d).getDay()].slice(0, 1)}</span></button>`).join("")}</div>
+    <p class="note small" style="margin:10px 0 0">${logged.length ? `Average ${kc(avg)} cal on the ${logged.length} day${logged.length > 1 ? "s" : ""} you logged${t ? `, ${avg <= t.cal ? `${kc(t.cal - avg)} under` : `${kc(avg - t.cal)} over`} your target` : ""}.` : "Log a few days to see your week."}</p></div>`;
+}
+function lpWeightCard(){
+  const wl = lpWeights().filter(x => x.date >= addDays(todayISO(), -90)), last = wl[wl.length - 1], goal = Number(LP().me.goalWeight) || 0;
+  let svg = "";
+  if (wl.length > 1) { const lo = Math.min(...wl.map(x => x.lb), goal || 1e9) - 1, hi = Math.max(...wl.map(x => x.lb), goal || 0) + 1, t0 = parseISO(wl[0].date), span = Math.max(1, daysBetween(wl[0].date, last.date));
+    const X = d => 6 + daysBetween(wl[0].date, d) / span * 288, Y = v => 70 - (v - lo) / (hi - lo) * 62;
+    svg = `<svg class="lp-spark" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">${goal ? `<line x1="0" x2="300" y1="${Y(goal)}" y2="${Y(goal)}" class="goal"/>` : ""}<polyline points="${wl.map(x => `${X(x.date).toFixed(1)},${Y(x.lb).toFixed(1)}`).join(" ")}"/>${wl.map(x => `<circle cx="${X(x.date).toFixed(1)}" cy="${Y(x.lb).toFixed(1)}" r="2.6"/>`).join("")}</svg>`; void t0; }
+  return `<div class="card lp-weight"><div class="lp-wtop"><div><b>${last ? `${last.lb} lb` : "—"}</b><span>${last ? (wl.length > 1 ? lpChange(lpWeights()) : `on ${shortDate(last.date)}`) : "No weigh-ins yet"}${goal && last ? ` · ${Math.abs(Math.round((last.lb - goal) * 10) / 10)} lb to your goal of ${goal}` : ""}</span></div><button type="button" class="btn small primary" data-act="lpWeigh">Log weight</button></div>${svg}
+    ${wl.length ? `<div class="d-acts" style="margin-top:8px"><button type="button" class="btn small ghost" data-act="lpWeighList">All weigh-ins</button></div>` : ""}</div>`;
+}
+
+function lifeMealsView(){
+  const tabs = [["week", "This week"], ["recipes", "Recipes"], ["grocery", "Grocery list"]];
+  const seg = `<div class="seg act-tabs lp-seg" role="tablist" aria-label="Meals">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${lpMealTab === k}" class="${lpMealTab === k ? "on" : ""}" data-act="lpMealTab" data-id="${k}">${l}${k === "grocery" && LP().grocery.filter(g => !g.done).length ? ` <i class="navbadge">${LP().grocery.filter(g => !g.done).length}</i>` : ""}</button>`).join("")}</div>`;
+  return seg + (lpMealTab === "recipes" ? lpRecipesHTML() : lpMealTab === "grocery" ? lpGroceryHTML() : lpWeekHTML());
+}
+function lpWeekHTML(){
+  const days = lpWeekDays(lpWeek), td = todayISO(), d = LP();
+  const label = lpWeek === 0 ? "This week" : lpWeek === 1 ? "Next week" : lpWeek === -1 ? "Last week" : `Week of ${shortDate(days[0])}`;
+  return `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpWeekStep" data-id="-1" aria-label="Previous week">‹</button><b>${label}</b><button type="button" class="btn small" data-act="lpWeekStep" data-id="1" aria-label="Next week">›</button><span style="flex:1"></span>
+    ${d.recipes.some(r => r.fav) ? `<button type="button" class="btn small" data-act="lpFillWeek">Fill empty days from favorites</button>` : ""}<button type="button" class="btn small" data-act="lpWeekGrocery">Add to grocery list</button></div>
+  <div class="nw-list lp-list">${days.map(day => { const din = lpDinner(day), past = day < td;
+    return `<button type="button" class="lp-row lp-link ${day === td ? "lp-today" : ""} ${past ? "past" : ""}" data-act="lpDinnerPick" data-id="${day}"><span class="lp-day"><b>${LP_DOW[parseISO(day).getDay()]}</b><small>${parseISO(day).getDate()}</small></span><div class="lp-main"><b>${din ? esc(din.name) : `<span class="muted">Nothing planned</span>`}</b><span>${din && din.r ? [din.r.cal ? `${kc(din.r.cal)} cal a serving` : "", din.r.time ? esc(din.r.time) : ""].filter(Boolean).join(" · ") || "Recipe" : din ? "Typed in" : day === td ? "Tonight" : ""}</span></div><em>›</em></button>`; }).join("")}</div>
+  ${!d.recipes.length ? `<p class="note" style="margin-top:12px">Save a few recipes on the Recipes tab and you can plan the week from them, see calories per serving, and send ingredients to the grocery list in one tap.</p>` : ""}`;
+}
+function lpRecipesHTML(){
+  const rs = LP().recipes.slice().sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || a.name.localeCompare(b.name));
+  if (!rs.length) return `<div class="card lp-setup"><span class="lp-ic big">${icon("book", "i")}</span><div><b>Save your first recipe</b><span>Ingredients, steps and calories per serving. Star the ones you make often and they fill your week for you.</span></div><button type="button" class="btn primary" data-act="lpRecipeEdit">Add a recipe</button></div>`;
+  return `<div class="d-acts" style="margin:0 0 12px"><button type="button" class="btn small primary" data-act="lpRecipeEdit">Add a recipe</button></div><div class="nw-list">${rs.map(r => { const made = (r.made || []).slice().sort(), lastMade = made[made.length - 1];
+    return `<details class="drow"><summary><div class="d-name"><b>${r.fav ? `<span class="lp-star">★</span> ` : ""}${esc(r.name)}</b><span class="d-meta">${[r.servings ? `${r.servings} servings` : "", r.time ? esc(r.time) : "", lastMade ? `made ${shortDate(lastMade)}` : ""].filter(Boolean).join(" · ")}</span></div><div class="d-amt">${r.cal ? kc(r.cal) : "—"}<small>cal a serving</small></div></summary>
+      <div class="d-body"><div class="d-facts"><div><span>Protein</span>${g1(r.p)}g</div><div><span>Carbs</span>${g1(r.c)}g</div><div><span>Fat</span>${g1(r.f)}g</div><div><span>Last made</span>${lastMade ? shortDate(lastMade) : "Not yet"}</div></div>
+      ${r.ing ? `<div class="lp-rtext"><h4>Ingredients</h4><ul>${r.ing.split("\n").filter(s => s.trim()).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+      ${r.steps ? `<div class="lp-rtext"><h4>Steps</h4><ol>${r.steps.split("\n").filter(s => s.trim()).map(s => `<li>${esc(s.replace(/^\d+[.)]\s*/, ""))}</li>`).join("")}</ol></div>` : ""}
+      ${r.notes ? `<p class="d-notes">${esc(r.notes)}</p>` : ""}
+      <div class="d-acts"><button type="button" class="btn small primary" data-act="lpRecipeLog" data-id="${r.id}">Log a serving</button><button type="button" class="btn small" data-act="lpRecipeMade" data-id="${r.id}">We made it today</button>${r.ing ? `<button type="button" class="btn small" data-act="lpRecipeGrocery" data-id="${r.id}">Add to grocery list</button>` : ""}<button type="button" class="btn small" data-act="lpRecipeFav" data-id="${r.id}">${r.fav ? "Unstar" : "Star as favorite"}</button><button type="button" class="btn small" data-act="lpRecipeEdit" data-id="${r.id}">Edit</button><button type="button" class="btn small ghost" data-act="lpRecipeDel" data-id="${r.id}">Delete</button></div></div></details>`; }).join("")}</div>`;
+}
+function lpGroceryHTML(){
+  const g = LP().grocery, open = g.filter(x => !x.done), done = g.filter(x => x.done);
+  return `<div class="nw-list lp-list">${lpAddForm("grocery", "Add an item, like milk or 2 lb chicken")}
+    ${open.map(x => lpCheckRow(false, "lpGroc", x.id, `${esc(x.text)}${x.n > 1 ? ` <span class="muted">×${x.n}</span>` : ""}`, x.from ? `For ${esc(x.from)}` : "", `<button type="button" class="lp-x" data-act="lpGrocDel" data-id="${x.id}" aria-label="Remove">×</button>`)).join("")}
+    ${!open.length ? `<div class="lp-none">${g.length ? "Everything's in the cart." : "The list is empty. Add items here, or send a recipe's ingredients from Recipes or This week."}</div>` : ""}</div>
+  ${done.length ? `<h2 class="section-title" style="margin-top:22px">In the cart <span class="muted" style="font-weight:400">· ${done.length}</span></h2><div class="nw-list lp-list">${done.map(x => lpCheckRow(true, "lpGroc", x.id, esc(x.text), "")).join("")}</div><div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpGrocClear">Clear the cart</button></div>` : ""}`;
+}
+
+function lifeHabitsView(){
+  const d = LP(), td = todayISO(), days = [...Array(7)].map((_, i) => addDays(td, i - 6));
+  const habits = d.habits.length ? `<div class="nw-list lp-list">${d.habits.map(h => { const s = lpStreak(h);
+    return `<div class="lp-row lp-habit"><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}</span></div>
+      <div class="lp-dots">${days.map(day => { const due = lpDue(h, day), on = lpDid(h, day); return `<button type="button" class="${on ? "on" : ""} ${due ? "" : "off"} ${day === td ? "today" : ""}" data-act="lpHabitDay" data-id="${h.id}|${day}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${longDate(day)}"><small>${LP_DOW[parseISO(day).getDay()].slice(0, 1)}</small><i>${on ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : ""}</i></button>`; }).join("")}</div>
+      <button type="button" class="lp-x" data-act="lpHabitEdit" data-id="${h.id}" aria-label="Edit habit">⋯</button></div>`; }).join("")}</div>`
+    : `<div class="card lp-setup"><span class="lp-ic big">${icon("check", "i")}</span><div><b>Start a habit</b><span>Drink water, walk 20 minutes, take vitamins, read. Pick the days, tap to check off, and watch your streak grow.</span></div><button type="button" class="btn primary" data-act="lpHabitEdit">Add a habit</button></div>`;
+  const open = d.todos.filter(t => !t.done).sort((a, b) => String(a.date || "9999").localeCompare(String(b.date || "9999"))), doneT = d.todos.filter(t => t.done).sort((a, b) => String(b.doneAt).localeCompare(String(a.doneAt))).slice(0, 8);
+  const grp = [["Late", open.filter(t => t.date && t.date < td)], ["Today", open.filter(t => t.date === td)], ["Coming up", open.filter(t => t.date > td)], ["Someday", open.filter(t => !t.date)]].filter(x => x[1].length);
+  return `<div class="lp-cols"><div><h2 class="section-title">Habits ${d.habits.length ? `<button type="button" class="btn small" data-act="lpHabitEdit" style="float:right">Add a habit</button>` : ""}</h2>${habits}</div>
+  <div><h2 class="section-title">To-dos</h2><div class="nw-list lp-list">${lpAddForm("todo2", "Add a to-do", `<input type="date" name="d" aria-label="Due date (optional)">`)}
+    ${grp.map(([l, list]) => `<div class="lp-grp">${l}</div>${list.map(lpTodoRow).join("")}`).join("")}
+    ${!open.length ? `<div class="lp-none">No open to-dos.</div>` : ""}</div>
+    ${doneT.length ? `<h2 class="section-title" style="margin-top:22px">Done lately</h2><div class="nw-list lp-list">${doneT.map(lpTodoRow).join("")}</div>` : ""}</div></div>`;
+}
+Object.assign(views, {lifetoday: lifeTodayView, lifefood: lifeFoodView, lifemeals: lifeMealsView, lifehabits: lifeHabitsView});
+GROUPS.life = {title: "Life", tabs: [["lifetoday", "Today"], ["lifefood", "Food"], ["lifemeals", "Meals"], ["lifehabits", "Habits"]]};
+LP_VIEWS.forEach(v => GROUP_OF[v] = "life");
+
+// ---------- inputs on the page (to-do and grocery add boxes)
+function lpBind(){
+  $$("form[data-lpform]").forEach(f => f.onsubmit = e => { e.preventDefault(); const k = f.dataset.lpform, t = (f.elements.t.value || "").trim(); if (!t) return;
+    const d = LP();
+    if (k === "todo") d.todos.push({id: uid(), text: t, date: todayISO(), done: false});
+    if (k === "todo2") d.todos.push({id: uid(), text: t, date: f.elements.d && f.elements.d.value || "", done: false});
+    if (k === "grocery") lpGrocAdd([{text: t}]);
+    save(); const nf = document.querySelector(`form[data-lpform="${k}"] input[name=t]`); if (nf) nf.focus(); });
+}
+function lpGrocAdd(items){ const g = LP().grocery; let n = 0;
+  items.forEach(({text, from}) => { const t = text.trim(); if (!t) return; const same = g.find(x => !x.done && x.text.toLowerCase() === t.toLowerCase());
+    if (same) { same.n = (same.n || 1) + 1; if (from && !(same.from || "").includes(from)) same.from = same.from ? `${same.from}, ${from}` : from; } else g.push({id: uid(), text: t, from: from || "", done: false}); n++; });
+  return n; }
+
+// ---------- adding food: search your foods, recent items and the starter list, or type it in
+function lpSearch(q){
+  const d = LP(), s = q.trim().toLowerCase(), seen = new Set(), out = [];
+  const push = (key, x, tag) => { const k = x.name.toLowerCase(); if (seen.has(k)) return; if (s && !s.split(/\s+/).every(w => k.includes(w))) return; seen.add(k); out.push({key, x, tag}); };
+  d.foods.forEach(f => push("mine:" + f.id, f, "My food"));
+  d.recipes.forEach(r => r.cal && push("recipe:" + r.id, {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}, "Recipe"));
+  Object.keys(d.log).sort().reverse().slice(0, 30).forEach(day => d.log[day].forEach(e => push("entry:" + day + ":" + e.id, e, "Recent")));
+  LP_STARTER.forEach((f, i) => push("starter:" + i, f, ""));
+  return out.slice(0, s ? 40 : 14);
+}
+function lpFindKey(key){ const [k, a, b] = String(key).split(":"), d = LP();
+  if (k === "mine") return d.foods.find(f => f.id === a);
+  if (k === "starter") return LP_STARTER[Number(a)];
+  if (k === "recipe") { const r = lpRecipe(a); return r && {name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}; }
+  if (k === "entry") return (d.log[a] || []).find(e => e.id === b);
+  return null; }
+const lpResHTML = q => { const r = lpSearch(q); return r.length ? r.map(({key, x, tag}) => `<button type="button" class="lp-res" data-act="lpPickFood" data-id="${esc(key)}"><div><b>${esc(x.name)}</b><span>${esc(x.serving || "1 serving")}${x.p ? ` · ${g1(x.p)}g protein` : ""}${tag ? ` · ${tag}` : ""}</span></div><em>${kc(x.cal)} cal</em></button>`).join("") : `<p class="note" style="margin:8px 2px">No match. Use “Type it in” to add it yourself.</p>`; };
+let lpAddMeal = "snack";
+const lpMealGuess = () => { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack"; };
+const lpMealSel = cur => `<div class="field"><label>Meal</label><select name="meal">${LP_MEALS.map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
+const lpMacroFields = x => `<div class="row2"><div class="field"><label>Calories <span class="muted">(per serving)</span></label><input name="cal" inputmode="decimal" required value="${x.cal ?? ""}"></div><div class="field"><label>Serving</label><input name="serving" placeholder="e.g. 1 cup, 4 oz" value="${esc(x.serving || "")}"></div></div>
+  <div class="row3 lp-row3"><div class="field"><label>Protein (g)</label><input name="p" inputmode="decimal" value="${x.p ?? ""}"></div><div class="field"><label>Carbs (g)</label><input name="c" inputmode="decimal" value="${x.c ?? ""}"></div><div class="field"><label>Fat (g)</label><input name="f" inputmode="decimal" value="${x.f ?? ""}"></div></div>`;
+const lpReadMacros = fd => ({cal: Math.max(0, lpNum(fd.cal)), p: Math.max(0, lpNum(fd.p)), c: Math.max(0, lpNum(fd.c)), f: Math.max(0, lpNum(fd.f)), serving: (fd.serving || "").trim().slice(0, 40)});
+function lpLogModal(x, meal, entry){
+  const q = entry ? entry.qty || 1 : 1;
+  modal(entry ? `Change ${x.name}` : `Log ${x.name}`, `<p class="note" style="margin-top:0">${kc(x.cal)} cal a serving${x.serving ? ` (${esc(x.serving)})` : ""}${lpMacroLine(x) ? ` · ${lpMacroLine(x)}` : ""}</p>
+    <div class="row2"><div class="field"><label>Servings</label><input name="qty" inputmode="decimal" required value="${q}"></div>${lpMealSel(entry ? entry.meal : meal)}</div>
+    <div class="lp-qchips">${[0.5, 1, 1.5, 2].map(n => `<button type="button" class="btn small" data-lpq="${n}">${n === 0.5 ? "½" : n === 1.5 ? "1½" : n}</button>`).join("")}</div>
+    ${entry ? `<details class="lp-more"><summary>Edit the food itself</summary><div class="field" style="margin-top:10px"><label>Name</label><input name="name" value="${esc(x.name)}"></div>${lpMacroFields(x)}</details>` : ""}`, fd => {
+    const qty = Math.max(0.05, lpNum(fd.qty) || 1), d = LP();
+    if (entry) { entry.qty = qty; entry.meal = fd.meal; if (fd.name !== undefined) { entry.name = fd.name.trim() || entry.name; Object.assign(entry, lpReadMacros(fd)); } }
+    else (d.log[lpDay] = d.log[lpDay] || []).push({id: uid(), name: x.name, serving: x.serving || "", cal: x.cal, p: x.p || 0, c: x.c || 0, f: x.f || 0, qty, meal: fd.meal});
+    save(); if (!entry) toast(`Logged ${x.name}`); }, entry ? "Save" : "Log it");
+  $$("#mbody [data-lpq]").forEach(b => b.onclick = () => { $("#mform").elements.qty.value = b.dataset.lpq; });
+}
+function lpFoodModal(f, logAfter){
+  const x = f || {name: "", serving: "", cal: "", p: "", c: "", f: ""};
+  modal(f ? "Edit food" : logAfter ? "Type it in" : "Add a food", `<div class="field"><label>Name</label><input name="name" required maxlength="80" placeholder="e.g. Mom's chili, Quest bar" value="${esc(x.name)}"></div>${lpMacroFields(x)}
+    ${logAfter ? `${lpMealSel(lpAddMeal)}<label class="check"><input type="checkbox" name="keep" checked> Save to my foods for next time</label>` : ""}`, fd => {
+    const m = lpReadMacros(fd), name = fd.name.trim().slice(0, 80), d = LP(); if (!name) return false;
+    if (f) Object.assign(f, m, {name});
+    else if (!logAfter || fd.keep) d.foods.push({id: uid(), name, ...m});
+    if (logAfter) (d.log[lpDay] = d.log[lpDay] || []).push({id: uid(), name, ...m, qty: 1, meal: fd.meal});
+    save(); if (logAfter) toast(`Logged ${name}`); }, logAfter ? "Log it" : "Save");
+}
+function lpSetupModal(){
+  const m = LP().me, t = lpTargets(), ft = m.heightIn ? Math.floor(m.heightIn / 12) : "", inch = m.heightIn ? Math.round(m.heightIn % 12) : "";
+  modal("Your daily target", `<p class="note" style="margin-top:0">Used only to work out your target. It stays on this device.</p>
+    <div class="row2"><div class="field"><label>Body</label><select name="sex"><option value="">Choose</option><option value="f" ${m.sex === "f" ? "selected" : ""}>Female</option><option value="m" ${m.sex === "m" ? "selected" : ""}>Male</option></select></div><div class="field"><label>Age</label><input name="age" inputmode="numeric" value="${m.age || ""}"></div></div>
+    <div class="row3 lp-row3"><div class="field"><label>Height (ft)</label><input name="ft" inputmode="numeric" value="${ft}"></div><div class="field"><label>(in)</label><input name="in" inputmode="numeric" value="${inch}"></div><div class="field"><label>Weight (lb)</label><input name="weight" inputmode="decimal" value="${lpLastWeight() || m.weight || ""}"></div></div>
+    <div class="field"><label>How active is a normal day?</label><select name="act">${LP_ACT.map(([v, l]) => `<option value="${v}" ${String(m.act || "1.375") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="row2"><div class="field"><label>Goal</label><select name="goal">${LP_GOAL.map(([v, l]) => `<option value="${v}" ${(m.goal || "keep") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div><div class="field"><label>Goal weight <span class="muted">(optional)</span></label><input name="goalWeight" inputmode="decimal" value="${m.goalWeight || ""}"></div></div>
+    <details class="lp-more" ${m.calOverride || m.protein || m.water ? "open" : ""}><summary>Use my own numbers</summary><div class="row3 lp-row3" style="margin-top:10px"><div class="field"><label>Calories a day</label><input name="calOverride" inputmode="numeric" placeholder="${t && t.auto ? t.auto : "auto"}" value="${m.calOverride || ""}"></div><div class="field"><label>Protein (g)</label><input name="protein" inputmode="numeric" placeholder="auto" value="${m.protein || ""}"></div><div class="field"><label>Water (cups)</label><input name="water" inputmode="numeric" placeholder="8" value="${m.water || ""}"></div></div></details>`, fd => {
+    const me = LP().me; me.sex = fd.sex === "m" || fd.sex === "f" ? fd.sex : ""; me.age = Math.round(lpNum(fd.age)) || ""; const h = lpNum(fd.ft) * 12 + lpNum(fd.in); me.heightIn = h > 36 && h < 100 ? h : "";
+    me.act = LP_ACT.some(a => a[0] === fd.act) ? fd.act : "1.375"; me.goal = LP_GOAL.some(g => g[0] === fd.goal) ? fd.goal : "keep"; me.goalWeight = lpNum(fd.goalWeight) || "";
+    me.calOverride = Math.round(lpNum(fd.calOverride)) || ""; me.protein = Math.round(lpNum(fd.protein)) || ""; me.water = Math.min(30, Math.round(lpNum(fd.water))) || "";
+    const w = lpNum(fd.weight); if (w > 50 && w < 1000 && w !== lpLastWeight()) { me.weight = w; lpSetWeight(todayISO(), w); }
+    save(); const t2 = lpTargets(); toast(t2 ? `Target set: ${kc(t2.cal)} calories a day` : "Saved. Add your body, age, height and weight to get a target."); });
+}
+function lpSetWeight(day, lb){ const d = LP(); d.weights = d.weights.filter(x => x.date !== day); if (lb) d.weights.push({date: day, lb: Math.round(lb * 10) / 10}); }
+function lpRecipeModal(r){
+  const x = r || {name: "", servings: 4, time: "", cal: "", p: "", c: "", f: "", ing: "", steps: "", notes: ""};
+  modal(r ? "Edit recipe" : "Add a recipe", `<div class="field"><label>Name</label><input name="name" required maxlength="80" value="${esc(x.name)}" placeholder="e.g. Taco Tuesday"></div>
+    <div class="row2"><div class="field"><label>Servings</label><input name="servings" inputmode="numeric" value="${x.servings || ""}"></div><div class="field"><label>Time</label><input name="time" maxlength="30" placeholder="e.g. 30 min" value="${esc(x.time || "")}"></div></div>
+    <div class="row2"><div class="field"><label>Calories a serving</label><input name="cal" inputmode="decimal" value="${x.cal || ""}"></div><div class="field"><label>Protein a serving (g)</label><input name="p" inputmode="decimal" value="${x.p || ""}"></div></div>
+    <div class="row2"><div class="field"><label>Carbs a serving (g)</label><input name="c" inputmode="decimal" value="${x.c || ""}"></div><div class="field"><label>Fat a serving (g)</label><input name="f" inputmode="decimal" value="${x.f || ""}"></div></div>
+    <div class="field"><label>Ingredients <span class="muted">(one per line)</span></label><textarea name="ing" rows="5" placeholder="1 lb ground turkey&#10;8 taco shells">${esc(x.ing || "")}</textarea></div>
+    <div class="field"><label>Steps <span class="muted">(one per line)</span></label><textarea name="steps" rows="4">${esc(x.steps || "")}</textarea></div>
+    <div class="field"><label>Notes</label><input name="notes" maxlength="300" value="${esc(x.notes || "")}"></div>`, fd => {
+    const name = fd.name.trim().slice(0, 80); if (!name) return false;
+    const v = {name, servings: Math.round(lpNum(fd.servings)) || "", time: fd.time.trim(), cal: Math.round(lpNum(fd.cal)), p: lpNum(fd.p), c: lpNum(fd.c), f: lpNum(fd.f), ing: fd.ing.slice(0, 4000), steps: fd.steps.slice(0, 6000), notes: fd.notes.trim()};
+    if (r) Object.assign(r, v); else LP().recipes.push({id: uid(), fav: false, made: [], ...v}); save(); });
+}
+function lpHabitModal(h){
+  const x = h || {name: "", days: []}, all = !x.days || !x.days.length;
+  modal(h ? "Edit habit" : "Add a habit", `<div class="field"><label>Habit</label><input name="name" required maxlength="60" placeholder="e.g. Walk 20 minutes" value="${esc(x.name)}"></div>
+    <div class="field"><label>Which days?</label><div class="lp-dows">${[1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" name="d${i}" ${all || x.days.includes(i) ? "checked" : ""}><span>${LP_DOW[i]}</span></label>`).join("")}</div></div>`, fd => {
+    const name = fd.name.trim().slice(0, 60); if (!name) return false; let days = [0, 1, 2, 3, 4, 5, 6].filter(i => fd["d" + i]); if (!days.length || days.length === 7) days = [];
+    if (h) Object.assign(h, {name, days}); else LP().habits.push({id: uid(), name, days, created: todayISO()}); save(); });
+  if (h) $("#mbody").insertAdjacentHTML("beforeend", `<button type="button" class="btn small ghost" data-act="lpHabitDel" data-id="${h.id}" style="margin-top:4px">Delete this habit</button>`);
+}
+function lpDinnerModal(day){
+  const d = LP(), w = d.week[day] || {}, rs = d.recipes.slice().sort((a, b) => a.name.localeCompare(b.name));
+  modal(`Dinner, ${longDate(day)}`, `${rs.length ? `<div class="field"><label>From your recipes</label><select name="rid"><option value="">None</option>${rs.map(r => `<option value="${r.id}" ${w.recipeId === r.id ? "selected" : ""}>${r.fav ? "★ " : ""}${esc(r.name)}</option>`).join("")}</select></div>` : ""}
+    <div class="field"><label>${rs.length ? "Or type it" : "What's for dinner?"}</label><input name="text" maxlength="60" placeholder="e.g. Leftovers, Eat out" value="${esc(w.recipeId ? "" : w.text || "")}"></div>
+    ${rs.length ? "" : `<p class="note small">Save recipes on the Recipes tab to pick them here with calories.</p>`}
+    ${w.recipeId && lpRecipe(w.recipeId) && lpRecipe(w.recipeId).cal ? `<label class="check"><input type="checkbox" name="log"> Log a serving to that day's dinner</label>` : ""}`, fd => {
+    const rid = fd.rid && lpRecipe(fd.rid) ? fd.rid : "", text = (fd.text || "").trim();
+    if (!rid && !text) delete d.week[day]; else d.week[day] = rid ? {recipeId: rid} : {text};
+    if (fd.log && rid) { const r = lpRecipe(rid); (d.log[day] = d.log[day] || []).push({id: uid(), name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f, qty: 1, meal: "dinner"}); }
+    save(); });
+}
+
+Object.assign(actions, {
+  lpWater(n){ const d = LP(), day = view === "lifefood" ? lpDay : todayISO(); d.water[day] = Math.max(0, Math.min(40, (d.water[day] || 0) + Number(n))); save(); },
+  lpHabit(id){ const d = LP(), td = todayISO(), l = d.done[td] = d.done[td] || []; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); save(); },
+  lpHabitDay(key){ const [id, day] = String(key).split("|"); if (day > todayISO()) return; const d = LP(), l = d.done[day] = d.done[day] || []; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); save(); },
+  lpHabitEdit(id){ lpHabitModal(id ? LP().habits.find(h => h.id === id) : null); },
+  async lpHabitDel(id){ $("#modal").close(); const d = LP(), h = d.habits.find(x => x.id === id); if (!h || !await ask(`Delete the habit "${h.name}" and its history?`)) return; d.habits = d.habits.filter(x => x.id !== id); Object.values(d.done).forEach(l => { const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); }); save(); },
+  lpTodo(id){ const t = LP().todos.find(x => x.id === id); if (!t) return; t.done = !t.done; t.doneAt = t.done ? todayISO() : ""; save(); },
+  lpTodoDel(id){ const d = LP(), i = d.todos.findIndex(x => x.id === id); if (i < 0) return; const [t] = d.todos.splice(i, 1); save(); toast("To-do deleted", () => { d.todos.splice(i, 0, t); save(); }); },
+  lpDayStep(n){ n = Number(n); lpDay = n ? addDays(lpDay, n) : todayISO(); render(); },
+  lpDayGo(d){ if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { lpDay = d; render(); } },
+  lpSetup(){ lpSetupModal(); },
+  lpAdd(meal){ lpAddMeal = LP_MEALS.some(m => m[0] === meal) ? meal : lpMealGuess();
+    modal(`Add to ${(LP_MEALS.find(m => m[0] === lpAddMeal) || [])[1].toLowerCase()}`, `<div class="field"><input id="lpQ" placeholder="Search foods, like eggs or chicken" autocomplete="off" aria-label="Search foods"></div><div id="lpRes" class="lp-results">${lpResHTML("")}</div>
+      <button type="button" class="btn small" data-act="lpTypeIn" style="margin-top:10px">Type it in</button>`, () => {}, "Done", null);
+    const q = $("#lpQ"); if (q) q.oninput = () => { $("#lpRes").innerHTML = lpResHTML(q.value); }; },
+  lpPickFood(key){ const x = lpFindKey(key); if (!x) return; lpLogModal(x, view === "lifefood" && $("#modal").open ? lpAddMeal : lpMealGuess()); },
+  lpTypeIn(){ lpFoodModal(null, true); },
+  lpFoodNew(){ lpFoodModal(null, false); },
+  lpFoodEdit(id){ const f = LP().foods.find(x => x.id === id); if (f) lpFoodModal(f, false); },
+  async lpFoodDel(id){ const d = LP(), f = d.foods.find(x => x.id === id); if (f && await ask(`Remove "${f.name}" from my foods? Days you logged it stay as they are.`)) { d.foods = d.foods.filter(x => x.id !== id); save(); } },
+  lpEntryEdit(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (e) lpLogModal(e, e.meal, e); },
+  lpEntryCopy(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; const d = LP(), td = todayISO(); (d.log[td] = d.log[td] || []).push({...e, id: uid()}); save(); toast(`Logged ${e.name} for today`); },
+  lpEntrySave(id){ const e = lpEntries(lpDay).find(x => x.id === id); if (!e) return; LP().foods.push({id: uid(), name: e.name, serving: e.serving || "", cal: e.cal, p: e.p || 0, c: e.c || 0, f: e.f || 0}); save(); toast(`${e.name} saved to my foods`); },
+  lpEntryDel(id){ const d = LP(), l = d.log[lpDay] || [], i = l.findIndex(x => x.id === id); if (i < 0) return; const [e] = l.splice(i, 1); save(); toast(`Removed ${e.name}`, () => { l.splice(i, 0, e); save(); }); },
+  lpWeigh(){ const last = lpLastWeight(), today = lpWeights().find(x => x.date === todayISO());
+    modal("Log weight", `<div class="row2"><div class="field"><label>Weight (lb)</label><input name="lb" inputmode="decimal" required value="${today ? today.lb : last || ""}"></div><div class="field"><label>Date</label><input type="date" name="date" value="${todayISO()}" max="${todayISO()}"></div></div><p class="note small" style="margin:0">One weigh-in a day. Logging the same day again replaces it.</p>`, fd => {
+      const lb = lpNum(fd.lb); if (!(lb > 50 && lb < 1000)) { alertField("lb", "Enter your weight in pounds"); return false; } lpSetWeight(/^\d{4}-\d{2}-\d{2}$/.test(fd.date) ? fd.date : todayISO(), lb); save(); toast("Weight saved"); }); },
+  lpWeighList(){ const wl = lpWeights().reverse();
+    modal("All weigh-ins", `<div class="nw-list lp-list">${wl.map(x => `<div class="lp-row"><div class="lp-main"><b>${x.lb} lb</b><span>${longDate(x.date)}</span></div><button type="button" class="lp-x" data-act="lpWeighDel" data-id="${x.date}" aria-label="Delete">×</button></div>`).join("")}</div>`, () => {}, "Done", null); },
+  lpWeighDel(day){ lpSetWeight(day, 0); save(); actions.lpWeighList(); },
+  lpMealTab(k){ lpMealTab = ["week", "recipes", "grocery"].includes(k) ? k : "week"; render(); },
+  lpWeekStep(n){ lpWeek += Number(n); render(); },
+  lpDinnerPick(day){ if (/^\d{4}-\d{2}-\d{2}$/.test(day)) lpDinnerModal(day); },
+  lpFillWeek(){ const d = LP(), days = lpWeekDays(lpWeek).filter(x => x >= todayISO() && !d.week[x]);
+    const favs = d.recipes.filter(r => r.fav).sort((a, b) => String((a.made || []).slice(-1)[0] || "").localeCompare(String((b.made || []).slice(-1)[0] || "")));
+    if (!favs.length) return; if (!days.length) { toast("No empty days left this week"); return; }
+    days.forEach((x, i) => d.week[x] = {recipeId: favs[i % favs.length].id}); save(); toast(`Filled ${days.length} day${days.length > 1 ? "s" : ""} from your favorites`); },
+  lpWeekGrocery(){ const items = []; lpWeekDays(lpWeek).filter(x => x >= todayISO()).forEach(x => { const din = lpDinner(x); if (din && din.r && din.r.ing) din.r.ing.split("\n").forEach(s => s.trim() && items.push({text: s, from: din.r.name})); });
+    if (!items.length) { toast("No recipe ingredients planned for the rest of this week"); return; } const n = lpGrocAdd(items); save(); toast(`Added ${n} item${n > 1 ? "s" : ""} to the grocery list`); },
+  lpRecipeEdit(id){ lpRecipeModal(id ? lpRecipe(id) : null); },
+  async lpRecipeDel(id){ const d = LP(), r = lpRecipe(id); if (!r || !await ask(`Delete the recipe "${r.name}"?`)) return; d.recipes = d.recipes.filter(x => x.id !== id); Object.keys(d.week).forEach(k => { if (d.week[k].recipeId === id) d.week[k] = {text: r.name}; }); save(); },
+  lpRecipeFav(id){ const r = lpRecipe(id); if (r) { r.fav = !r.fav; save(); } },
+  lpRecipeMade(id){ const r = lpRecipe(id); if (!r) return; r.made = (r.made || []).filter(x => x !== todayISO()).concat(todayISO()); save(); toast(`Marked ${r.name} as made today`); },
+  lpRecipeLog(id){ const r = lpRecipe(id); if (r) lpLogModal({name: r.name, serving: "1 serving", cal: r.cal, p: r.p, c: r.c, f: r.f}, lpMealGuess()); },
+  lpRecipeGrocery(id){ const r = lpRecipe(id); if (!r || !r.ing) return; const n = lpGrocAdd(r.ing.split("\n").map(s => ({text: s, from: r.name}))); save(); toast(`Added ${n} item${n > 1 ? "s" : ""} to the grocery list`); },
+  lpGroc(id){ const x = LP().grocery.find(g => g.id === id); if (x) { x.done = !x.done; save(); } },
+  lpGrocDel(id){ const d = LP(); d.grocery = d.grocery.filter(g => g.id !== id); save(); },
+  lpGrocClear(){ const d = LP(), was = d.grocery.slice(); d.grocery = d.grocery.filter(g => !g.done); save(); toast("Cart cleared", () => { d.grocery = was; save(); }); },
+  lpToggleOff(){ const R = ROOT(); R.lifeOff = !R.lifeOff; if (R.lifeOff && isLife(view)) view = "dashboard"; save(); toast(R.lifeOff ? "Life is hidden. Turn it back on here anytime." : "Life is back in the sidebar"); }
+});
+Object.assign(TITLES, {lifetoday: "Today", lifefood: "Food", lifemeals: "Meals", lifehabits: "Habits"});
+// Sample data, so the Life pages have something in them when you explore with Preview sample data
+function lpDemo(){
+  const td = todayISO(), r1 = uid(), r2 = uid(), r3 = uid(), h1 = uid(), h2 = uid(), h3 = uid(), log = {}, water = {}, done = {}, weights = [];
+  const S0 = n => LP_STARTER.find(f => f.name.startsWith(n));
+  const e = (n, meal, qty = 1) => { const f = S0(n); return {id: uid(), name: f.name, serving: f.serving, cal: f.cal, p: f.p, c: f.c, f: f.f, qty, meal}; };
+  for (let i = 6; i >= 0; i--) { const d = addDays(td, -i);
+    log[d] = [e("Oatmeal", "breakfast"), e("Banana", "breakfast"), e("Latte", "breakfast"), e("Turkey sandwich", "lunch"), e("Chips", "lunch"), e("Apple", "lunch")];
+    if (i) log[d].push(i % 3 ? e("Chicken breast", "dinner", 1.5) : e("Pizza", "dinner", 2), e("Rice, white", "dinner"), e("Greek yogurt", "snack"), e("Protein bar", "snack"));
+    if (i === 2) log[d].push(e("Ice cream", "snack", 2));
+    water[d] = i ? 5 + (i % 4) : 3; done[d] = i ? [h1, ...(i % 2 ? [h2] : []), ...(i < 5 ? [h3] : [])] : [h1];
+    if (i % 2 === 0) weights.push({date: d, lb: Math.round((186 - (6 - i) * 0.3 + (i === 2 ? 0.6 : 0)) * 10) / 10}); }
+  for (let i = 30; i > 7; i -= 4) weights.push({date: addDays(td, -i), lb: Math.round((186 + i * 0.12) * 10) / 10});
+  const week = {}; lpWeekDays(0).forEach((d, i) => { if (i < 5) week[d] = {recipeId: [r1, r2, r3][i % 3]}; });
+  return {me: {sex: "m", age: 36, heightIn: 70, act: "1.375", goal: "lose05", goalWeight: 175}, log, water, weights, done, week,
+    foods: [{id: uid(), name: "Quest bar, cookie dough", serving: "1 bar", cal: 190, p: 21, c: 22, f: 8}],
+    recipes: [{id: r1, name: "Taco Tuesday", servings: 4, time: "25 min", cal: 520, p: 32, c: 44, f: 24, fav: true, made: [addDays(td, -7)], ing: "1 lb ground turkey\n1 packet taco seasoning\n8 taco shells\n1 cup shredded cheese\nLettuce\nSalsa", steps: "Brown the turkey.\nAdd seasoning and 2/3 cup water, simmer 5 minutes.\nFill shells and top."},
+      {id: r2, name: "Sheet pan chicken and veggies", servings: 4, time: "40 min", cal: 430, p: 38, c: 30, f: 16, fav: true, made: [addDays(td, -3)], ing: "1.5 lb chicken breast\n2 cups broccoli\n2 sweet potatoes\n2 tbsp olive oil", steps: "Heat oven to 425°F.\nChop everything, toss with oil and salt.\nRoast 25 to 30 minutes."},
+      {id: r3, name: "Spaghetti and meat sauce", servings: 6, time: "35 min", cal: 610, p: 30, c: 72, f: 20, fav: false, made: [], ing: "1 lb spaghetti\n1 lb ground beef\n1 jar marinara\nParmesan", steps: ""}],
+    grocery: [{id: uid(), text: "Milk", from: "", done: false}, {id: uid(), text: "Bananas", from: "", done: false}, {id: uid(), text: "Eggs", from: "", done: true}],
+    habits: [{id: h1, name: "Take vitamins", days: [], created: addDays(td, -20)}, {id: h2, name: "Walk 20 minutes", days: [], created: addDays(td, -20)}, {id: h3, name: "No soda", days: [1, 2, 3, 4, 5], created: addDays(td, -20)}],
+    todos: [{id: uid(), text: "Meal prep lunches", date: td, done: false}, {id: uid(), text: "Buy a water bottle", date: "", done: false}, {id: uid(), text: "Book a checkup", date: addDays(td, 3), done: false}]};
+}
+{ const _demo = demoData; demoData = function(){ const d = _demo(); try { d.lp = lpDemo(); } catch(e) {} return d; }; }
+// ================= END LIFE =================
 // ================= ABOUT & PATCH NOTES =================
 // Linked from the footer at the bottom of every page. ABOUT_ME is the maker's own words (lead, paragraphs, promise, signature): with no lead, that section is left out.
 // The maker's illustrated portrait (transparent WebP), shown beside the About intro
