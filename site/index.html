@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8AuuhYx8cgTuol/s5lvF1NWUjf9SUdXj4ROcd3Bvf4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="080589314a74">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TxWzJX1BiaRsgTUhG9KqjkPV5gPsvXPwvtTEKaHCLgE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="a38b23e9c386">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2480,6 +2480,28 @@ dialog#modal[open] #mbody{border-top:1px solid transparent}
   .home-hero .hh-side{padding-left:0;border-left:0;border-top:1px solid rgba(242,250,246,.16);margin-top:22px;padding-top:20px}
   .hh-side .hs-big{font-size:28px}
 }
+/* ================= LIFE LABS (test, Dec 8, 2026): ideas you switch on; they reuse Life's and Home's pieces ================= */
+.lpl-tag{font-size:11px;padding:2px 8px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.lpl-tag::before{display:none}
+.lpl-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-height:30px} .lpl-h > b{font-size:15px;font-weight:650}
+.lpl-hr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lpl-strip{margin:0 0 14px} .lpl-chips{margin:0 !important} .lpl-chip-main{border-color:var(--accent) !important}
+.lpl-banner .pill{margin-right:4px}
+.lpl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lpl-facts > div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.lpl-facts span{font-size:12.5px;color:var(--muted);font-weight:600} .lpl-facts b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums} .lpl-facts em{font-style:normal;font-size:12px;color:var(--muted)}
+.lpl-amt{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap} .lpl-amt small{font-weight:500;color:var(--muted);font-size:12px}
+.lpl-ul{margin:0 0 12px;padding-left:20px} .lpl-ul li{margin:3px 0}
+.lpl-pick{margin-top:6px;max-width:100%;font-size:12.5px;padding:4px 8px}
+.lpl-ing .lp-main{min-width:0}
+.lpl-fbar{height:10px} .lpl-fbar i{background:var(--good)} .lpl-fbar i.lpl-fgo{background:var(--accent)}
+.lpl-wk{display:flex;gap:4px} .lpl-wk i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)} .lpl-wk i.on{background:var(--good);border-color:var(--good)}
+.lpl-have{white-space:nowrap}
+.lpl-notes .field{margin-bottom:10px}
+.labs-body .home-hero{grid-template-columns:minmax(0,1fr)}
+.labs-body .home-hero .hh-side{padding-left:0;border-left:0;border-top:1px solid rgba(242,250,246,.16);margin-top:22px;padding-top:20px}
+#lplPasteIn{width:100%;box-sizing:border-box;font:inherit;min-height:160px}
+@media (max-width:860px){ .lpl-h{flex-wrap:wrap} .lpl-have{padding:4px 8px;font-size:12px} }
 /* ================= LIFE (test, Dec 8, 2026): same panels, rows and buttons as the money pages ================= */
 .lp-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 !important;overflow:hidden;margin-bottom:22px}
 .lp-stat{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:22px 24px;min-width:0;cursor:default}
@@ -3930,7 +3952,7 @@ function render(){
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
-  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay", "lifetoday", "lifefood", "lifemeals", "lifehabits"].includes(view) ? "none" : "";
+  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay", "lifetoday", "lifefood", "lifemeals", "lifehabits", "lifelabs"].includes(view) ? "none" : "";
   $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === groupOf(view) || groupOf(b.dataset.view) === groupOf(view) || (view === "import" && b.dataset.view === (imp && imp.target !== "main" ? "history" : "transactions"))));
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
@@ -10431,6 +10453,410 @@ function lpDemo(){
 }
 { const _demo = demoData; demoData = function(){ const d = _demo(); try { d.lp = lpDemo(); } catch(e) {} return d; }; }
 // ================= END LIFE =================
+// ================= LIFE LABS (test, Dec 8, 2026): new Life ideas you switch on one at a time =================
+// Works like Rampart's Labs. Each idea has a switch; when it's on, it also shows up on the Life page it belongs to
+// (marked "Labs") and has its own page here. Everything lives in S.lp.labs, so each person has their own.
+// Turning an idea off only hides it. Nothing you entered is deleted.
+// "scan" and "household" belong to the food data thread: they count as on unless switched off (see lpLab).
+const LPL_FEATURES = [
+  ["quick", "Faster logging", "Copy yesterday's meals in one tap, and save meals you eat often to log them all at once."],
+  ["adapt", "A target that learns", "Compares what you logged with how your weight moved, and suggests a better daily target."],
+  ["fast", "Fasting timer", "Start and stop a fast, see how long you've gone, and keep a short history."],
+  ["scan", "Barcode scanning", "Scan a package with your camera to look it up in Open Food Facts. Only the barcode number is sent."],
+  ["money", "Food and money", "Grocery and eating-out spending from your budget next to your meals, plus what each recipe costs a serving."],
+  ["rcal", "Recipes count their calories", "Matches a recipe's ingredients to USDA foods so calories and protein a serving fill in. Scale it to any size."],
+  ["paste", "Paste a recipe", "Paste a recipe's text from anywhere and Life sorts it into a name, servings, ingredients and steps."],
+  ["aisle", "Grocery aisles and pantry", "Sorts the grocery list by store section, and skips what's already in your pantry when you add a recipe."],
+  ["household", "Household sharing", "Share the grocery list, recipes and dinner plan with a partner. Your money and food log stay private."],
+  ["kind", "Kinder habits", "Take a rest day without breaking a streak, and set habits like \"3 times a week\" instead of every day."],
+  ["week", "Weekly check-in", "One page for the past week: calories, weight, habits and food spending, plus next week's dinners."],
+];
+const LPL_GROUPS = [["Food log", ["quick", "adapt", "fast", "scan"]], ["Meals and groceries", ["money", "rcal", "paste", "aisle", "household"]], ["Habits and review", ["kind", "week"]]];
+const LPL_DEFAULT_ON = ["scan", "household"];
+function LPL(){ const d = LP(), L = d.labs = d.labs && typeof d.labs === "object" ? d.labs : {};
+  L.on = L.on && typeof L.on === "object" ? L.on : {}; for (const k of ["saved", "pantry", "fasts"]) if (!Array.isArray(L[k])) L[k] = [];
+  L.skip = L.skip && typeof L.skip === "object" ? L.skip : {}; L.notes = L.notes && typeof L.notes === "object" ? L.notes : {}; L.pick = L.pick && typeof L.pick === "object" ? L.pick : {}; return L; }
+const lplOn = k => { const v = LPL().on[k]; return LPL_DEFAULT_ON.includes(k) ? v !== false : v === true; };
+let lplTab = "", lplRcal = "", lplScale = 0, lplPaste = "";
+const lplTag = `<span class="pill lpl-tag">Labs</span>`;
+const lplHead = (title, right = "") => `<div class="lpl-h"><b>${title}</b>${lplTag}${right ? `<span class="lpl-hr">${right}</span>` : ""}</div>`;
+const lplSum = a => a.reduce((x, y) => x + y, 0);
+const lplCal = es => lplSum(es.map(e => e.cal * (Number(e.qty) || 1)));
+const lplHrs = ms => { const m = Math.max(0, Math.round(ms / 60000)); return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`; };
+const lplWeekStart = d => addDays(d, -((parseISO(d).getDay() + 6) % 7));
+
+// ---------- 1. Faster logging
+function lplCopy(from, to, meal){ const d = LP(), src = (d.log[from] || []).filter(e => !meal || (e.meal || "snack") === meal); if (!src.length) return [];
+  const l = d.log[to] = d.log[to] || [], add = src.map(e => ({...e, id: uid()})); l.push(...add); return add; }
+function lplUndoAdd(day, add){ return () => { const l = LP().log[day] || []; add.forEach(e => { const i = l.indexOf(e); if (i >= 0) l.splice(i, 1); }); save(); }; }
+function lplQuickStrip(){
+  const L = LPL(), y = addDays(lpDay, -1), yl = lpEntries(y), yLabel = lpDay === todayISO() ? "yesterday" : shortDate(y);
+  const meals = LP_MEALS.filter(([k]) => yl.some(e => (e.meal || "snack") === k));
+  const chips = (yl.length ? [`<button type="button" class="qfav-chip lpl-chip-main" data-act="lplCopyDay" data-id="">Copy all of ${yLabel} <b>${kc(lplCal(yl))}</b></button>`] : [])
+    .concat(meals.map(([k, l]) => { const es = yl.filter(e => (e.meal || "snack") === k); return `<button type="button" class="qfav-chip" data-act="lplCopyDay" data-id="${k}">${yLabel === "yesterday" ? "Yesterday's" : `${yLabel}`} ${l.toLowerCase()} <b>${kc(lplCal(es))}</b></button>`; }))
+    .concat(L.saved.map(s => `<button type="button" class="qfav-chip" data-act="lplSavedLog" data-id="${s.id}" title="Log ${esc(s.name)}">★ ${esc(s.name)} <b>${kc(lplCal(s.items))}</b></button>`));
+  return `<div class="card lpl-strip">${lplHead("Faster logging", `<button type="button" class="btn small" data-act="lplSaveMeal">Save a meal</button>`)}
+    ${chips.length ? `<div class="qfav lpl-chips">${chips.join("")}</div>` : `<p class="note small" style="margin:0">Log a day of food, and tomorrow you can copy it here in one tap.</p>`}</div>`;
+}
+function lplQuickView(){
+  const L = LPL(), td = lpEntries(todayISO());
+  return `<div class="card">${lplHead("How it works")}<p class="note" style="margin:0">On Food, a strip under the quick add box copies yesterday's meals (all of them, or one meal) into the day you're on. <b>Save a meal</b> keeps a group of foods, like your usual breakfast, as one button.</p>
+    <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small primary" data-act="lplSaveMeal">Save a meal from ${lpDay === todayISO() ? "today" : lpDayLabel(lpDay)}</button><button type="button" class="btn small" data-act="go" data-id="lifefood">Open Food</button></div></div>
+    <div class="card" style="margin-top:14px"><h2>Saved meals <span class="muted small-h">${L.saved.length || ""}</span></h2>
+    ${L.saved.length ? `<div class="nw-list">${L.saved.map(s => `<details class="drow"><summary><div class="d-name"><b>${esc(s.name)}</b><span class="d-meta">${s.items.length} item${s.items.length > 1 ? "s" : ""} · ${(LP_MEALS.find(m => m[0] === s.meal) || ["", "Any meal"])[1]}</span></div><div class="d-amt">${kc(lplCal(s.items))}<small>cal</small></div></summary>
+      <div class="d-body"><ul class="lpl-ul">${s.items.map(e => `<li>${Number(e.qty) !== 1 ? `${e.qty} × ` : ""}${esc(e.name)} <span class="muted">${kc(e.cal * (Number(e.qty) || 1))} cal</span></li>`).join("")}</ul>
+      <div class="d-acts"><button type="button" class="btn small primary" data-act="lplSavedLog" data-id="${s.id}">Log it</button><button type="button" class="btn small ghost" data-act="lplSavedDel" data-id="${s.id}">Delete</button></div></div></details>`).join("")}</div>`
+      : `<p class="note" style="margin:0">${td.length ? "Nothing saved yet. Use Save a meal to keep one of today's meals." : "Nothing saved yet. Log a meal, then save it here."}</p>`}</div>`;
+}
+
+// ---------- 2. A target that learns: average eaten vs the weight trend over the last 3 weeks
+function lplAdapt(){
+  const td = todayISO(), days = [...Array(21)].map((_, i) => addDays(td, i - 21)), logged = days.filter(x => lpEntries(x).length);
+  const ws = lpWeights().filter(w => w.date >= days[0] && w.date <= td), m = LP().me, t = lpTargets();
+  const base = {ready: false, logged: logged.length, weighs: ws.length, cur: t ? t.cal : 0};
+  if (logged.length < 10 || ws.length < 3) return base;
+  const xs = ws.map(w => daysBetween(days[0], w.date)), ys = ws.map(w => w.lb), mx = lplSum(xs) / xs.length, my = lplSum(ys) / ys.length;
+  const den = lplSum(xs.map(x => (x - mx) ** 2)); if (!den) return base;
+  const slope = lplSum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / den;   // lb per day
+  const avgIn = lplSum(logged.map(x => lpTotals(x).cal)) / logged.length, burn = Math.round((avgIn - slope * 3500) / 10) * 10;
+  if (!(burn > 1000 && burn < 6000)) return {...base, odd: true};
+  const adj = (LP_GOAL.find(g => g[0] === m.goal) || LP_GOAL[2])[2], floor = m.sex === "m" ? 1500 : 1200;
+  return {...base, ready: true, avgIn, slope, perWeek: Math.round(slope * 70) / 10, burn, adj, sug: Math.max(floor, Math.round((burn + adj) / 10) * 10), now: Math.round((my + slope * (daysBetween(days[0], td) - mx)) * 10) / 10};
+}
+function lplAdaptBanner(){ const a = lplAdapt(); if (!a.ready || Math.abs(a.sug - a.cur) < 50) return "";
+  return `<div class="banner lpl-banner" style="margin-top:14px"><span>${lplTag} <b>Your target could be ${kc(a.sug)}.</b> Over 3 weeks you ate about ${kc(a.avgIn)} a day and your weight ${a.perWeek < 0 ? `went down ${Math.abs(a.perWeek)}` : a.perWeek > 0 ? `went up ${a.perWeek}` : "held steady, 0"} lb a week.</span><button class="btn small primary" data-act="lplAdaptUse">Use ${kc(a.sug)}</button></div>`; }
+function lplAdaptView(){
+  const a = lplAdapt(), goal = (LP_GOAL.find(g => g[0] === LP().me.goal) || LP_GOAL[2])[1];
+  if (!a.ready) return `<div class="card">${lplHead("Not enough to go on yet")}<p class="note" style="margin:0">${a.odd ? "The numbers don't add up yet, usually because some days are only partly logged. Keep logging whole days and it will settle." : `It needs at least 10 logged days and 3 weigh-ins in the last 3 weeks. You have <b>${a.logged}</b> logged day${a.logged === 1 ? "" : "s"} and <b>${a.weighs}</b> weigh-in${a.weighs === 1 ? "" : "s"}.`}</p>
+    <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small" data-act="lpWeigh">Log weight</button><button type="button" class="btn small" data-act="go" data-id="lifefood">Open Food</button></div></div>`;
+  return `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Suggested daily target</div><div class="nw-big">${kc(a.sug)}</div>
+    <div class="nw-sub">${a.cur ? (a.sug === a.cur ? `Your target is already ${kc(a.cur)}` : `${kc(Math.abs(a.sug - a.cur))} ${a.sug > a.cur ? "more" : "less"} than your target now (${kc(a.cur)})`) : "You don't have a target yet"} · goal: ${goal.toLowerCase()}</div>
+    <div class="d-acts" style="margin-top:14px">${a.sug !== a.cur ? `<button type="button" class="btn small primary" data-act="lplAdaptUse">Use ${kc(a.sug)}</button>` : ""}<button type="button" class="btn small" data-act="lpSetup">Change goal</button></div></div>
+    <div class="hh-side"><div class="label">Last 3 weeks</div><div class="hs-list">
+      ${lpHs("go", "lifefood", "dining", "You ate", `on ${a.logged} logged days`, `${kc(a.avgIn)} <small>a day</small>`)}
+      ${lpHs("lpWeighList", null, "scale", "Weight trend", a.perWeek ? `${a.perWeek < 0 ? "down" : "up"} ${Math.abs(a.perWeek)} lb a week` : "steady", `${a.now} <small>lb</small>`)}
+      ${lpHs("lpSetup", null, "trend", "You burn about", "what keeps you steady", `${kc(a.burn)} <small>a day</small>`)}</div></div></div>
+    <p class="note small" style="margin:12px 2px 0">How it works: if you ate ${kc(a.avgIn)} a day and your weight ${a.slope < 0 ? "dropped" : "rose"} ${Math.abs(a.perWeek)} lb a week, your body burns about ${kc(a.burn)} a day (a pound is about 3,500 calories). Your goal ${a.adj ? `${a.adj < 0 ? "takes off" : "adds"} ${kc(Math.abs(a.adj))}` : "keeps that as is"}. It uses the trend, not one weigh-in, so a salty day doesn't throw it off. An estimate to guide you, not medical advice.</p>`;
+}
+
+// ---------- 3. Fasting timer
+const lplFastNow = () => LPL().fast && LPL().fast.start ? LPL().fast : null;
+function lplFastHTML(){
+  const f = lplFastNow(), L = LPL(), last = L.fasts[L.fasts.length - 1];
+  if (!f) return `<div class="card lpl-strip" id="lplFast">${lplHead("Fasting timer", `<button type="button" class="btn small primary" data-act="lplFastStart">Start a fast</button>`)}<p class="note small" style="margin:0">${last ? `Last fast: ${lplHrs(last.end - last.start)}${last.end - last.start >= last.goal * 36e5 ? " ✓ goal reached" : ` of ${last.goal}h`}, ended ${lpDayLabel(iso(new Date(last.end))).toLowerCase()}.` : "Not fasting right now."}</p></div>`;
+  const ms = Date.now() - f.start, goal = f.goal * 36e5, end = new Date(f.start + goal), pct = Math.min(100, ms / goal * 100);
+  return `<div class="card lpl-strip" id="lplFast">${lplHead(`Fasting · ${lplHrs(ms)}`, `<button type="button" class="btn small" data-act="lplFastStop">End fast</button>`)}
+    <div class="lp-bar lpl-fbar"><i class="${ms >= goal ? "" : "lpl-fgo"}" style="width:${pct}%"></i></div>
+    <p class="note small" style="margin:8px 0 0">${ms >= goal ? `<b>Goal of ${f.goal}h reached.</b> End it whenever you eat.` : `${lplHrs(goal - ms)} to your ${f.goal}h goal, at ${end.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"})}${end.toDateString() !== new Date().toDateString() ? ` ${end.toLocaleDateString("en-US", {weekday: "short"})}` : ""}.`}</p></div>`;
+}
+function lplFastView(){
+  const L = LPL(), list = L.fasts.slice().reverse().slice(0, 14), wk = L.fasts.filter(x => x.end >= Date.now() - 7 * 864e5);
+  return `${lplFastHTML()}
+    <div class="card" style="margin-top:14px"><h2>Recent fasts <span class="muted small-h">${wk.length ? `${wk.length} this week · average ${lplHrs(lplSum(wk.map(x => x.end - x.start)) / wk.length)}` : ""}</span></h2>
+    ${list.length ? `<div class="nw-list lp-list">${list.map(x => { const ok = x.end - x.start >= x.goal * 36e5; return `<div class="lp-row"><div class="lp-main"><b>${lplHrs(x.end - x.start)}</b><span>${new Date(x.start).toLocaleString("en-US", {weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})} · goal ${x.goal}h</span></div><span class="pill ${ok ? "paid" : ""}">${ok ? "Goal reached" : "Ended early"}</span><button type="button" class="lp-x" data-act="lplFastDel" data-id="${x.start}" aria-label="Delete this fast">×</button></div>`; }).join("")}</div>`
+      : `<p class="note" style="margin:0">Fasts you finish show up here. The timer also sits on Life's Today page while this is on.</p>`}</div>
+    <p class="note small" style="margin:12px 2px 0">Fasting isn't right for everyone. If you're pregnant, have diabetes or a history of eating disorders, check with a doctor first.</p>`;
+}
+setInterval(() => { try { const el = document.getElementById("lplFast"); if (el && lplNowFasting()) el.outerHTML = lplFastHTML(); } catch(e) {} }, 30000);
+function lplNowFasting(){ return lplOn("fast") && !!lplFastNow(); }
+
+// ---------- 4. Food and money: spending from Rampart's own transactions, by category name (groceries vs dining and coffee)
+function lplSpend(from, to){
+  const kind = {}; (S.categories || []).forEach(c => { const k = iconFor(c.name); kind[c.id] = k === "groceries" ? "g" : k === "dining" || k === "coffee" ? "o" : ""; });
+  const r = {g: 0, o: 0, gn: 0, on: 0};
+  (S.transactions || []).forEach(t => { if (t.type !== "expense" || t.hidden || !t.date || t.date < from || t.date > to) return; const k = kind[t.catId]; if (!k) return; r[k] += Math.abs(Number(t.amount) || 0); r[k + "n"]++; });
+  return r;
+}
+const lplCostServ = r => r && Number(r.cost) > 0 && Number(r.servings) > 0 ? r.cost / r.servings : 0;
+function lplMoneyCard(compact){
+  const td = todayISO(), ym = td.slice(0, 7), lm = addMonths(ym, -1), now = lplSpend(ym + "-01", td), day = Number(td.slice(8, 10));
+  const last = lplSpend(lm + "-01", lm + "-" + td.slice(8, 10)), tot = now.g + now.o, home = tot ? Math.round(now.g / tot * 100) : 0;
+  const wk = lpWeekDays(lpWeek).map(x => lpDinner(x)).filter(x => x && x.r), costed = wk.filter(x => lplCostServ(x.r)), wkCost = lplSum(costed.map(x => lplCostServ(x.r) * (Number(x.r.servings) || 1)));
+  const cmp = (a, b) => b ? (a > b ? `${money(a - b)} more than this point last month` : a < b ? `${money(b - a)} less than this point last month` : "same as last month") : "";
+  return `<div class="card lpl-strip">${lplHead("Food and money", compact ? `<button type="button" class="btn small" data-act="lplOpen" data-id="money">Details</button>` : "")}
+    ${tot ? `<div class="lpl-facts"><div><span>Groceries this month</span><b>${money(now.g)}</b><em>${cmp(now.g, last.g) || `${now.gn} trip${now.gn === 1 ? "" : "s"}`}</em></div><div><span>Eating out</span><b>${money(now.o)}</b><em>${cmp(now.o, last.o) || `${now.on} time${now.on === 1 ? "" : "s"}`}</em></div><div><span>Cooked at home</span><b>${home}%</b><em>of food money went to groceries</em></div>${wk.length ? `<div><span>Dinners planned this week</span><b>${costed.length ? money(wkCost) : "—"}</b><em>${costed.length ? `${costed.length} of ${wk.length} recipes have a cost` : "add recipe costs to see this"}</em></div>` : ""}</div>`
+      : `<p class="note small" style="margin:0">No grocery or eating-out spending in Rampart this month yet. It reads the categories you already use (names like Groceries, Dining or Coffee) through day ${day}.</p>`}</div>`;
+}
+function lplMoneyView(){
+  const rs = LP().recipes.slice().sort((a, b) => a.name.localeCompare(b.name));
+  return `${lplMoneyCard(false)}
+    <div class="card" style="margin-top:14px"><h2>What each recipe costs</h2>
+    ${rs.length ? `<div class="nw-list">${rs.map(r => { const cs = lplCostServ(r); return `<div class="lp-row"><div class="lp-main"><b>${esc(r.name)}</b><span>${r.cost ? `${money(r.cost)} for ${r.servings || "?"} servings` : "No cost yet"}${cs && r.cal ? ` · ${money(cs / r.cal * 100)} per 100 cal` : ""}</span></div><span class="lpl-amt">${cs ? `${money(cs)} <small>a serving</small>` : "—"}</span><button type="button" class="btn small" data-act="lplCost" data-id="${r.id}">${r.cost ? "Change" : "Add cost"}</button></div>`; }).join("")}</div>`
+      : `<p class="note" style="margin:0">Save a recipe on Meals, then add what it costs to make here.</p>`}
+    <p class="note small" style="margin:12px 0 0">Spending comes from transactions already in Rampart, sorted by your category names. Nothing new is tracked.</p></div>`;
+}
+
+// ---------- 5. Recipes count their calories: each ingredient line becomes grams of a USDA food
+const LPL_FRAC = {"½": .5, "⅓": 1 / 3, "⅔": 2 / 3, "¼": .25, "¾": .75, "⅛": .125};
+const LPL_UNITS = [[/^(lb|lbs|pound|pounds)$/, "g", 453.6], [/^(oz|ounce|ounces)$/, "g", 28.35], [/^(g|gram|grams)$/, "g", 1], [/^(kg|kilogram|kilograms)$/, "g", 1000],
+  [/^(cup|cups|c)$/, "cup", 1], [/^(tbsp|tablespoon|tablespoons|tbs|tbl)$/, "cup", 1 / 16], [/^(tsp|teaspoon|teaspoons)$/, "cup", 1 / 48], [/^(ml|milliliter|milliliters)$/, "cup", 1 / 240], [/^(can|cans|jar|jars|packet|packets|package|packages|pkg|bag|bags|box|boxes|clove|cloves|slice|slices|piece|pieces|bunch|head|stick|sticks)$/, "each", 1]];
+function lplIng(line){
+  let s = String(line || "").replace(/^[\s•\-*▢□☐◦·]+/, "").replace(/\(.*?\)/g, " ").trim(), qty = 0;
+  const lead = s.match(/^(\d+\s+\d\/\d|\d+\/\d|\d+(?:\.\d+)?(?:\s*[½⅓⅔¼¾⅛])?|[½⅓⅔¼¾⅛])(\s*(?:-|to)\s*\d+(?:\.\d+)?)?\s*/);
+  if (lead) { const t = lead[1].trim(); qty = t.split(/\s+/).reduce((a, p) => a + (LPL_FRAC[p] || (p.includes("/") ? Number(p.split("/")[0]) / Number(p.split("/")[1]) : /[½⅓⅔¼¾⅛]/.test(p) ? Number(p.slice(0, -1)) + LPL_FRAC[p.slice(-1)] : Number(p))), 0); s = s.slice(lead[0].length); }
+  const w = s.split(/\s+/), u = w[0] && LPL_UNITS.find(x => x[0].test(w[0].toLowerCase().replace(/\.$/, "")));
+  if (u) w.shift();
+  const name = w.join(" ").replace(/^of\s+/i, "").replace(/,.*$/, "").replace(/\b(fresh|chopped|diced|minced|shredded|sliced|large|medium|small|boneless|skinless|to taste)\b/gi, " ").replace(/\s+/g, " ").trim();
+  return {qty: qty || 0, unit: u ? u[1] : "", per: u ? u[2] : 0, name, text: String(line || "").trim()};
+}
+// grams for a parsed line, using the food's own portions for cups and "each"
+function lplGrams(p, u){
+  const q = p.qty || 1;
+  if (p.unit === "g") return q * p.per;
+  if (p.unit === "cup") { const c = u.ports.find(x => /\bcup\b/i.test(x[0])); if (c) { const n = parseFloat(c[0]) || 1; return q * p.per * c[1] / n; } return q * p.per * 240; }
+  const word = (p.unit === "each" ? (p.text.match(/\b(can|jar|packet|package|slice|clove|stick|head|bunch)/i) || [])[1] : "") || "";
+  const find = re => u.ports.find(x => re.test(x[0]));
+  const port = (word && find(new RegExp("\\b" + word, "i"))) || find(/\bmedium\b/i) || find(/\b(whole|large)\b/i) || u.ports[lpUsdaPort(u)];
+  return q * (port ? port[1] / (parseFloat(port[0]) || 1) : 100);
+}
+function lplRcalRows(r){
+  const L = LPL(), pick = L.pick[r.id] || {};
+  return String(r.ing || "").split("\n").map(s => s.trim()).filter(Boolean).map((line, i) => { const p = lplIng(line); if (!p.name || !LP_USDA) return {p, line, i};
+    const opts = lpUsdaFind(p.name, 6).map(x => x[0]), u = pick[i] === -1 ? null : pick[i] != null ? LP_USDA[pick[i]] : opts[0];
+    if (!u) return {p, line, i, opts};
+    const g = lplGrams(p, u), m = g / 100; return {p, line, i, u, opts, g, cal: u.k * m, pr: u.p * m, c: u.c * m, f: u.f * m}; });
+}
+function lplRcalView(){
+  const rs = LP().recipes.filter(r => r.ing).sort((a, b) => a.name.localeCompare(b.name));
+  if (!rs.length) return `<div class="card">${lplHead("No recipes with ingredients yet")}<p class="note" style="margin:0">Add a recipe with its ingredients on Meals (or with Paste a recipe), then come back here.</p></div>`;
+  if (!rs.some(r => r.id === lplRcal)) lplRcal = rs[0].id;
+  if (!LP_USDA) { lpUsdaLoad().then(() => { if (view === "lifelabs") render(); }).catch(() => {}); return `<div class="card"><p class="note" style="margin:0">Loading the USDA food list…</p></div>`; }
+  const r = lpRecipe(lplRcal), rows = lplRcalRows(r), sv = Number(r.servings) || 1, used = rows.filter(x => x.u), tot = k => lplSum(used.map(x => x[k]));
+  const per = {cal: Math.round(tot("cal") / sv), p: Math.round(tot("pr") / sv), c: Math.round(tot("c") / sv), f: Math.round(tot("f") / sv)};
+  const scale = lplScale || sv, k = scale / sv;
+  return `<div class="card"><div class="field" style="margin:0"><label>Recipe</label><select data-lplsel="rcal">${rs.map(x => `<option value="${x.id}" ${x.id === lplRcal ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div></div>
+    <div class="card" style="margin-top:14px"><h2>Ingredients <span class="muted small-h">${used.length} of ${rows.length} matched</span></h2><div class="nw-list lp-list">
+    ${rows.map(x => `<div class="lp-row lpl-ing"><div class="lp-main"><b>${esc(x.line)}</b><span>${x.u ? `${esc(x.u.name)} · ${Math.round(x.g)} g` : x.p.name ? "Not counted" : "Couldn't read this line"}</span>
+      ${x.opts && x.opts.length ? `<select class="lpl-pick" data-lplpick="${r.id}|${x.i}" aria-label="Food for ${esc(x.line)}">${x.opts.map(u => `<option value="${u.i}" ${x.u === u ? "selected" : ""}>${esc(u.name)}</option>`).join("")}<option value="-1" ${!x.u ? "selected" : ""}>Don't count this</option></select>` : ""}</div>
+      <span class="lpl-amt">${x.u ? `${kc(x.cal)} <small>cal</small>` : "—"}</span></div>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px"><h2>A serving <span class="muted small-h">${sv} serving${sv > 1 ? "s" : ""}</span></h2>
+      <div class="lpl-facts"><div><span>Calories</span><b>${kc(per.cal)}</b></div><div><span>Protein</span><b>${per.p}g</b></div><div><span>Carbs</span><b>${per.c}g</b></div><div><span>Fat</span><b>${per.f}g</b></div></div>
+      <p class="note small" style="margin:10px 0 0">Saved on the recipe now: ${r.cal ? `${kc(r.cal)} cal, ${g1(r.p)}g protein` : "nothing yet"}. USDA values; pick a closer food from a line's list if the match is off.</p>
+      <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small primary" data-act="lplRcalUse" data-id="${r.id}" ${used.length ? "" : "disabled"}>Use these numbers</button></div></div>
+    <div class="card" style="margin-top:14px"><h2>Scale it</h2><div class="row2" style="align-items:end"><div class="field" style="margin:0"><label>Make it for</label><input data-lplscale inputmode="numeric" value="${scale}" aria-label="Servings to make"></div><div class="muted small" style="padding-bottom:10px">servings</div></div>
+      ${k !== 1 ? `<ul class="lpl-ul" style="margin-top:12px">${rows.map(x => `<li>${esc(lplScaleLine(x.line, k))}</li>`).join("")}</ul><div class="d-acts"><button type="button" class="btn small" data-act="lplScaleGroc" data-id="${r.id}">Add these to the grocery list</button></div>` : `<p class="note small" style="margin:10px 0 0">Change the number to see every amount scaled.</p>`}</div>`;
+}
+function lplScaleLine(line, k){ const p = lplIng(line); if (!p.qty) return line; const n = Math.round(p.qty * k * 100) / 100, f = n % 1 === 0 ? String(n) : n.toFixed(2).replace(/0$/, "");
+  return line.replace(/^[\s•\-*▢□☐◦·]*(\d+\s+\d\/\d|\d+\/\d|\d+(?:\.\d+)?(?:\s*[½⅓⅔¼¾⅛])?|[½⅓⅔¼¾⅛])/, f); }
+
+// ---------- 6. Paste a recipe
+function lplParse(txt){
+  const lines = String(txt || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean); if (!lines.length) return null;
+  const isIngH = s => /^(ingredients?|you'?ll need|what you need)\b:?$/i.test(s), isStepH = s => /^(directions|instructions|steps|method|preparation|how to make it)\b:?$/i.test(s);
+  const meta = s => /^(serves|servings|yield|makes|prep|cook|total|time|active)\b/i.test(s) || /^(\d+\s*)?(servings|serves)\b/i.test(s);
+  let name = lines.find(s => !isIngH(s) && !isStepH(s) && !meta(s) && s.length < 90) || "Pasted recipe";
+  const all = lines.join("\n"), sm = all.match(/(?:serves|servings|yield|makes)\s*:?\s*(\d+)/i) || all.match(/(\d+)\s*servings/i);
+  const tm = all.match(/(?:total time|total|cook time|time)\s*:?\s*([0-9][^\n]{0,20}?(?:min|minutes|mins|hr|hrs|hour|hours)\b)/i);
+  const ii = lines.findIndex(isIngH), si = lines.findIndex(isStepH); let ing = [], steps = [];
+  const clean = s => s.replace(/^[•\-*▢□☐◦·]+\s*/, "");
+  if (ii >= 0) { ing = lines.slice(ii + 1, si > ii ? si : undefined).filter(s => !meta(s)).map(clean); if (si >= 0) steps = lines.slice(si + 1).map(clean); else if (si < 0) { const k = ing.findIndex(s => s.length > 80 || /^\d+[.)]\s/.test(s)); if (k > 0) { steps = ing.slice(k); ing = ing.slice(0, k); } } }
+  else { lines.forEach(s => { if (s === name || meta(s) || isStepH(s)) return; const c = clean(s); if (/^\d+[.)]\s/.test(s) || c.length > 80) steps.push(c); else if (/^([\d½⅓⅔¼¾⅛]|[•\-*▢])/.test(s) || c.split(" ").length <= 6) ing.push(c); else steps.push(c); }); }
+  name = clean(name).replace(/\s*(recipe)$/i, "").slice(0, 80);
+  return {name, servings: sm ? Number(sm[1]) : "", time: tm ? tm[1].trim() : "", ing: ing.join("\n"), steps: steps.map(s => s.replace(/^\d+[.)]\s*/, "")).join("\n")};
+}
+function lplPastePrev(){ const p = lplParse(lplPaste); if (!p) return `<p class="note small" style="margin:0">What Life finds shows up here as you paste.</p>`;
+  const ing = p.ing ? p.ing.split("\n") : [], st = p.steps ? p.steps.split("\n") : [];
+  return `<div class="lpl-facts"><div><span>Name</span><b>${esc(p.name)}</b></div><div><span>Servings</span><b>${p.servings || "—"}</b></div><div><span>Time</span><b>${esc(p.time || "—")}</b></div></div>
+    <div class="lp-rtext"><h4>Ingredients · ${ing.length}</h4>${ing.length ? `<ul>${ing.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : `<p class="note small">None found. A line that says "Ingredients" above them helps.</p>`}</div>
+    <div class="lp-rtext"><h4>Steps · ${st.length}</h4>${st.length ? `<ol>${st.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : `<p class="note small">None found.</p>`}</div>
+    <div class="d-acts"><button type="button" class="btn small primary" data-act="lplPasteSave">Save as a recipe</button><button type="button" class="btn small ghost" data-act="lplPasteClear">Clear</button></div>`; }
+function lplPasteView(){
+  return `<div class="card">${lplHead("Paste the recipe")}<p class="note small" style="margin:0 0 10px">Copy a recipe from a website, a note or a text and paste it below. Nothing is sent anywhere. You can fix anything after it's saved.</p>
+    <textarea id="lplPasteIn" rows="9" placeholder="Taco Tuesday&#10;Serves 4&#10;Ingredients&#10;1 lb ground turkey&#10;8 taco shells&#10;Directions&#10;Brown the turkey..." aria-label="Recipe text">${esc(lplPaste)}</textarea></div>
+    <div class="card" style="margin-top:14px"><h2>What Life found</h2><div id="lplPastePrev">${lplPastePrev()}</div></div>
+    <p class="note small" style="margin:12px 2px 0">Saving from a web link needs a small helper on Rampart's server, so it isn't here yet. Pasting the text works for any recipe.</p>`;
+}
+
+// ---------- 7. Grocery aisles and pantry
+const LPL_AISLES = [["frozen", "Frozen", /frozen|ice cream|popsicle/], ["home", "Household", /paper|towel|soap|detergent|trash bag|foil|plastic wrap|toilet|napkin|sponge|cleaner|dish/],
+  ["pantry", "Pantry", /rice|pasta|spaghetti|noodle|\bbeans?\b|flour|sugar|\boil\b|sauce|marinara|salsa|seasoning|spice|\bsalt\b|broth|stock|\bcans?\b|canned|cereal|\boats?\b|oatmeal|peanut butter|honey|vinegar|ketchup|mustard|mayo|chips|crackers|nuts|almond|granola|syrup|tuna/],
+  ["meat", "Meat and seafood", /chicken|beef|turkey|pork|bacon|sausage|\bham\b|steak|salmon|fish|shrimp|ground/], ["dairy", "Dairy and eggs", /milk|cheese|yogurt|butter|\beggs?\b|cream|parmesan|mozzarella|cheddar/],
+  ["bakery", "Bread and bakery", /bread|\bbuns?\b|bagel|tortilla|\brolls?\b|pita|shells?|muffin/],
+  ["produce", "Produce", /apple|banana|lettuce|tomato|onion|garlic|potato|pepper|carrot|broccoli|spinach|fruit|berr|grape|lemon|lime|avocado|cilantro|celery|cucumber|mushroom|salad|herb|zucchini|corn|kale|orange|squash|ginger|basil|parsley/],
+  ["drinks", "Drinks", /water|soda|juice|coffee|\btea\b|beer|wine|seltzer/]];
+const lplAisle = t => { const s = String(t || "").toLowerCase(); const a = LPL_AISLES.find(x => x[2].test(s)); return a ? a[0] : "other"; };
+const lplKey = t => (lplIng(t).name || String(t || "")).toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim().replace(/(ies)$/, "y").replace(/([^s])s$/, "$1");
+const lplInPantry = t => { const k = lplKey(t); return !!k && LPL().pantry.some(p => { const q = lplKey(p); return q && (k === q || k.endsWith(" " + q) || k.startsWith(q + " ")); }); };
+function lplPantryView(){
+  const L = LPL();
+  return `<div class="card">${lplHead("Pantry", `<span class="muted small">${L.pantry.length} item${L.pantry.length === 1 ? "" : "s"}</span>`)}<p class="note small" style="margin:0 0 10px">Things you keep on hand. When you send a recipe to the grocery list, these are skipped. Remove one when you run out.</p>
+    <div class="nw-list lp-list"><form class="lp-add" data-lplform="pantry"><span class="lp-plus" aria-hidden="true">+</span><input name="t" placeholder="Add something you have, like rice or olive oil" autocomplete="off" maxlength="60"><button class="btn small primary" type="submit">Add</button></form>
+    ${L.pantry.slice().sort().map(p => `<div class="lp-row"><div class="lp-main"><b>${esc(p)}</b><span>${(LPL_AISLES.find(a => a[0] === lplAisle(p)) || ["", "Other"])[1]}</span></div><button type="button" class="lp-x" data-act="lplPantryDel" data-id="${esc(p)}" aria-label="Remove ${esc(p)}">×</button></div>`).join("")}</div></div>
+    <div class="card" style="margin-top:14px">${lplHead("Aisles")}<p class="note small" style="margin:0">While this is on, the grocery list on Meals is sorted into ${LPL_AISLES.map(a => a[1]).join(", ")} and Other. Each item has an <b>I have it</b> button that moves it to your pantry.</p>
+    <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small" data-act="lpMealsGo" data-id="grocery">Open the grocery list</button></div></div>`;
+}
+
+// ---------- 8. Kinder habits: rest days (one a week per habit) and "N times a week"
+const lplRested = (h, d) => (LPL().skip[d] || []).includes(h.id);
+const lplWeekDone = (h, d) => { const s = lplWeekStart(d); let n = 0; for (let i = 0; i < 7; i++) if (lpDid(h, addDays(s, i))) n++; return n; };
+const lplRestInWeek = (h, d) => { const s = lplWeekStart(d); for (let i = 0; i < 7; i++) if (lplRested(h, addDays(s, i))) return addDays(s, i); return ""; };
+{ const _streak = lpStreak;
+  lpStreak = function(h){ if (!lplOn("kind")) return _streak(h);
+    const per = Number(h.perWeek) || 0, td = todayISO(), wk = lplWeekStart(td); let n = 0, d = td; if (!lpDid(h, d)) d = addDays(d, -1);
+    for (let i = 0; i < 400; i++, d = addDays(d, -1)) { if (h.created && d < h.created) break;
+      if (lpDid(h, d)) { n++; continue; } if (lplRested(h, d)) continue;
+      if (per) { if (lplWeekStart(d) === wk || lplWeekDone(h, d) >= per) continue; break; }
+      if (!lpDue(h, d)) continue; break; }
+    return n; }; }
+function lplKindCard(){
+  const d = LP(), td = todayISO(), hs = d.habits; if (!hs.length) return "";
+  const rows = hs.map(h => { const per = Number(h.perWeek) || 0, did = lpDid(h, td), rest = lplRested(h, td), wd = lplWeekDone(h, td);
+    const sub = per ? `${wd} of ${per} this week${wd >= per ? " ✓" : ""}` : rest ? "Resting today. Your streak is safe." : did ? "Done today" : lplRestInWeek(h, td) ? "Rest day used this week" : "Due today";
+    const btn = did || (per && wd >= per) ? "" : rest ? `<button type="button" class="btn small ghost" data-act="lplRest" data-id="${h.id}">Undo rest</button>` : !per && lpDue(h, td) && !lplRestInWeek(h, td) ? `<button type="button" class="btn small" data-act="lplRest" data-id="${h.id}">Rest today</button>` : "";
+    return `<div class="lp-row"><div class="lp-main"><b>${esc(h.name)}</b><span>${sub}</span></div>${per ? `<span class="lpl-wk">${[...Array(per)].map((_, i) => `<i class="${i < wd ? "on" : ""}"></i>`).join("")}</span>` : ""}${btn}</div>`; }).join("");
+  return `<div class="card lpl-strip" style="margin-top:16px">${lplHead("Kinder habits", `<button type="button" class="btn small" data-act="lplOpen" data-id="kind">Set goals</button>`)}<div class="nw-list lp-list">${rows}</div></div>`;
+}
+function lplKindView(){
+  const hs = LP().habits;
+  return `<div class="card">${lplHead("How it works")}<p class="note" style="margin:0"><b>Rest days:</b> once a week per habit, tap Rest today and your streak carries on. <b>Times a week:</b> a habit like \"Walk 3 times a week\" keeps its streak as long as each week hits the number, whichever days you pick.</p></div>
+    <div class="card" style="margin-top:14px"><h2>Your habits</h2>${hs.length ? `<div class="nw-list lp-list">${hs.map(h => `<div class="lp-row"><div class="lp-main"><b>${esc(h.name)}</b><span>${Number(h.perWeek) ? `${h.perWeek} times a week` : lpDaysText(h)} · ${lpStreak(h)}-day streak</span></div>
+      <select data-lplper="${h.id}" aria-label="How often for ${esc(h.name)}"><option value="0">On its days</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${Number(h.perWeek) === n ? "selected" : ""}>${n} time${n > 1 ? "s" : ""} a week</option>`).join("")}</select></div>`).join("")}</div>`
+      : `<p class="note" style="margin:0">Add a habit on the Habits page first.</p>`}</div>`;
+}
+
+// ---------- 9. Weekly check-in: the 7 days before today
+function lplWeekData(){
+  const td = todayISO(), days = [...Array(7)].map((_, i) => addDays(td, i - 7)), d = LP(), t = lpTargets(), logged = days.filter(x => lpEntries(x).length);
+  const cals = logged.map(x => lpTotals(x)), avg = k => logged.length ? lplSum(cals.map(c => c[k])) / logged.length : 0;
+  const ws = lpWeights().filter(w => w.date >= addDays(days[0], -3) && w.date <= td), wch = ws.length > 1 ? Math.round((ws[ws.length - 1].lb - ws[0].lb) * 10) / 10 : null;
+  let due = 0, done = 0; days.forEach(day => d.habits.forEach(h => { if ((!h.created || day >= h.created) && lpDue(h, day) && !Number(h.perWeek)) { if (lplOn("kind") && lplRested(h, day)) return; due++; if (lpDid(h, day)) done++; } }));
+  const water = days.map(x => d.water[x] || 0), sp = lplSpend(days[0], days[6]), next = lpWeekDays(1).filter(x => lpDinner(x)).length;
+  return {days, logged: logged.length, cal: avg("cal"), p: avg("p"), t, wch, due, done, water: lplSum(water) / 7, sp, next, fasts: LPL().fasts.filter(x => x.end >= parseISO(days[0]).getTime()).length};
+}
+function lplWeekView(){
+  const w = lplWeekData(), L = LPL(), wk = lplWeekStart(todayISO()), note = L.notes[wk] || {};
+  const row = (ico, name, sub, amt, act = "", id = "") => lpHs(act || "lplNoop", id || null, ico, name, sub, amt);
+  return `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Your week · ${shortDate(w.days[0])} to ${shortDate(w.days[6])}</div>
+    <div class="nw-big">${w.logged ? kc(w.cal) : "—"}<small class="lp-pct"> cal a day</small></div>
+    <div class="nw-sub">${w.logged ? `${w.logged} of 7 days logged${w.t ? ` · ${w.cal <= w.t.cal ? `${kc(w.t.cal - w.cal)} under` : `${kc(w.cal - w.t.cal)} over`} your ${kc(w.t.cal)} target` : ""}` : "Nothing logged last week"}</div>
+    <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small primary" data-act="lplPlanNext">${w.next ? `Next week: ${w.next} of 7 dinners planned` : "Plan next week's dinners"}</button></div></div>
+    <div class="hh-side"><div class="label">At a glance</div><div class="hs-list">
+      ${row("scale", "Weight", w.wch == null ? "Log two weigh-ins to see this" : w.wch === 0 ? "No change" : `${w.wch < 0 ? "Down" : "Up"} over the week`, w.wch == null ? "—" : `${w.wch > 0 ? "+" : w.wch < 0 ? "−" : ""}${Math.abs(w.wch)} <small>lb</small>`, "lpWeighList")}
+      ${row("check", "Habits", w.due ? `${w.done} of ${w.due} check-offs` : "No habits due", w.due ? `${Math.round(w.done / w.due * 100)}<small>%</small>` : "—", "go", "lifehabits")}
+      ${row("target", "Protein", w.t ? `target ${w.t.p}g` : "a day, on logged days", w.logged ? `${g1(w.p)}<small>g</small>` : "—", "go", "lifefood")}
+      ${row("water", "Water", "cups a day", `${Math.round(w.water * 10) / 10}`, "go", "lifefood")}
+      ${row("groceries", "Food spending", `${money(w.sp.g)} groceries · ${money(w.sp.o)} out`, money(w.sp.g + w.sp.o), lplOn("money") ? "lplOpen" : "", lplOn("money") ? "money" : "")}
+      ${lplOn("fast") ? row("clock", "Fasts", "finished this week", `${w.fasts}`, "lplOpen", "fast") : ""}</div></div></div>
+    <div class="card" style="margin-top:14px"><h2>Notes for this week</h2><form class="lpl-notes" data-lplform="note"><div class="field"><label>One thing that went well</label><input name="good" maxlength="200" value="${esc(note.good || "")}"></div><div class="field"><label>One thing to try next week</label><input name="next" maxlength="200" value="${esc(note.next || "")}"></div><button class="btn small primary" type="submit">Save notes</button></form></div>`;
+}
+function lplWeekBanner(){ const td = todayISO(), dow = parseISO(td).getDay(), wk = lplWeekStart(td); if (![0, 1].includes(dow) || LPL().seenWeek === wk + dow) return "";
+  return `<div class="banner lpl-banner" style="margin-top:14px"><span>${lplTag} <b>Your weekly check-in is ready.</b> A quick look at last week's food, weight and habits.</span><button class="btn small primary" data-act="lplOpen" data-id="week">Open it</button></div>`; }
+
+// ================= the Life Labs page =================
+const LPL_VIEWS = {quick: lplQuickView, adapt: lplAdaptView, fast: lplFastView, money: lplMoneyView, rcal: lplRcalView, paste: lplPasteView, aisle: lplPantryView, kind: lplKindView, week: lplWeekView,
+  scan: () => `<div class="card">${lplHead("Where to find it")}<p class="note" style="margin:0">While this is on, Food's quick add box and the Add food window have a <b>Scan</b> button. Point your camera at a package's barcode. Only the barcode number goes to Open Food Facts, and the food is saved to My foods so it works offline next time.</p><div class="d-acts" style="margin-top:12px"><button type="button" class="btn small" data-act="go" data-id="lifefood">Open Food</button></div></div>`,
+  household: () => `<div class="card">${lplHead("Where to find it")}<p class="note" style="margin:0">Household sharing is being built. When it's ready, you'll pair with a partner here and share the grocery list, recipes and the dinner plan, while your money and each person's food log stay private.</p></div>`};
+function lifeLabsView(){
+  const L = LPL(), F = Object.fromEntries(LPL_FEATURES.map(f => [f[0], f])), order = LPL_GROUPS.flatMap(g => g[1]), on = order.filter(lplOn);
+  if (!on.includes(lplTab)) lplTab = on.find(k => !LPL_DEFAULT_ON.includes(k)) || on[0] || "";
+  const row = k => { const [, l, dsc] = F[k], isOn = lplOn(k);
+    return `<div class="lf2 ${isOn ? "on" : ""} ${k === lplTab && isOn ? "cur" : ""}"><button type="button" class="lf2-name" data-act="lplOpen" data-id="${k}" ${k === lplTab && isOn ? 'aria-current="true"' : ""}><b>${l}</b><span>${dsc}</span></button>
+      <label class="sw" title="${isOn ? "Turn off" : "Turn on"}"><input type="checkbox" role="switch" data-lplon="${k}" ${isOn ? "checked" : ""} aria-label="${esc(l)}"><i></i></label></div>`; };
+  return `<div class="labs-wrap"><div class="labs-col"><aside class="card labs-side"><div class="labs-side-h"><b>Life Labs</b><span class="muted small">${on.length} on · ${order.length} in Labs</span></div>
+      ${LPL_GROUPS.map(([g, keys]) => `<div class="labs-group">${g}</div>${keys.map(row).join("")}`).join("")}
+      <p class="note small" style="margin:10px 8px 0">New Life ideas being tried out. When one is on, it also shows up on the Life page it belongs to, marked Labs. Turning one off only hides it; nothing is deleted.</p></aside></div>
+    <section class="labs-main" id="labsMain">${lplTab && LPL_VIEWS[lplTab] ? `<h2 class="labs-title">${F[lplTab][1]}</h2><div class="labs-body">${LPL_VIEWS[lplTab]()}</div>` : `<div class="card empty">Turn on an idea to try it. Its page opens here.</div>`}</section></div>`;
+}
+
+// ---------- where each idea shows up on the regular Life pages
+const lplInsertBefore = (html, marker, add) => { if (!add) return html; const i = html.indexOf(marker); return i < 0 ? html + add : html.slice(0, i) + add + html.slice(i); };
+{ const _food = views.lifefood, _today = views.lifetoday, _meals = views.lifemeals, _habits = views.lifehabits;
+  views.lifefood = () => { let h = _food(); const add = (lplOn("quick") ? lplQuickStrip() : "") + (lplOn("adapt") ? lplAdaptBanner() : "");
+    return lplInsertBefore(h, `<div class="pn-section"><h3>Meals</h3>`, add); };
+  views.lifetoday = () => { let h = _today(); const add = (lplOn("week") ? lplWeekBanner() : "") + (lplOn("fast") ? `<div style="margin-top:14px">${lplFastHTML()}</div>` : "");
+    return lplInsertBefore(h, `<div class="nw-list" style="margin-top:14px">`, add); };
+  views.lifemeals = () => { let h = _meals();
+    if (lplOn("paste") && lpMealTab === "recipes") h = h.replace(/(<button type="button" class="btn (?:small )?primary" data-act="lpRecipeEdit">Add a recipe<\/button>)/, `$1<button type="button" class="btn small" data-act="lplOpen" data-id="paste">Paste a recipe</button>`);
+    if (lplOn("money") && lpMealTab === "week") h = h.replace(/(<\/div>)/, `$1<div style="margin:0 0 14px">${lplMoneyCard(true)}</div>`);
+    return h; };
+  views.lifehabits = () => { const h = _habits(); return lplOn("kind") ? lplInsertBefore(h, `<div class="t-grid lp-grid" style="margin-top:16px">`, lplKindCard()) : h; }; }
+// The grocery list, sorted by aisle with an "I have it" button, while Grocery aisles and pantry is on
+{ const _groc = lpGroceryHTML;
+  lpGroceryHTML = function(){ if (!lplOn("aisle")) return _groc();
+    const g = LP().grocery, open = g.filter(x => !x.done), done = g.filter(x => x.done), groups = LPL_AISLES.map(a => [a[0], a[1]]).concat([["other", "Other"]]);
+    const row = x => lpCheckRow(false, "lpGroc", x.id, `${esc(x.text)}${x.n > 1 ? ` <span class="muted">×${x.n}</span>` : ""}`, x.from ? `For ${esc(x.from)}` : "", `<button type="button" class="btn small ghost lpl-have" data-act="lplHave" data-id="${x.id}" title="Move to your pantry">I have it</button><button type="button" class="lp-x" data-act="lpGrocDel" data-id="${x.id}" aria-label="Remove">×</button>`);
+    return `<div class="card"><h2>Grocery list <span class="muted small-h">${lplTag} ${open.length ? `${open.length} to buy` : ""}</span></h2><div class="nw-list lp-list">${lpAddForm("grocery", "Add an item, like milk or 2 lb chicken")}
+      ${groups.map(([k, l]) => { const its = open.filter(x => lplAisle(x.text) === k); return its.length ? `<div class="lp-grp">${l}</div>${its.map(row).join("")}` : ""; }).join("")}
+      ${!open.length ? `<div class="lp-none">${g.length ? "Everything's in the cart." : "The list is empty. Add items here, or send a recipe's ingredients from Recipes or This week."}</div>` : ""}</div>
+      ${LPL().pantry.length ? `<p class="note small" style="margin:10px 0 0">${LPL().pantry.length} pantry item${LPL().pantry.length > 1 ? "s are" : " is"} skipped when you add recipes. <button type="button" class="linkbtn" data-act="lplOpen" data-id="aisle">See your pantry</button></p>` : ""}</div>
+    ${done.length ? `${pnSection(`In the cart · ${done.length}`)}<div class="nw-list lp-list">${done.map(x => lpCheckRow(true, "lpGroc", x.id, esc(x.text), "")).join("")}</div><div class="d-acts" style="margin-top:10px"><button type="button" class="btn small" data-act="lpGrocClear">Clear the cart</button></div>` : ""}`; };
+  const _add = lpGrocAdd;
+  lpGrocAdd = function(items){ if (!lplOn("aisle")) return _add(items); const keep = items.filter(x => !(x.from && lplInPantry(x.text))), skipped = items.length - keep.length;
+    if (skipped) setTimeout(() => toast(`Skipped ${skipped} item${skipped > 1 ? "s" : ""} already in your pantry`), 2600);
+    return _add(keep); }; }
+// Inputs on the Life Labs page
+{ const _bind = lpBind;
+  lpBind = function(){ _bind();
+    const pi = $("#lplPasteIn"); if (pi) pi.oninput = () => { lplPaste = pi.value; const p = $("#lplPastePrev"); if (p) p.innerHTML = lplPastePrev(); };
+    const sc = document.querySelector("[data-lplscale]"); if (sc) sc.onchange = () => { lplScale = Math.max(1, Math.min(99, Math.round(lpNum(sc.value)))) || 0; render(); };
+    $$("form[data-lplform]").forEach(f => f.onsubmit = e => { e.preventDefault(); const k = f.dataset.lplform, L = LPL();
+      if (k === "pantry") { const t = (f.elements.t.value || "").trim().slice(0, 60); if (!t) return; if (!L.pantry.some(p => p.toLowerCase() === t.toLowerCase())) L.pantry.push(t); save(); const n = document.querySelector(`form[data-lplform="pantry"] input`); if (n) n.focus(); }
+      if (k === "note") { L.notes[lplWeekStart(todayISO())] = {good: f.elements.good.value.trim(), next: f.elements.next.value.trim()}; save(); toast("Notes saved"); } }); }; }
+document.addEventListener("change", e => { const t = e.target, ds = t.dataset || {};
+  if (ds.lplon) { const L = LPL(); L.on[ds.lplon] = t.checked; if (t.checked) lplTab = ds.lplon; save(); }
+  else if (ds.lplsel === "rcal") { lplRcal = t.value; lplScale = 0; render(); }
+  else if (ds.lplpick) { const [rid, i] = ds.lplpick.split("|"), L = LPL(); (L.pick[rid] = L.pick[rid] || {})[i] = Number(t.value); save(); }
+  else if (ds.lplper) { const h = LP().habits.find(x => x.id === ds.lplper); if (h) { const n = Number(t.value) || 0; if (n) h.perWeek = n; else delete h.perWeek; save(); } } });
+
+Object.assign(actions, {
+  lplNoop(){},
+  lplOpen(k){ const L = LPL(); if (!lplOn(k)) { L.on[k] = true; } lplTab = k; if (k === "week") L.seenWeek = lplWeekStart(todayISO()) + parseISO(todayISO()).getDay(); save(); if (view !== "lifelabs") actions.go("lifelabs"); else render();
+    if (innerWidth < 861) { const m = $("#labsMain"); if (m) m.scrollIntoView({block: "start"}); } },
+  lplCopyDay(meal){ const add = lplCopy(addDays(lpDay, -1), lpDay, meal || ""); if (!add.length) return; save(); toast(`Copied ${add.length} item${add.length > 1 ? "s" : ""} · ${kc(lplCal(add))} cal`, lplUndoAdd(lpDay, add)); },
+  lplSavedLog(id){ const s = LPL().saved.find(x => x.id === id); if (!s) return; const d = LP(), day = view === "lifefood" ? lpDay : todayISO(), l = d.log[day] = d.log[day] || [], meal = s.meal || lpMealGuess();
+    const add = s.items.map(e => ({...e, id: uid(), meal})); l.push(...add); save(); toast(`Logged ${s.name} · ${kc(lplCal(add))} cal`, lplUndoAdd(day, add)); },
+  lplSaveMeal(){ const es = lpEntries(lpDay), meals = LP_MEALS.filter(([k]) => es.some(e => (e.meal || "snack") === k));
+    if (!meals.length) { toast(`Log some food ${lpDay === todayISO() ? "today" : "on this day"} first, then save it as a meal`); return; }
+    modal("Save a meal", `<p class="note" style="margin-top:0">Keep a group of foods from ${lpDayLabel(lpDay).toLowerCase()} as one button.</p><div class="field"><label>Which meal?</label><select name="meal">${meals.map(([k, l]) => `<option value="${k}">${l} · ${es.filter(e => (e.meal || "snack") === k).map(e => esc(e.name.replace(/,.*$/, ""))).join(", ").slice(0, 70)}</option>`).join("")}</select></div>
+      <div class="field"><label>Name</label><input name="name" maxlength="40" placeholder="e.g. Usual breakfast"></div>`, fd => {
+      const meal = LP_MEALS.some(m => m[0] === fd.meal) ? fd.meal : "snack", items = es.filter(e => (e.meal || "snack") === meal).map(({id, meal: _m, ...e}) => e); if (!items.length) return false;
+      LPL().saved.push({id: uid(), name: (fd.name || "").trim().slice(0, 40) || `My ${(LP_MEALS.find(m => m[0] === meal) || [])[1].toLowerCase()}`, meal, items}); save(); toast("Meal saved"); }); },
+  lplSavedDel(id){ const L = LPL(), i = L.saved.findIndex(x => x.id === id); if (i < 0) return; const [s] = L.saved.splice(i, 1); save(); toast(`${s.name} deleted`, () => { L.saved.splice(i, 0, s); save(); }); },
+  lplAdaptUse(){ const a = lplAdapt(); if (!a.ready) return; const me = LP().me, was = me.calOverride; me.calOverride = a.sug; save(); toast(`Daily target set to ${kc(a.sug)}`, () => { me.calOverride = was; save(); }); },
+  lplFastStart(){ const now = new Date(), hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`, last = LPL().fasts.slice(-1)[0];
+    modal("Start a fast", `<div class="row2"><div class="field"><label>Goal</label><select name="goal">${[12, 13, 14, 16, 18, 20, 24].map(h => `<option value="${h}" ${h === (last ? last.goal : 16) ? "selected" : ""}>${h} hours</option>`).join("")}</select></div><div class="field"><label>Started at</label><input type="time" name="at" value="${hm}"></div></div><p class="note small" style="margin:0">A start time later than now counts as yesterday.</p>`, fd => {
+      const [h, m] = String(fd.at || hm).split(":").map(Number), st = new Date(); st.setHours(h || 0, m || 0, 0, 0); if (st.getTime() > Date.now() + 60000) st.setDate(st.getDate() - 1);
+      LPL().fast = {start: st.getTime(), goal: Number(fd.goal) || 16}; save(); toast("Fast started"); }, "Start"); },
+  lplFastStop(){ const L = LPL(), f = lplFastNow(); if (!f) return; const x = {start: f.start, end: Date.now(), goal: f.goal}; L.fasts.push(x); if (L.fasts.length > 200) L.fasts.splice(0, L.fasts.length - 200); L.fast = null; save();
+    toast(`Fast ended · ${lplHrs(x.end - x.start)}`, () => { L.fasts.splice(L.fasts.indexOf(x), 1); L.fast = {start: f.start, goal: f.goal}; save(); }); },
+  lplFastDel(st){ const L = LPL(), i = L.fasts.findIndex(x => String(x.start) === String(st)); if (i < 0) return; const [x] = L.fasts.splice(i, 1); save(); toast("Fast deleted", () => { L.fasts.splice(i, 0, x); save(); }); },
+  lplCost(id){ const r = lpRecipe(id); if (!r) return;
+    modal(`What does ${r.name} cost?`, `<div class="row2"><div class="field"><label>Whole recipe ($)</label><input name="cost" inputmode="decimal" value="${r.cost || ""}" placeholder="e.g. 14.50"></div><div class="field"><label>Servings</label><input name="sv" inputmode="numeric" value="${r.servings || ""}"></div></div><p class="note small" style="margin:0">A rough total from your last receipt is fine.</p>`, fd => {
+      const c = Math.round(lpNum(fd.cost) * 100) / 100, sv = Math.round(lpNum(fd.sv)); if (c > 0) r.cost = c; else delete r.cost; if (sv > 0) r.servings = sv; save(); }); },
+  lplRcalUse(id){ const r = lpRecipe(id); if (!r || !LP_USDA) return; const rows = lplRcalRows(r).filter(x => x.u), sv = Number(r.servings) || 1; if (!rows.length) return;
+    const was = {cal: r.cal, p: r.p, c: r.c, f: r.f}; r.cal = Math.round(lplSum(rows.map(x => x.cal)) / sv); r.p = Math.round(lplSum(rows.map(x => x.pr)) / sv); r.c = Math.round(lplSum(rows.map(x => x.c)) / sv); r.f = Math.round(lplSum(rows.map(x => x.f)) / sv);
+    save(); toast(`${r.name}: ${kc(r.cal)} cal a serving`, () => { Object.assign(r, was); save(); }); },
+  lplScaleGroc(id){ const r = lpRecipe(id); if (!r || !r.ing) return; const k = (lplScale || Number(r.servings) || 1) / (Number(r.servings) || 1);
+    const n = lpGrocAdd(r.ing.split("\n").filter(s => s.trim()).map(s => ({text: lplScaleLine(s.trim(), k), from: r.name}))); save(); toast(`Added ${n} item${n === 1 ? "" : "s"} to the grocery list`); },
+  lplPasteSave(){ const p = lplParse(lplPaste); if (!p) return; const r = {id: uid(), fav: false, made: [], cal: 0, p: 0, c: 0, f: 0, notes: "", ...p}; LP().recipes.push(r); lplPaste = ""; lplRcal = r.id; save();
+    toast(`Saved ${r.name} to Recipes`, () => { LP().recipes = LP().recipes.filter(x => x !== r); save(); }); },
+  lplPasteClear(){ lplPaste = ""; render(); },
+  lplPantryDel(name){ const L = LPL(); L.pantry = L.pantry.filter(p => p !== name); save(); },
+  lplHave(id){ const d = LP(), x = d.grocery.find(g => g.id === id), L = LPL(); if (!x) return; const name = (lplIng(x.text).name || x.text).replace(/^./, c => c.toUpperCase()).slice(0, 60);
+    if (!L.pantry.some(p => p.toLowerCase() === name.toLowerCase())) L.pantry.push(name); d.grocery = d.grocery.filter(g => g !== x); save(); toast(`${name} moved to your pantry`, () => { d.grocery.push(x); L.pantry = L.pantry.filter(p => p !== name); save(); }); },
+  lplRest(id){ const L = LPL(), td = todayISO(), h = LP().habits.find(x => x.id === id); if (!h) return; const l = L.skip[td] = L.skip[td] || [], i = l.indexOf(id);
+    if (i >= 0) { l.splice(i, 1); save(); return; } const used = lplRestInWeek(h, td); if (used) { toast(`Already rested on ${longDate(used)} this week`); return; } l.push(id); save(); toast(`Resting today. Your ${h.name.toLowerCase()} streak is safe.`); },
+  lplPlanNext(){ lpWeek = 1; lpMealTab = "week"; actions.go("lifemeals"); },
+});
+
+// ---------- the page itself, in the Life section of the sidebar and the phone tabs
+LP_VIEWS.push("lifelabs"); GROUP_OF.lifelabs = "life"; GROUPS.life.tabs.push(["lifelabs", "Labs"]);
+{ const life = SIDENAV.find(([l]) => l === "Life"); if (life) life[1].push(["lifelabs", "Labs", "flask"]); }
+views.lifelabs = lifeLabsView;
+Object.assign(TITLES, {lifelabs: "Life Labs"});
+Object.assign(SUBTITLES, {lifelabs: "New Life ideas being tried out, kept separate until they're ready"});
+// Sample data: three weeks of food so the learning target has something to learn from, and every idea switched on
+{ const _demo = demoData; demoData = function(){ const d = _demo(); try { const lp = d.lp, td = todayISO(), src = [lp.log[addDays(td, -1)], lp.log[addDays(td, -2)], lp.log[addDays(td, -3)]].filter(Boolean);
+    for (let i = 21; i > 6; i--) { const day = addDays(td, -i); if (!lp.log[day] && src.length) lp.log[day] = src[i % src.length].map(e => ({...e, id: uid()})); if (i % 3 === 0 && !lp.weights.some(w => w.date === day)) lp.weights.push({date: day, lb: Math.round((186 + i * 0.11) * 10) / 10}); }
+    const br = (lp.log[addDays(td, -1)] || []).filter(e => e.meal === "breakfast").map(({id, meal, ...e}) => e);
+    const now = Date.now(), H = 36e5;
+    lp.labs = {on: Object.fromEntries(LPL_FEATURES.map(f => [f[0], true])), saved: br.length ? [{id: uid(), name: "Usual breakfast", meal: "breakfast", items: br}] : [], pantry: ["Olive oil", "Salt", "Rice", "Taco seasoning", "Salsa"],
+      fasts: [3, 2, 1].map(k => ({start: now - k * 24 * H - 16.5 * H, end: now - k * 24 * H + (k === 2 ? -2 * H : 0), goal: 16})), fast: {start: now - 13.2 * H, goal: 16}, skip: {}, notes: {}, pick: {}};
+    (lp.recipes || []).forEach((r, i) => { r.cost = [14.5, 16, 11][i] || 12; });
+    const walk = (lp.habits || []).find(h => /walk/i.test(h.name)); if (walk) walk.perWeek = 4;
+    lp.grocery = (lp.grocery || []).concat([{id: uid(), text: "2 lb chicken breast", from: "", done: false}, {id: uid(), text: "Shredded cheese", from: "", done: false}, {id: uid(), text: "Paper towels", from: "", done: false}, {id: uid(), text: "Tortillas", from: "", done: false}]);
+  } catch(e) { console.error(e); } return d; }; }
+// ================= END LIFE LABS =================
 // ================= ABOUT & PATCH NOTES =================
 // Linked from the footer at the bottom of every page. ABOUT_ME is the maker's own words (lead, paragraphs, promise, signature): with no lead, that section is left out.
 // The maker's illustrated portrait (transparent WebP), shown beside the About intro
