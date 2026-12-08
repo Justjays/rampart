@@ -1,5 +1,6 @@
 # Publishes work-in-progress branches (claude/**) to a separate test link on Cloudflare Pages:
-# https://test.rampart-mgy.pages.dev. The live site is not touched.
+# https://test.rampart-mgy.pages.dev (the push-notifications branch uses https://push-test.rampart-mgy.pages.dev,
+# so two branches being tested at once don't overwrite each other). The live site is not touched.
 name: Deploy test preview
 on:
   push:
@@ -23,4 +24,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=rampart --branch=test --commit-dirty=true
+          command: pages deploy site --project-name=rampart --branch=${{ github.ref_name == 'claude/push-notifications' && 'push-test' || 'test' }} --commit-dirty=true
