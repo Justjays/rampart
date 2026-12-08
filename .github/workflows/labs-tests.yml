@@ -1,0 +1,21 @@
+# Runs the Labs checks (tools/qa/labs_test.py) on every change to the app, on test branches and on main.
+name: Labs checks
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["site/**", "tools/qa/**", ".github/workflows/labs-tests.yml"]
+  workflow_dispatch:
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the browser
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Run the Labs checks
+        run: python tools/qa/labs_test.py

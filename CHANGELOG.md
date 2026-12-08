@@ -294,6 +294,14 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
 
+### Life 1.3 — Dec 8, 2026
+*Labs, checked*
+
+- **Fixed: Recipes count their calories** counts ingredients as recipes list them (raw meat, dry pasta and rice, flour, canned goods, pantry staples). Five test recipes land within 2% of the USDA math.
+- **Fixed: Life reminders and Kinder habits** work together: no nudge on a rest day, and "N times a week" habits only nudge when the week is running out of days.
+- **Fixed: Grocery aisles** put juice with drinks and spices in the pantry.
+- **Behind the scenes:** automated checks for every Labs tool (`tools/qa/labs_test.py`), run on every update.
+
 ### Life 1.2 — Dec 8, 2026
 *Recipes from a link, and tighter rows*
 
