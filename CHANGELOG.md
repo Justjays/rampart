@@ -310,6 +310,13 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
 
+### Life 1.5.1 — Dec 8, 2026
+*No more frozen scans*
+
+- **Fixed: the scanner froze while looking up a barcode** when Open Food Facts was slow. Each try now has a 6-second limit (about 12 in all), with a Cancel button and the barcode shown; with no answer, the type-it-in form opens with the barcode kept.
+- 12-digit UPCs are also tried in their 13-digit form, and a busy (429/5xx) answer gets one retry.
+- Live reading paces itself to the phone's speed.
+
 ### Life 1.5 — Dec 8, 2026
 *A barcode scanner that reads small packages*
 
