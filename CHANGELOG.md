@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.8.3 — Dec 8, 2026
+*No more Pay page*
+
+- **Back to Labs:** Was I paid right?, Paystub details, Pick up a shift? and the Lean-paycheck plan (switched off; anything entered is kept).
+- **The Pay page is gone:** Year-to-date pay moved to Reports and the Due date balancer to Bills.
+
 ## 1.8.2 — Dec 8, 2026
 *Updates tell you what's new*
 

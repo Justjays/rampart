@@ -168,7 +168,7 @@ async def main():
             await pg.close()
 
         print("Every Labs tool and its new home opens without errors")
-        homes = ["pay", "bills", "goals", "labs", "lifetoday", "lifefood", "lifehabits", "lifelabs", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek"]
+        homes = ["reports", "bills", "goals", "labs", "lifetoday", "lifefood", "lifehabits", "lifelabs", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
             for pay in ["hourly", "salary"]:
                 pg, errs = await fresh(w, h)

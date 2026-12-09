@@ -78,13 +78,17 @@ Your year in money: what you earned, spent and kept, your top categories and pla
 
 <p align="center"><img src="images/labs-phone.png" width="260" alt="Labs"></p>
 
-Labs holds **experimental features** that may change or go away. Turn one on with its switch, and it opens right there. Right now Labs has the **Tax estimator** (this year's federal and state income tax, and whether you're on track for a refund or a bill), which stays in Labs until it has 2027 tax rules.
+Labs holds **experimental features** that may change or go away. Turn one on with its switch, and it opens right there. Anything you enter is kept even if you turn a tool off.
 
-Tools that have left Labs:
+Current Labs tools:
 
-- **Plan → Pay:** **Was I paid right?** and **Pick up a shift?** (hourly), **Paystub details**, the **Lean-paycheck plan**, **Year-to-date pay** and the **Due date balancer**.
-- **Progress:** **What would it take?** (how many overtime hours, shifts or paychecks it would take to reach a goal or pay off a debt).
-- **Bills:** **Money coming back** (refunds, returns, reimbursements and money people owe you).
+- **Was I paid right?** (hourly): check a paycheck against the hours you worked.
+- **Paystub details:** enter the lines from your paystub to see where your pay goes.
+- **Pick up a shift?** (hourly): what an extra shift really brings home, and what it could cover.
+- **Tax estimator:** this year's federal and state income tax, and whether you're on track for a refund or a bill.
+- **Lean-paycheck plan:** plan your bills against your lowest likely paycheck.
+
+Tools that have left Labs: **What would it take?** (bottom of Progress), **Money coming back** and the **Due date balancer** (bottom of Bills), and **Year-to-date pay** (Reports).
 
 ## Life
 
