@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.8.2 — Dec 8, 2026
+*Updates tell you what's new*
+
+- **What's new covers both sides:** after an update to Rampart or Life, a banner on Home and Life's Today shows what's new, built from the patch notes (it was hand-written and Rampart-only before).
+- **Update ready** names the versions that are coming, Life included.
+
 ## 1.8.1 — Dec 8, 2026
 *The + button follows you*
 
