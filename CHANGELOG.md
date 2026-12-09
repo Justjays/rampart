@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.8.1 — Dec 8, 2026
+*The + button follows you*
+
+- **On your phone, the + button logs food on Life pages** (and turns orange there), and adds a transaction everywhere else.
+- **Behind the scenes:** the page's security policy now allows WebAssembly (`'wasm-unsafe-eval'`), for Life's barcode reader. Only Rampart's own files can load, as before.
+
 ## 1.8 — Dec 8, 2026
 *Six Labs tools join the app*
 
@@ -303,6 +309,13 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 ## Life
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
+
+### Life 1.5 — Dec 8, 2026
+*A barcode scanner that reads small packages*
+
+- **Fixed: small packages scan.** UPC-E codes (the short 8-digit barcode on small packages) were checked as EAN-8 and quietly skipped. They're now expanded to their full UPC-A form, checked, and looked up that way.
+- **A new barcode reader:** zxing-wasm 3.1.8 (zxing-cpp for WebAssembly, MIT/Apache-2.0), served by Rampart and kept offline (`site/zxing_reader.wasm`). Reads tiny, sideways and upside-down codes at full detail. The old reader stays as a backup.
+- **Zoom (starts at 2× when the camera allows), a light button, Take a photo instead,** and a hint when it's still looking.
 
 ### Life 1.4 — Dec 8, 2026
 *Ten Labs tools join Life*

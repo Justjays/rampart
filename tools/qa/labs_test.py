@@ -55,6 +55,22 @@ CHECKS = {
   "Barcode scanning: check digits and UPC/EAN as the same product": """(() => {
     const ok = lpCodeOk('036000291452'), bad = lpCodeOk('036000291453'), same = lpCodeKey('0036000291452') === lpCodeKey('036000291452');
     return [ok && !bad && same, {ok, bad, same}]; })()""",
+  # UPC-E 0425261 + check 4 expands to UPC-A 042100005264 (0 42 1 0000 526 4). Read as EAN-8 its check would be 0, so
+  # before Life 1.5 every such code was rejected. Then: draw a small UPC-E and a small sideways UPC-A, and read them back.
+  "Barcode scanning: small UPC-E codes and sideways codes read": """(async () => {
+    const norm = [lpCodeNorm('04252614'), lpCodeNorm('0042100005264', 'UPCE'), lpCodeNorm('96385074'), lpCodeNorm('04252615')];
+    const L = {0:'0001101',1:'0011001',2:'0010011',3:'0111101',4:'0100011',5:'0110001',6:'0101111',7:'0111011',8:'0110111',9:'0001011'}, G = {}, R = {};
+    for (const k in L) { R[k] = L[k].replace(/./g, b => b === '0' ? '1' : '0'); G[k] = R[k].split('').reverse().join(''); }
+    const upce = '101' + 'EOEEOO'.split('').map((p, i) => (p === 'E' ? G : L)['425261'[i]]).join('') + '010101';
+    const upca = c => '101' + c.slice(0, 6).split('').map(d => L[d]).join('') + '01010' + c.slice(6).split('').map(d => R[d]).join('') + '101';
+    const frame = (bits, mod, turn) => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; const x = c.getContext('2d');
+      x.fillStyle = '#777'; x.fillRect(0, 0, 1920, 1080); const w = (bits.length + 18) * mod, h = 60 * mod; x.save(); x.translate(960, 540); if (turn) x.rotate(Math.PI / 2);
+      x.fillStyle = '#fff'; x.fillRect(-w / 2, -h / 2 - 10, w, h + 20); x.fillStyle = '#000'; [...bits].forEach((b, i) => { if (b === '1') x.fillRect(-w / 2 + (9 + i) * mod, -h / 2, mod, h); }); x.restore(); return c; };
+    const zx = await lpZxReady(); if (!zx) return [false, 'the WebAssembly reader did not load'];
+    const read = async c => { for (const crops of [[[.6, .45, 1400]], [[1, 1, 1920]], [[.32, .26, 0, 2.2]]]) { const r = await lpScanRead(c, 1920, 1080, null, crops, zx); if (r) return r; } return ''; };
+    const a = await read(frame(upce, 2, false)), b = await read(frame(upca('036000291452'), 2, true));
+    const ok = norm[0] === '042100005264' && norm[1] === '042100005264' && norm[2] === '96385074' && norm[3] === '' && a === '042100005264' && b === '036000291452';
+    return [ok, {norm, upce: a, sideways: b}]; })()""",
   "Food and money: groceries and eating out add up": """(() => {
     const cat = n => (S.categories.find(c => c.name === n) || {}).id;
     const g = cat('Groceries'), o = cat('Dining Out'); if (!g || !o) return [false, 'sample data lacks Groceries or Dining Out'];

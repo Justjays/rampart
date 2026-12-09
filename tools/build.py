@@ -19,7 +19,7 @@ s = head + sep + body
 scripts = re.findall(r'<script\b[^>]*>(.*?)</script\s*>', s, re.S | re.I)   # any spelling of a script tag counts, so none can slip past the count
 assert len(scripts) == 1, f"expected 1 inline script, found {len(scripts)}"
 h = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode()
-csp = ("default-src 'self'; script-src 'sha256-" + h + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+csp = ("default-src 'self'; script-src 'sha256-" + h + "' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
        "font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; "
        "media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'")
 stamp = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
