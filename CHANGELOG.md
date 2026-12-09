@@ -7,6 +7,7 @@ What changed in each Rampart release. The same notes are in the app under **your
 
 - **What's new covers both sides:** after an update to Rampart or Life, a banner on Home and Life's Today shows what's new, built from the patch notes (it was hand-written and Rampart-only before).
 - **Update ready** names the versions that are coming, Life included.
+- **An "Updated" notice** on whatever page the app opens to, on each device, whenever the app opens on a newer build than last time (small fixes included), with a What's new button.
 
 ## 1.8.1 — Dec 8, 2026
 *The + button follows you*
