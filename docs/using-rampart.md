@@ -1,9 +1,9 @@
 # Using Rampart: a short tour
 
-Rampart has three money areas, **Today**, **Plan** and **Progress**, plus **Labs**. Under them is **Life** (food, meals, habits and to-dos) with its own **Life Labs**, and **Settings** for both.
+Rampart has three money areas, **Today**, **Plan** and **Progress**, and under them **Life** (food, meals, habits and to-dos), with **Settings** for both at the bottom.
 
 - **On a phone**, the bar at the bottom has Today, Plan, the **+** button (add a transaction from anywhere), Progress and More. Each area's pages appear as tabs across the top.
-- **On a computer**, everything is in the sidebar on the left: your money pages, then Labs, then Life and Life Labs. Settings sits on its own at the very bottom.
+- **On a computer**, everything is in the sidebar on the left: your money pages, then Life. Settings sits on its own at the very bottom.
 
 Tap your initial in the top corner to open **your menu**: profiles, your save file, Life, Hide amounts, Install, Phone notifications, Safety copies, What's new, Settings and the theme.
 
@@ -74,21 +74,9 @@ How this month compares with last month, spending by category, **Something looks
 ### Year in review
 Your year in money: what you earned, spent and kept, your top categories and places, and your biggest purchase.
 
-## Labs
+## Extra tools
 
-<p align="center"><img src="images/labs-phone.png" width="260" alt="Labs"></p>
-
-Labs holds **experimental features** that may change or go away. Turn one on with its switch, and it opens right there. Anything you enter is kept even if you turn a tool off.
-
-Current Labs tools:
-
-- **Was I paid right?** (hourly): check a paycheck against the hours you worked.
-- **Paystub details:** enter the lines from your paystub to see where your pay goes.
-- **Pick up a shift?** (hourly): what an extra shift really brings home, and what it could cover.
-- **Tax estimator:** this year's federal and state income tax, and whether you're on track for a refund or a bill.
-- **Lean-paycheck plan:** plan your bills against your lowest likely paycheck.
-
-Tools that have left Labs: **What would it take?** (bottom of Progress), **Money coming back** and the **Due date balancer** (bottom of Bills), and **Year-to-date pay** (Reports).
+A few tools sit at the bottom of the pages they belong to: **What would it take?** on Progress (how many hours, shifts or paychecks it would take to reach a goal or pay off a debt), **Money coming back** and the **Due date balancer** on Bills, and **Year-to-date pay** on Reports.
 
 ## Life
 
@@ -101,9 +89,7 @@ Life is Rampart's food, meals and habits section, with three pages: **Today**, *
 - **Habits:** habits for the days you pick, with streaks, and to-dos with dates.
 - **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off and to-dos that are due, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
 
-Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanning**, and **a target that learns** (after about 3 weeks of logging and weigh-ins). In Meal planning: **From a link** (paste a recipe's web address and it's saved to Recipes, or paste its text), **Count its calories** on any recipe, **Food and money**, and the grocery list **by aisle** with a pantry. On Habits: **Kinder habits** (rest days, "3 times a week") and **Fasting**. On Today: **Your week in review**.
-
-**Life Labs** has **Household sharing**, which you switch on when you want it. Barcode scanning (only the barcode number goes to Open Food Facts), recipes from a link (only the link goes to your own relay) and household sharing (through your own relay, locked) are the only parts of Life that go online, and only when you switch them on.
+Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanning**, and **a target that learns** (after about 3 weeks of logging and weigh-ins). In Meal planning: **From a link** (paste a recipe's web address and it's saved to Recipes, or paste its text), **Count its calories** on any recipe, **Food and money**, and the grocery list **by aisle** with a pantry. On Habits: **Kinder habits** (rest days, "3 times a week"). On Today: **Your week in review**. Barcode scanning (only the barcode number goes to Open Food Facts) and recipes from a link (only the link goes to your relay) are the only parts of Life that go online, and only when you switch them on.
 
 ## Settings
 
@@ -114,7 +100,7 @@ Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanni
 | **Save & backup** | Your save file, backups, automatic safety copies, and **Your devices** (sync) |
 | **Accounts & pay** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
 | **App & display** | Theme (**Light**, **Dim** or **Dark**), accent (**Brass** or **Mono**), font, text size and alerts |
-| **Life** | Show or hide Life, your daily target, Life reminders, Life Labs, and Life's version and patch notes |
+| **Life** | Show or hide Life, your daily target, Life reminders, and Life's version and patch notes |
 | **Start over** | Erase all data in your profile and go back to first-time setup (make a backup first) |
 
 <p align="center"><img src="images/themes.png" width="300" alt="Theme and accent settings"></p>

@@ -1,5 +1,5 @@
 // Rampart offline support: keeps a copy of the app so it opens without internet.
-const CACHE = "rampart-1-8-3-life-1-5-1";
+const CACHE = "rampart-1-9-life-1-6";
 const FILES = ["./", "foods-usda.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-life-192.png", "zxing_reader.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "rampart-push").map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -18,14 +18,7 @@ PORT = 8799
 # Each check is JavaScript that returns [ok, detail]. It runs after sample data is loaded, in a fresh page.
 CHECKS = {
   # ---------------- Money Labs ----------------
-  "Was I paid right? flags short, extra and right": """(() => {
-    const tol = paidTol(1000), r = paidVerdict(1000, 1000), s = paidVerdict(1000, 1000 - tol - 5), m = paidVerdict(1000, 1000 + tol + 5);
-    return [r.k === 'right' && s.k === 'short' && m.k === 'more' && Math.abs(s.diff + tol + 5) < .01, {tol, r: r.k, s: [s.k, s.diff], m: [m.k, m.diff]}]; })()""",
-  "Lean-paycheck plan uses your own floor when you set one": """(() => { LEANP().floor = 1500; const f = leanFloor(); return [f.floor === 1500 && f.own, f]; })()""",
-  # 2026 federal, single, $60,000 wages: taxable 60,000 - 16,100 = 43,900.
-  # 10% of 12,400 = 1,240; 12% of (43,900 - 12,400) = 3,780; total 5,020.
-  "Tax estimator: 2026 federal brackets (single, $60k wages = $5,020)": """(() => { const t = bracketTax(60000 - FED.std.s, FED.b.s); return [Math.round(t) === 5020, t]; })()""",
-  # What would it take: $1,000 at overtime take-home of rate x 1.5 x (1 - deductions)
+    # What would it take: $1,000 at overtime take-home of rate x 1.5 x (1 - deductions)
   # Hourly at $20 with your deductions d: overtime take-home = 20 x 1.5 x (1 - d) an hour; $1,000 / that = the hours.
   # Salary: $1,000 / take-home per paycheck = the paychecks.
   "What would it take? hours (hourly) and paychecks (salary) match hand math": """(() => {
@@ -35,6 +28,13 @@ CHECKS = {
     S.payType = 'salary'; S.pay = Object.assign({}, S.pay || {freq: 'biweekly'}, {amount: 1600}); render();
     const wantP = Math.round(1000 / 1600 * 10) / 10, salary = document.querySelector('#view').innerText.includes(String(wantP));
     return [hourly && salary, {wh, otHr, wantH, hourly, wantP, salary}]; })()""",
+  # Cut for the public release: never live, even with an old "on" switch saved in the file, and gone from the sidebar.
+  "Cut features stay off, even with old switches saved": """(() => {
+    const L = LB(); ['tax', 'paid', 'stub', 'shift', 'lean'].forEach(k => L.on[k] = true); LPL().on.fast = true; LPL().on.household = true; LP().labs = {on: {household: true}};
+    const money = ['tax', 'paid', 'stub', 'shift', 'lean'].filter(k => labLive(k)), life = ['fast', 'household'].filter(k => lplOn(k) || lpLab(k));
+    view = 'lifehabits'; render(); const fasting = /Fasting/.test(document.querySelector('#view').innerText);
+    view = 'labs'; render(); const labsGone = view === 'dashboard', side = document.querySelector('#sidenav').innerText;
+    return [!money.length && !life.length && !fasting && labsGone && !/Labs/.test(side) && !hhLive(), {money, life, fasting, labsGone, side: side.replace(/\\n/g, ' | ')}]; })()""",
   "Turning a Money Labs tool off keeps its data": """(() => {
     const L = LB(); L.on.back = true; L.back = L.back || {}; const before = JSON.stringify(L.back); L.on.back = false; save(); const after = JSON.stringify(LB().back);
     return [before === after, {before: before.slice(0, 60)}]; })()""",
@@ -50,7 +50,6 @@ CHECKS = {
     for (let i = 21; i >= 1; i--) { const day = addDays(td, -i); d.log[day] = [{id: 'x' + i, name: 'Day', cal: 2000, p: 100, qty: 1, meal: 'lunch'}]; }
     for (let i = 21; i >= 0; i -= 3) d.weights.push({date: addDays(td, -i), lb: Math.round((200 - (21 - i) * 0.5 / 7) * 100) / 100});
     const a = lplAdapt(); return [a.ready && a.burn === 2250 && a.sug === 1750, {burn: a.burn, sug: a.sug, logged: a.logged}]; })()""",
-  "Fasting timer shows how long you've gone": """(() => { LPL().on.fast = true; LPL().fast = {start: Date.now() - 10 * 36e5 - 5 * 6e4, goal: 16}; const h = lplFastHTML(); return [/10h\\s*5m|10h 5m|10h 05m/.test(h.replace(/<[^>]*>/g, ' ')), h.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').slice(0, 120)]; })()""",
   # UPC-A 036000291452: odd places 0+6+0+2+1+5 = 14, x3 = 42; even places 3+0+0+9+4 = 16; 58 -> check digit 2.
   "Barcode scanning: check digits and UPC/EAN as the same product": """(() => {
     const ok = lpCodeOk('036000291452'), bad = lpCodeOk('036000291453'), same = lpCodeKey('0036000291452') === lpCodeKey('036000291452');
@@ -104,12 +103,6 @@ CHECKS = {
     const want = {'frozen peas': 'frozen', 'paper towels': 'home', 'chicken broth': 'pantry', 'peanut butter': 'pantry', 'ground beef': 'meat', 'eggs': 'dairy', 'cream cheese': 'dairy', 'tortillas': 'bakery',
       'bananas': 'produce', 'bell pepper': 'produce', 'orange juice': 'drinks', 'garlic powder': 'pantry', 'black pepper': 'pantry', 'ice cream': 'frozen', 'tomato sauce': 'pantry', 'coffee': 'drinks'};
     const bad = Object.entries(want).filter(([k, v]) => lplAisle(k) !== v).map(([k, v]) => `${k}: ${lplAisle(k)} (want ${v})`); return [!bad.length, bad]; })()""",
-  "Household sharing: merges item by item": """(() => {
-    const n = Date.now(), A = {items: {'g:1': {v: '"milk"', u: n - 5000}, 'r:1': {v: '"recipe v1"', u: n - 4000}, 'g:3': {v: '"bread"', u: n - 3000}}, tomb: {'g:4': n - 1000}, order: ['g:1', 'r:1', 'g:3']};
-    const B = {items: {'g:2': {v: '"eggs"', u: n - 4500}, 'r:1': {v: '"recipe v2"', u: n - 2000}, 'g:4': {v: '"apples"', u: n - 2000}, 'g:3': {v: '"bread"', u: n - 3000}}, tomb: {}, order: ['g:2', 'r:1', 'g:4', 'g:3']};
-    const M = hhMerge(A, B), C = hhMerge(M, {items: {'g:4': {v: '"apples again"', u: n}}, tomb: {}, order: ['g:4']});
-    const ok = M.items['g:1'] && M.items['g:2'] && M.items['r:1'].v === '"recipe v2"' && !M.items['g:4'] && M.tomb['g:4'] && Object.keys(M.items).length === 4 && C.items['g:4'] && !C.tomb['g:4'];
-    return [ok, {items: Object.keys(M.items), tomb: Object.keys(M.tomb), readded: !!C.items['g:4']}]; })()""",
   # Daily habit done on 0,1,2 days ago, rested 3 days ago, done 4 and 5, missed 6.
   # Kinder habits (always on since 1.4): the rest day doesn't break it, so the streak is 5, not 3.
   "Kinder habits: a rest day keeps the streak": """(() => {
@@ -168,7 +161,7 @@ async def main():
             await pg.close()
 
         print("Every Labs tool and its new home opens without errors")
-        homes = ["reports", "bills", "goals", "labs", "lifetoday", "lifefood", "lifehabits", "lifelabs", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek"]
+        homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
             for pay in ["hourly", "salary"]:
                 pg, errs = await fresh(w, h)

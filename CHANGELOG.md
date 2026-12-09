@@ -2,6 +2,13 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## 1.9 — Dec 8, 2026
+*Trimmed for the public release*
+
+### Removed
+- **Labs is closed:** the Tax estimator, Was I paid right?, Paystub details, Pick up a shift? and the Lean-paycheck plan are gone (yearly tax tables and paycheck modelling aren't kept up). Their data stays in the save file, and they stay off even if an old file has them switched on.
+- What would it take?, Money coming back, the Due date balancer and Year-to-date pay stay.
+
 ## 1.8.3 — Dec 8, 2026
 *No more Pay page*
 
@@ -322,6 +329,11 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 ## Life
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
+
+### Life 1.6 — Dec 8, 2026
+*Trimmed for the public release*
+
+- **Life Labs is closed:** the Fasting timer and Household sharing are gone. Their data stays in the save file.
 
 ### Life 1.5.1 — Dec 8, 2026
 *No more frozen scans*
