@@ -330,6 +330,12 @@ Rampart's first build was on November 14, 2026, and it was developed privately u
 
 Life, Rampart's food, meals and habits section, keeps its own version numbers.
 
+### Life 1.7 — Dec 10, 2026
+*Restaurant food, typed the way you say it*
+
+- Chick-fil-A and Bojangles menu items are built in and work offline.
+- Quick add understands lines like "I had an egg white grill from chick fila".
+
 ### Life 1.6 — Dec 8, 2026
 *Trimmed for the public release*
 
