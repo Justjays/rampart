@@ -121,6 +121,27 @@ CHECKS = {
     const d = LP(), td = todayISO(); d.log = {}; d.log[addDays(td, -2)] = [{id: 'w1', name: 'A', cal: 2000, qty: 1, meal: 'lunch'}]; d.log[addDays(td, -4)] = [{id: 'w2', name: 'B', cal: 1800, qty: 1, meal: 'lunch'}];
     const w = lplWeekData(); return [w.logged === 2 && Math.round(w.cal) === 1900, {logged: w.logged, cal: w.cal}]; })()""",
 
+  # ---------------- Life Labs being tested (Dec 11): recipe costs from prices, life goals ----------------
+  "Recipe costs and Life goals start off, even with sample data": """(() => {
+    const off = !lplOn('icost') && !lplOn('goals'); view = 'liferecipes'; render(); const shown = /a serving · \\$|Cost a serving/.test(document.querySelector('#view').innerText);
+    view = 'lifetoday'; render(); const goals = /Your goals/.test(document.querySelector('#view').innerText); return [off && !shown && !goals, {off, shown, goals}]; })()""",
+  # Sheet pan chicken (4 servings): 1.5 lb chicken at $3.99/lb = 5.985; 2 cups broccoli = 2 x 91 g = 182 g of a 12 oz (340.2 g)
+  # bag at $2.49 = 1.332; 2 sweet potatoes = 2 x 130 g = 260 g at $1.29/lb (453.6 g) = 0.739; 2 tbsp oil = 29.6 ml of
+  # 16.9 fl oz (499.7 ml) at $8.99 = 0.532. Total 8.59, a serving 2.15.
+  "Recipe costs: a recipe's cost a serving from ingredient prices matches hand math": """(() => {
+    LPL().on.icost = true; const r = LP().recipes.find(x => /Sheet pan/.test(x.name)), c = lpcRecipe(r);
+    const ok = c.priced === 4 && Math.abs(c.total - 8.59) < 0.01 && Math.abs(c.serv - 2.15) < 0.01 && Math.abs(lplCostServ(r) - c.serv) < 1e-9;
+    LPL().on.icost = false; const typed = lplCostServ(r) === r.cost / r.servings; return [ok && typed, {total: c.total, serv: c.serv, typed}]; })()""",
+  # Grocery: "2 lb chicken breast" at $3.99/lb = 7.98; "Shredded cheese" has no amount, so one 8 oz bag = 3.49.
+  "Recipe costs: grocery items cost the amount listed, or one package": """(() => {
+    LPL().on.icost = true; const a = lpcGroc({text: '2 lb chicken breast'}), b = lpcGroc({text: 'Shredded cheese'}), c = lpcGroc({text: 'Paper towels'});
+    return [Math.abs(a - 7.98) < 0.001 && b === 3.49 && c === null, {a, b, c}]; })()""",
+  # Lose from 192 to 175 by 5s: milestones 190, 185, 180, then 175. A weigh-in at 183 reaches 190 and 185, and is 9/17 = 53% there.
+  "Life goals: weight milestones tick off from weigh-ins": """(() => {
+    LPL().on.goals = true; const td = todayISO(), d = LP(); d.weights = [{date: addDays(td, -20), lb: 192}, {date: td, lb: 183}];
+    const g = {id: 'g1', kind: 'weight', name: 'Get to 175', start: 192, target: 175, made: addDays(td, -20), ms: [190, 185, 180, 175].map(v => ({id: 'm' + v, at: v}))}; LPL().goals = [g];
+    const s = lpgState(g), got = s.ms.filter(m => m.doneOn).map(m => m.at); return [got.join() === '190,185' && s.pct === 53 && s.left === 8, {got, pct: s.pct, left: s.left}]; })()""",
+
   # ---------------- Life basics the Labs tools lean on ----------------
   # Navy, male, height 70, neck 16.5, waist 40: 86.010 log10(23.5) - 70.041 log10(70) + 36.76 = 25.45%.
   "Your body: Navy body fat and BMI": """(() => {
@@ -161,7 +182,7 @@ async def main():
             await pg.close()
 
         print("Every Labs tool and its new home opens without errors")
-        homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek"]
+        homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek", "liferecipes", "lifelabs"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
             for pay in ["hourly", "salary"]:
                 pg, errs = await fresh(w, h)
