@@ -12,7 +12,7 @@ What changed in each Rampart release. The same notes are in the app under **your
 - **A shorter Today:** calories, check-in, list and dinner tonight. Week in review moved to Habits.
 - **Cook mode** and **½×, 2×, 3×** scaling on recipes.
 - **Hours slept**, past-day editing and an optional evening check-in reminder.
-- Every page now has a header with its icon, name and date (on computers).
+- Every page now has a header with its icon and name (on computers); the date shows only where it matters.
 - **Color choices** under Settings, App & display.
 
 ### Fixed

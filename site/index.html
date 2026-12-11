@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-11nxhRN61cwfiT00vPNQkRbgVL/K0SO5YlVQ2XAr19o=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="a96e04327e6b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oUeWxSTZm8idiefvnm0YADPZ6mgEuR3/8EnqnPGl4Ds=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="b587cc01b60d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10023,12 +10023,13 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // On a computer, Home opens with a large logo, the name and today's date in the top left, beside your buttons, and the
 // sidebar keeps only the small logo tile. Life's Today page gets the same header in Life's orange. Phones keep the top bar.
 // Every other page gets the same header with its own sidebar icon and name (orange for Life)
+const DATED_PAGES = ["bills", "lifehabits"];   // pages about what is due today (Home and Life Today show the date too)
 function pageBrandHTML(){
   const item = [...SIDENAV.flatMap(([, it]) => it), ...SIDE_FOOT].find(x => x[0] === view);
   const key = item ? item[2] : PAGE_ICON[view] || PAGE_ICON[groupOf(view)] || (isLife(view) ? "sun" : "home");
   const name = view === "settings" ? "Settings" : item ? item[1] : sectionLabel() || TITLES[view] || $("#title").textContent;
   const date = new Date().toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"});
-  return `<div class="hb-logo hb-tile ${isLife(view) ? "life" : ""}">${icon(key)}</div><div class="hb-text"><b>${esc(name || "")}</b><span>${date}</span></div>`;
+  return `<div class="hb-logo hb-tile ${isLife(view) ? "life" : ""}">${icon(key)}</div><div class="hb-text"><b>${esc(name || "")}</b>${DATED_PAGES.includes(view) ? `<span>${date}</span>` : ""}</div>`;
 }
 function homeBrandHTML(){
   if (view !== "dashboard" && view !== "lifetoday") return pageBrandHTML();
