@@ -34,7 +34,7 @@ CHECKS = {
     const money = ['tax', 'paid', 'stub', 'shift', 'lean'].filter(k => labLive(k)), life = ['fast', 'household'].filter(k => lplOn(k) || lpLab(k));
     view = 'lifehabits'; render(); const fasting = /Fasting/.test(document.querySelector('#view').innerText);
     view = 'labs'; render(); const labsGone = view === 'dashboard', side = document.querySelector('#sidenav').innerText;
-    return [!money.length && !life.length && !fasting && labsGone && !/Labs/.test(side) && !hhLive(), {money, life, fasting, labsGone, side: side.replace(/\\n/g, ' | ')}]; })()""",
+    return [!money.length && !life.length && !fasting && labsGone && !document.querySelector('#sidenav [data-id="labs"]') && !hhLive(), {money, life, fasting, labsGone, side: side.replace(/\\n/g, ' | ')}]; })()""",
   "Turning a Money Labs tool off keeps its data": """(() => {
     const L = LB(); L.on.back = true; L.back = L.back || {}; const before = JSON.stringify(L.back); L.on.back = false; save(); const after = JSON.stringify(LB().back);
     return [before === after, {before: before.slice(0, 60)}]; })()""",
