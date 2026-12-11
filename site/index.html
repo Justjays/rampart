@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hf99DKhAz3SCYfikajxgIBO1UZVMPkJ3xwSoFLrZ4r4=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="df6f570f11ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-11nxhRN61cwfiT00vPNQkRbgVL/K0SO5YlVQ2XAr19o=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="a96e04327e6b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1718,7 +1718,10 @@ td.c-name > .cat-ico{vertical-align:-8px}
   nav .brand{font-size:0 !important;gap:0 !important;padding:2px 12px 10px !important}   /* just the tile: the name lives on Home's header */
   .hbrand:not([hidden]){display:flex;align-items:center;gap:16px;margin-right:auto;min-width:0}
   .hb-logo{width:56px;height:56px;flex:none;border-radius:15px;box-shadow:0 8px 28px rgba(127,211,168,.16)}
-  .hbrand:has(#hbLifeRing) .hb-logo{box-shadow:0 8px 28px rgba(255,149,0,.18)}
+  .hbrand:has(#hbLifeRing) .hb-logo, .hb-tile.life{box-shadow:0 8px 28px rgba(255,149,0,.18)}
+  .hb-tile{box-sizing:border-box;display:grid;place-items:center;background:#000;color:#A6E6C6;border:1.5px solid rgba(127,211,168,.55)}
+  .hb-tile.life{color:#FFB347;border-color:rgba(255,179,71,.55)}
+  .hb-tile .ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .hb-text{display:flex;flex-direction:column;gap:2px;min-width:0}
   .hb-text b{font-family:var(--sys-d);font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
   .hb-text span{font-size:14.5px;color:var(--muted);font-weight:500}
@@ -2868,7 +2871,6 @@ button.lp-row:hover{background:var(--hover)}
   <div class="subnav" id="subnav"></div>
 </nav>
 <main>
-  <div class="subnav-d" id="subnavD"></div>
   <header>
     <div class="hbrand" id="hbrand" hidden></div>
     <div class="titlewrap"><h1 id="title"></h1><div class="subtitle" id="subtitle"></div></div>
@@ -2879,6 +2881,7 @@ button.lp-row:hover{background:var(--hover)}
     </div>
     <button class="btn iconbtn-lg" data-act="privacy" title="Hide amounts (privacy mode)" aria-label="Privacy mode"><svg class="i eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10.4 10.4 0 0 0 5.4-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button class="btn primary" id="headAct" data-act="addTx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;stroke-width:2.2"><path d="M12 5v14M5 12h14"/></svg><span>Add transaction</span></button>
   </header>
+  <div class="subnav-d" id="subnavD"></div>
   <div id="filebar"></div>
   <div id="view"></div>
   <footer class="appfoot" id="appFoot"></footer>
@@ -4102,10 +4105,10 @@ function render(){
   _tc = {}; try { syncAccts(); } catch(e) {}
   try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"], lifetoday: ["lpAdd", "Log food"], lifefood: ["lpAdd", "Log food"], lifemeals: ["lpRecipeEdit", "Add recipe"], liferecipes: ["lpRecipeEdit", "Add recipe"], lifehabits: ["lpHabitEdit", "Add habit"]}, ha = HA[view], hb = $("#headAct");
     if (hb) { hb.style.display = ha ? "" : "none"; if (ha) { hb.dataset.act = ha[0]; hb.querySelector("span").textContent = ha[1]; } } } catch(e) {}
-  try { const hb = $("#hbrand"), on = view === "dashboard" || view === "lifetoday"; if (hb) { hb.hidden = !on; hb.innerHTML = on ? homeBrandHTML() : ""; } } catch(e) {}
   try { const tb = document.querySelector(".tabbar .tab-add"), life = typeof isLife === "function" && (isLife(view) || view === "lifelabs");
     if (tb) { tb.dataset.act = life ? "lpAdd" : "addTx"; tb.setAttribute("aria-label", life ? "Log food" : "Add transaction"); tb.classList.toggle("life", life); } } catch(e) {}
   $("#title").textContent = sectionLabel() || (GROUPS[GROUP_OF[view]] || {}).title || TITLES[view];
+  try { const hb = $("#hbrand"); if (hb) { hb.innerHTML = homeBrandHTML(); hb.hidden = !hb.innerHTML; } } catch(e) {}
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
@@ -10019,7 +10022,16 @@ function hideSplash(){ const s = document.getElementById("splash"); if (!s) retu
 // ================= HOME BRAND (desktop, Rampart 1.7.1) =================
 // On a computer, Home opens with a large logo, the name and today's date in the top left, beside your buttons, and the
 // sidebar keeps only the small logo tile. Life's Today page gets the same header in Life's orange. Phones keep the top bar.
+// Every other page gets the same header with its own sidebar icon and name (orange for Life)
+function pageBrandHTML(){
+  const item = [...SIDENAV.flatMap(([, it]) => it), ...SIDE_FOOT].find(x => x[0] === view);
+  const key = item ? item[2] : PAGE_ICON[view] || PAGE_ICON[groupOf(view)] || (isLife(view) ? "sun" : "home");
+  const name = view === "settings" ? "Settings" : item ? item[1] : sectionLabel() || TITLES[view] || $("#title").textContent;
+  const date = new Date().toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"});
+  return `<div class="hb-logo hb-tile ${isLife(view) ? "life" : ""}">${icon(key)}</div><div class="hb-text"><b>${esc(name || "")}</b><span>${date}</span></div>`;
+}
 function homeBrandHTML(){
+  if (view !== "dashboard" && view !== "lifetoday") return pageBrandHTML();
   const life = view === "lifetoday", src = document.querySelector("nav .brand svg"); if (!src) return "";
   let svg = src.outerHTML.replace(/rpRing/g, life ? "hbLifeRing" : "hbRing").replace('class="logo"', 'class="hb-logo" aria-hidden="true"');
   if (life) svg = svg.replace("#A6E6C6", "#FFD68C").replace("#9DC3F0", "#FF9500").replace("#7FD3A8", "#FFB347");
