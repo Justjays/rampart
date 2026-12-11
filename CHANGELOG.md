@@ -2,6 +2,21 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## Life 1.8 — Dec 10, 2026
+*Recipes get a home, and a journal*
+
+### New
+- **Recipes** is its own page, with categories, search and filters.
+- **How was today?** on Life's Today page: mood, tags and a note, with a year-in-color view.
+- **Routines:** ordered checklists, made on Habits and ticked off on Today.
+- **A shorter Today:** calories, check-in, list and dinner tonight. Week in review moved to Habits.
+- **Cook mode** and **½×, 2×, 3×** scaling on recipes.
+- **Hours slept**, past-day editing and an optional evening check-in reminder.
+- **Color choices** under Settings, App & display.
+
+### Fixed
+- On phones, a habit's menu button stays beside its name.
+
 ## 1.9 — Dec 8, 2026
 *Trimmed for the public release*
 

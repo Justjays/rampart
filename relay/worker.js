@@ -264,7 +264,8 @@ function shape(r, url) {
     const mins = (p ? p[1] * 60 : 0) + (q ? +q[1] : 0) + (c ? c[1] * 60 : 0) + (d ? +d[1] : 0); return mins ? dur(`PT${mins}M`) : ""; })();
   const n = r.nutrition || {}, cal = num(n.calories);
   const nutrition = cal ? { cal, p: num(n.proteinContent), c: num(n.carbohydrateContent), f: num(n.fatContent) } : null;
-  return { name: name.slice(0, 120), servings: y, time: total, ing, steps: st, nutrition, site: url.hostname.replace(/^www\./, ""), url: url.href };
+  const category = clean([].concat(r.recipeCategory || []).join(", ")).slice(0, 80);
+  return { name: name.slice(0, 120), category, servings: y, time: total, ing, steps: st, nutrition, site: url.hostname.replace(/^www\./, ""), url: url.href };
 }
 async function readCapped(res) {
   const rd = res.body.getReader(), parts = []; let n = 0;
