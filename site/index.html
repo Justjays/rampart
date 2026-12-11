@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ie4JJPw27oeBGX01zAVP97dGDE6h79nx0SFC+ZYnpQc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="5c44698dafec">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/LXkvlBJn6IaWXS+8lI/CF625o5Svh9qQHmbioQI94U=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="f73bf777c420">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2798,6 +2798,20 @@ button.lp-row:hover{background:var(--hover)}
 .lp-h2r{display:flex;align-items:center;gap:12px}
 .lp-habit .lp-main{flex:1 1 200px}
 .lp-habit .lp-dots{margin-left:auto}
+
+/* Color choices (Settings > Theme). Mint is the default Welcome look; good/bad colors stay green and blush in every choice. */
+:root[data-accent=welcome][data-tone=ocean] body{--accent:#7CC4F5;--accent-2:#A9DAFB;--accent-ink:#08151F;--accent-text:#7CC4F5;--accent-soft:rgba(124,196,245,.12);--accent-line:rgba(124,196,245,.32);--blue:#9FD8D0;--hero:linear-gradient(135deg,#1C3F63 0%,#232F5C 100%)}
+:root[data-accent=welcome][data-tone=ocean] .btn.primary{color:#08151F;box-shadow:0 8px 18px -12px rgba(124,196,245,.7)}
+:root[data-accent=welcome][data-tone=lavender] body{--accent:#C0AEF5;--accent-2:#D6CAFA;--accent-ink:#150F26;--accent-text:#C0AEF5;--accent-soft:rgba(192,174,245,.12);--accent-line:rgba(192,174,245,.32);--blue:#B4C4F5;--hero:linear-gradient(135deg,#3A2F63 0%,#27335C 100%)}
+:root[data-accent=welcome][data-tone=lavender] .btn.primary{color:#150F26;box-shadow:0 8px 18px -12px rgba(192,174,245,.7)}
+:root[data-accent=welcome][data-tone=rose] body{--accent:#F2A7C3;--accent-2:#F8C6D9;--accent-ink:#230F18;--accent-text:#F2A7C3;--accent-soft:rgba(242,167,195,.12);--accent-line:rgba(242,167,195,.32);--blue:#C9BBF2;--hero:linear-gradient(135deg,#5A2A45 0%,#392C58 100%)}
+:root[data-accent=welcome][data-tone=rose] .btn.primary{color:#230F18;box-shadow:0 8px 18px -12px rgba(242,167,195,.7)}
+:root[data-accent=welcome][data-tone=gold] body{--accent:#E6C277;--accent-2:#F1D8A2;--accent-ink:#1C1507;--accent-text:#E6C277;--accent-soft:rgba(230,194,119,.12);--accent-line:rgba(230,194,119,.32);--blue:#D9CBB0;--hero:linear-gradient(135deg,#4F3F1E 0%,#37301F 100%)}
+:root[data-accent=welcome][data-tone=gold] .btn.primary{color:#1C1507;box-shadow:0 8px 18px -12px rgba(230,194,119,.7)}
+.tone-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tone-grid .btn i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px}
+.tone-grid .btn.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+@media (max-width:700px){ .lp-habit .lp-main{flex:1 1 0;min-width:0} }
 </style>
 </head>
 <body>
@@ -7450,7 +7464,7 @@ views.settings = () => {
   if (stTab === "app") body = `
     ${pnSection("Display")}
     <div class="grid g2 st-grid">
-      <div class="card st-card st-themes"><h2>Theme</h2><p class="note" style="margin:0">Rampart uses one look: Welcome, on a dark base.</p></div>
+      <div class="card st-card st-themes"><h2>Color</h2><p class="note" style="margin:0">Pick the color for buttons, highlights and cards. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Color">${TONES.map(([k, n, c]) => `<button type="button" class="btn small ${curTone() === k ? "on" : ""}" data-tone-set="${k}" aria-pressed="${curTone() === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="card st-card st-themes"><h2>Font</h2><div class="pal-grid font-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="pal font-opt ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}"><span class="font-aa" ${F.fam ? `data-ff="${k}"` : ""}>Aa $1,284</span><b>${F.name}</b><span>${F.desc}</span></button>`).join("")}</div><p class="note small" style="margin:0">Saved on this device only. The fonts are built into Rampart, so they work offline.</p></div>
       <div class="card st-card st-themes"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
         <label class="check" style="margin-top:12px"><input type="checkbox" data-act="toggleFit" ${fitOn() ? "checked" : ""}> <span>Grow with the window: the wider the window, the bigger everything gets</span></label><p class="note small" style="margin-bottom:0">Saved on this device only. Phones and tablets use the device's own text size.</p></div>
@@ -12015,6 +12029,8 @@ const PALETTES = {
 const ACCENTS = {
   welcome: {name: "Welcome", desc: "Sage, sky and blush on a dark base", light: "#7FD3A8", dark: "#7FD3A8", sw: ["#7FD3A8", "#9DC3F0"]},
 };const curAccent = () => "welcome";
+const TONE_KEY = "rampart-tone", TONES = [["mint","Mint","#7FD3A8"],["ocean","Ocean","#7CC4F5"],["lavender","Lavender","#C0AEF5"],["rose","Rose","#F2A7C3"],["gold","Gold","#E6C277"]];   // the color choice, kept per device
+const curTone = () => { try { const t = localStorage.getItem(TONE_KEY); return TONES.some(x => x[0] === t) ? t : "mint"; } catch(e) { return "mint"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
 // Every earlier theme opens as Dark (they were all dark themes)
 const curPalette = () => "dark";
@@ -12027,7 +12043,8 @@ const curPaletteOld = () => {
 };
 function applyTheme(){
   const p = curPalette(), P = PALETTES[p], root = document.documentElement;
-  root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent();
+  root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent(); root.dataset.tone = curTone();
+  $$("[data-tone-set]").forEach(b => { b.classList.toggle("on", b.dataset.toneSet === curTone()); b.setAttribute("aria-pressed", b.dataset.toneSet === curTone()); });
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", P.meta);
   $$("[data-palette-set]").forEach(b => { b.classList.toggle("on", b.dataset.paletteSet === p); b.setAttribute("aria-pressed", b.dataset.paletteSet === p); });
   $$("[data-accent-set]").forEach(b => { b.classList.toggle("on", b.dataset.accentSet === root.dataset.accent); b.setAttribute("aria-pressed", b.dataset.accentSet === root.dataset.accent); });
@@ -12035,6 +12052,7 @@ function applyTheme(){
   $$(".avm-pal [data-palette-set]").forEach(b => { const k = b.dataset.paletteSet; b.style.background = `linear-gradient(135deg,${PALETTES[k].sw[0]} 50%,${accentFor(k)} 50%)`; });
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-accent-set]"); if (b) { try { localStorage.setItem(ACCENT_KEY, b.dataset.accentSet); } catch(err) {} applyTheme(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-tone-set]"); if (b) { try { localStorage.setItem(TONE_KEY, b.dataset.toneSet); } catch(err) {} applyTheme(); } });
 mq.addEventListener("change", applyTheme);
 document.addEventListener("click", e => { const b = e.target.closest("[data-palette-set]"); if (b) { try { localStorage.setItem(PALETTE_KEY, b.dataset.paletteSet); } catch(err) {} applyTheme(); } });
 if (mergeHistoryIntoLedger()) persistQuiet();
