@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VRKHKaRUSxkDeobVUyn3+cC3ZYJhPMekj+yaWHctWQc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="a206fa5fb932">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QhAP6b5xhMoCzHj5xejYVBqiB93xCRpidFqv4n7rt+E=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="2705b5b32799">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3263,7 +3263,38 @@ function unmarkTx(v){   // undoing "paid": remove only a payment the app made it
   const t = S.transactions.find(x => x.id === v);
   if (t && t.billPay && t.src !== "bank" && !t.bankDesc) S.transactions = S.transactions.filter(x => x !== t);
 }
-function payOb(key, actual){
+// ---- Labs (off by default): "Mark paid" can also take the bill out of a balance you pick ----
+// Only in "Only when I update them" mode. Each change is written down on the bill (b.balAdj[ym]) with the time of the
+// balance it changed, so un-marking puts the money back only if you haven't updated that balance yourself since.
+// The balance's "updated" time is never moved, so payday and freshness checks still go by your own last update.
+const billBalOn = () => !!S.billBal && !balAuto();
+const billBalAccts = () => openAccts().filter(a => S.acctBal && S.acctBal[a.id] && Number.isFinite(S.acctBal[a.id].amount));
+const billBalAmt = (b, ym, actual) => { const a = actual !== undefined ? actual : effAmount(b, ym); return r2(b.split ? a * shareOf(b) : a); };
+function billBalField(b, amt){
+  const L = billBalAccts(); if (!billBalOn() || !L.length || !(amt > 0)) return "";
+  const pick = L.some(a => a.id === b.balAcct) ? b.balAcct : L.some(a => a.id === "checking") ? "checking" : L[0].id;
+  const age = id => { const st = S.acctBal[id]; return st && st.at ? balAge(st.at) : ""; };
+  return `<div class="field bb-field"><label>Take ${money(amt)} out of</label><select name="bbAcct" id="bbAcct">${L.map(a => { const v = r2(S.acctBal[a.id].amount), card = a.type === "credit";
+      return `<option value="${esc(a.id)}" ${a.id === pick ? "selected" : ""}>${esc(a.name)}: ${card ? `${money(-v)} owed → ${money(-r2(v - amt))}` : `${money(v)} → ${money(r2(v - amt))}`}</option>`; }).join("")}
+      <option value="">Don't change any balance</option></select>
+    <span class="muted small">Last updated: ${L.map(a => `${esc(a.name)} ${age(a.id)}`).join(" · ")}. Pick <b>Don't change any balance</b> if you already updated it after paying this bill, so it isn't taken out twice.</span></div>`;
+}
+function billBalApply(b, ym, fd, amt){
+  const id = fd && fd.bbAcct; if (!billBalOn() || !id || !(amt > 0)) return null;
+  const st = S.acctBal && S.acctBal[id]; if (!st || !acctOf(id) || isClosed(id)) return null;
+  st.amount = r2(st.amount - amt); b.balAcct = id;
+  b.balAdj = b.balAdj || {}; b.balAdj[ym] = {acct: id, amt: r2(amt), at: st.at};
+  return {id, now: st.amount};
+}
+// Undo a bill's balance change. Returns a message, or "" if there was nothing to undo.
+function billBalUndo(b, ym){
+  const r = b && b.balAdj && b.balAdj[ym]; if (!r) return "";
+  delete b.balAdj[ym]; if (!Object.keys(b.balAdj).length) delete b.balAdj;
+  const st = S.acctBal && S.acctBal[r.acct], name = ACCTS[r.acct] || "that account";
+  if (st && st.at === r.at && Number.isFinite(r.amt)) { st.amount = r2(st.amount + r.amt); return `Put ${money(r.amt)} back in ${name}`; }
+  return `${name} was updated since, so it wasn't changed`;
+}
+function payOb(key, actual, fdBal){
   if (key.startsWith("s|")) return paySharedOb(key);
   if (key.startsWith("b|") && actual === undefined) {
     const [, id, ym] = key.split("|"), b = S.bills.find(v => v.id === id);
@@ -3271,20 +3302,32 @@ function payOb(key, actual){
       const est = effAmount(b, ym), h = billHistory(b), recent = Object.keys(h).filter(k => k < ym).sort().slice(-4);
       modal(`${b.name} · ${monthLabel(ym, {month: "long"})}`, `<div class="field"><label>How much was the bill?</label><input name="amt" inputmode="decimal" required value="${esc(est.toFixed(2))}"></div>
         <p class="note" style="margin-top:0">${h[ym] !== undefined ? "You entered this amount earlier." : `Rampart planned ${money(est)}, from ${varEstimate(b, ym).how}.`}${recent.length ? ` Recent bills: ${recent.map(k => `${monthLabel(k, {month: "short"})} ${money(h[k])}`).join(" · ")}.` : ""}</p>
-        <p class="note small" style="margin-bottom:0">Each month you enter teaches Rampart what this bill usually costs.</p>`, fd => {
+        <p class="note small" style="margin-bottom:0">Each month you enter teaches Rampart what this bill usually costs.</p>${billBalField(b, billBalAmt(b, ym, est))}`, fd => {
         const a = num(fd.amt); if (a <= 0) { alertField("amt", "Enter the amount"); return false; }
-        b.amounts = b.amounts || {}; b.amounts[ym] = r2(a); payOb(key, r2(a));
+        b.amounts = b.amounts || {}; b.amounts[ym] = r2(a); payOb(key, r2(a), fd || {});
       }, "Mark paid");
+      if (billBalOn()) setTimeout(() => { const i = $("#mform [name=amt]"), sel = $("#bbAcct"); if (!i || !sel) return;
+        i.addEventListener("input", () => { const a = num(i.value), amt = billBalAmt(b, ym, a > 0 ? a : 0); const w = document.createElement("div"); w.innerHTML = billBalField(b, amt);
+          const ns = w.querySelector("select"), keep = sel.value; if (!ns) return; sel.innerHTML = ns.innerHTML; sel.value = keep; const lb = sel.closest(".field").querySelector("label"); if (lb) lb.textContent = `Take ${money(amt)} out of`; }); }, 40);
       setTimeout(() => { const i = $("#mform [name=amt]"); if (i) i.select(); }, 30);
       return;
     }
+  }
+  if (key.startsWith("b|") && fdBal === undefined && billBalOn()) {
+    const [, id, ym] = key.split("|"), b = S.bills.find(v => v.id === id);
+    if (b && !b.payroll && !b.paid[ym]) { const amt = billBalAmt(b, ym, actual), f = billBalField(b, amt);
+      if (f) { modal(`Mark ${b.name} paid`, `<p class="note" style="margin-top:0">${esc(monthLabel(ym, {month: "long"}))} · ${money(amt)}</p>${f}`, fd => { payOb(key, actual, fd); }, "Mark paid"); return; } }
   }
   if (key.startsWith("d|")) { const [, gid, iid] = key.split("|"), g = S.goals.find(x => x.id === gid), d = g && (iid ? (g.items || []).find(i => i.id === iid) : g); if (d) { contribPrefill = d.current; actions.contrib(iid ? `${gid}|${iid}` : gid); } return; }
   const [k, id, x] = key.split("|");
   if (k === "b") {
     const b = S.bills.find(v => v.id === id), ym = x; if (!b || b.payroll) return;
-    if (b.paid[ym]) { unmarkTx(b.paid[ym]); delete b.paid[ym]; }
-    else b.paid[ym] = markStamp(ym, effDate(b, ym));
+    if (b.paid[ym]) { unmarkTx(b.paid[ym]); delete b.paid[ym]; const m = billBalUndo(b, ym); if (m) { save(); toast(`${b.name} marked unpaid. ${m}`); return; } }
+    else {
+      b.paid[ym] = markStamp(ym, effDate(b, ym));
+      const r = billBalApply(b, ym, fdBal, billBalAmt(b, ym, actual));
+      if (r) { save(); toast(`${b.name} paid. ${ACCTS[r.id]} is now ${isCard(r.id) ? money(-r.now) + " owed" : money(r.now)}`, () => payOb(key)); return; }
+    }
   } else {
     const pl = S.plans.find(v => v.id === id), p = pl && pl.payments.find(v => v.id === x); if (!p) return;
     if (p.txId) { unmarkTx(p.txId); delete p.txId; }
@@ -4404,7 +4447,7 @@ const actions = {
     const t = S.transactions.find(x => x.id === id);
     if (!t || !await ask(`Delete "${t.desc || "transaction"}" (${money(t.amount)})?`)) return;
     S.transactions = S.transactions.filter(x => x.id !== id);
-    S.bills.forEach(b => { for (const m in b.paid) if (b.paid[m] === id) delete b.paid[m]; });
+    S.bills.forEach(b => { for (const m in b.paid) if (b.paid[m] === id) { delete b.paid[m]; billBalUndo(b, m); } });
     S.plans.forEach(pl => pl.payments.forEach(p => { if (p.txId === id) delete p.txId; }));
     if (t.hasPhoto) delPhoto(t);
     save();
@@ -5308,8 +5351,9 @@ const balAuto = () => !!S.balAuto;   // default: balances only change when you u
 function acctBalance(a){
   const st = S.acctBal && S.acctBal[a]; if (!st) return null;
   if (!balAuto()) return r2(st.amount);
-  let b = st.amount;
-  for (const t of S.transactions) if ((t.acct || "checking") === a && t.created > st.at && !t.billPay) b += t.type === "income" ? t.amount : -t.amount;
+  let b = st.amount; const took = new Set();
+  for (const x of S.bills) for (const [ym, r] of Object.entries(x.balAdj || {})) if (r && r.acct === a && r.at === st.at && x.paid[ym]) took.add(x.paid[ym]);
+  for (const t of S.transactions) if ((t.acct || "checking") === a && t.created > st.at && !t.billPay && !took.has(t.id)) b += t.type === "income" ? t.amount : -t.amount;
   for (const x of S.xfers) if (x.created > st.at) { if (x.from === a) b -= x.amount; if (x.to === a) b += x.amount; }
   return r2(b);
 }
@@ -5995,7 +6039,7 @@ Object.assign(actions, {
       <div class="field"><label>Turn it back on</label><select name="len"><option value="">When I resume it</option><option value="1">After 1 month</option><option value="2">After 2 months</option><option value="3">After 3 months</option><option value="6">After 6 months</option></select></div>`, fd => {
       const len = parseInt(fd.len) || 0;
       b.pause = {from: fd.from, until: len ? addMonths(fd.from, len) : null, at: todayISO()};
-      if (b.paid[fd.from] && isMark(b.paid[fd.from])) delete b.paid[fd.from];
+      if (b.paid[fd.from] && isMark(b.paid[fd.from])) { delete b.paid[fd.from]; billBalUndo(b, fd.from); }
       save(); toast(`${b.name} paused`, () => { delete b.pause; save(); });
     }, "Pause");
   },
@@ -7238,7 +7282,10 @@ function pkgShape(d){
     d.xfers = d.xfers.filter(x => okDate(x.date) && fin(x.amount) && acctIds.has(x.from) && acctIds.has(x.to) && x.from !== x.to);
     d.xfers.forEach(x => x.amount = Math.abs(Number(x.amount)));
     d.categories.forEach(c => { c.name = typeof c.name === "string" && c.name.trim() ? c.name : "Category"; if (c.budget !== undefined && !fin(c.budget)) c.budget = 0; });
-    d.bills.forEach(b => { b.name = typeof b.name === "string" && b.name.trim() ? b.name : "Bill"; if (!fin(b.amount)) b.amount = 0; else b.amount = Number(b.amount); if (!isObj(b.paid)) b.paid = {}; });
+    d.bills.forEach(b => { b.name = typeof b.name === "string" && b.name.trim() ? b.name : "Bill"; if (!fin(b.amount)) b.amount = 0; else b.amount = Number(b.amount); if (!isObj(b.paid)) b.paid = {};
+      if (b.balAdj !== undefined) { if (!isObj(b.balAdj)) delete b.balAdj; else { for (const [k, r] of Object.entries(b.balAdj)) if (!/^\d{4}-\d{2}$/.test(k) || !isObj(r) || typeof r.acct !== "string" || !fin(r.amt) || Number(r.amt) <= 0 || !fin(r.at)) delete b.balAdj[k]; else { r.amt = Number(r.amt); r.at = Number(r.at); } if (!Object.keys(b.balAdj).length) delete b.balAdj; } }
+      if (b.balAcct !== undefined && typeof b.balAcct !== "string") delete b.balAcct; });
+    d.billBal = d.billBal === true;
     d.goals.forEach(g => { g.name = typeof g.name === "string" && g.name.trim() ? g.name : "Goal"; if (g.items !== undefined) list(g, "items"); });
     d.plans.forEach(p => { p.name = typeof p.name === "string" ? p.name : "Plan"; list(p, "payments"); p.payments = p.payments.filter(x => okDate(x.date) && fin(x.amount)); if (p.bnpl !== undefined && !Object.hasOwn(BNPL, p.bnpl)) p.bnpl = "other"; });
     if (d.bnplNames !== undefined) { if (!isObj(d.bnplNames)) delete d.bnplNames; else for (const [k, v] of Object.entries(d.bnplNames)) if (!BNPL_LIMITED.includes(k) || typeof v !== "string" || !v.trim()) delete d.bnplNames[k]; else d.bnplNames[k] = v.trim().slice(0, 30); }
@@ -7476,6 +7523,7 @@ Object.assign(actions, {
   async impRemove(id){ const b = (S.imports || []).find(x => x.id === id); if (!b) return; const n = S.transactions.filter(t => t.imp === id).length;
     if (!await ask(`Remove ${b.file}? Its ${n} transaction${n === 1 ? "" : "s"} will be deleted from Rampart.`, "Remove")) return;
     S.transactions = S.transactions.filter(t => t.imp !== id); S.imports = S.imports.filter(x => x.id !== id); save(); toast(`Removed ${b.file}`); },
+  setBillBal(on){ S.billBal = !!on; save(); toast(on ? "Marking a bill paid now asks which balance it came out of" : "Marking a bill paid only ticks it off again"); },
   setBalMode(m){ S.balAuto = m === "auto"; save(); toast(m === "auto" ? "Balances now move with new transactions" : "Balances only change when you update them"); },
   goSettings(t){ stTab = t || "import"; view = "settings"; render(); window.scrollTo(0, 0); }
 });
@@ -7522,6 +7570,7 @@ views.settings = () => {
       <div class="st-btns"><button class="btn primary" data-act="addAccount">+ Add account</button><button class="btn" data-act="manageAccounts">Edit accounts</button><button class="btn ghost" data-act="checkIn">Update balances</button></div></div>
     <div class="card st-card" style="margin-top:16px"><h2>How balances change</h2>
       <label class="radio-row"><input type="radio" name="balmode" data-act="setBalMode" data-id="manual" ${balAuto() ? "" : "checked"}> <span><b>Only when I update them</b><small>Marking bills paid, adding transactions and importing never touch your balances. You update them yourself from your bank.</small></span></label>
+      ${balAuto() ? "" : `<label class="radio-row bb-lab"><input type="checkbox" data-billbal ${S.billBal ? "checked" : ""}> <span><b>Labs: take a bill out of a balance when I mark it paid</b><small>When you mark a bill paid, Rampart asks which balance it came out of (checking, savings or a card) and updates it. Mark it unpaid to put the money back. Off by default.</small></span></label>`}
       <label class="radio-row"><input type="radio" name="balmode" data-act="setBalMode" data-id="auto" ${balAuto() ? "checked" : ""}> <span><b>Also move with new transactions</b><small>Purchases, deposits and imports you add after your last update are added to or taken from your balances.</small></span></label></div>
     ${pnSection("Pay")}
     <div class="card st-card st-paytype"><h2>How you're paid</h2>
@@ -8132,6 +8181,7 @@ Object.assign(views, {
 });
 Object.assign(TITLES, {labs: "Labs"});
 Object.assign(SUBTITLES, {labs: "New features being tested, kept separate from the rest of Rampart"});
+document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.billbal !== undefined) actions.setBillBal(e.target.checked); });
 document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.labon; if (!k) return; const L = LB(); L.on[k] = e.target.checked; labOpenSet = labOpenSet || new Set(); if (e.target.checked) { labTab = k; labOpenSet.add(k); } else labOpenSet.delete(k); save(); if (e.target.checked) labsScrollTo(k); });
 const LAB_DATA = {paid: ["paid", "paidLog"], shift: ["shiftq"], nws: ["nws"], split: ["splits"], ins: ["ins"], hrs: ["hoursPerCheck"], ret: ["ret"], credit: ["credit"], health: ["health"], wish: ["wish"], tax: ["tax"], stub: ["stubs"], pto: ["pto"], side: ["side"], take: ["take", "hoursPerCheck"], inv: ["inv"], grow: ["grow"],
   cards: ["cardinfo"], run: ["run"], insure: ["insure"], car: ["cars"], home: ["home"], loan: ["loan"], settle: ["settle"], back: ["back"], gifts: ["gifts"], kidc: ["kidc"], subs: ["subVerdict"], saved: ["saved"], taxtags: ["taxtags"], accts: ["acctlist"]};
