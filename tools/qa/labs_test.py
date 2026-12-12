@@ -142,6 +142,19 @@ CHECKS = {
     const g = {id: 'g1', kind: 'weight', name: 'Get to 175', start: 192, target: 175, made: addDays(td, -20), ms: [190, 185, 180, 175].map(v => ({id: 'm' + v, at: v}))}; LPL().goals = [g];
     const s = lpgState(g), got = s.ms.filter(m => m.doneOn).map(m => m.at); return [got.join() === '190,185' && s.pct === 53 && s.left === 8, {got, pct: s.pct, left: s.left}]; })()""",
 
+  # ---------------- Security (Dec 11): a tampered backup file can't add markup to any page ----------------
+  "A tampered backup can't inject markup (ids, numbers, colors, Life data)": """(async () => {
+    const bad = 'x"><img src=x id=pwn onerror=1>';
+    const d = await buildPackage(); d.categories.push({id: bad, name: 'Bad <b>cat</b>', budget: 5}); d.nsGoal = bad;
+    d.pay = {freq: 'biweekly', anchor: bad, amount: 100, d2: bad}; d.shifts = {rate: bad, otMult: bad};
+    d.lp = d.lp || {}; d.lp.weights = [{date: todayISO(), lb: bad}]; d.lp.habits = [{id: bad, name: 'Walk', days: []}];
+    const stash = PREVIEW; let applied = true; try { await applyPackage(d); } catch(e) { applied = false; }
+    const pages = ['dashboard', 'transactions', 'budget', 'bills', 'goals', 'networth', 'reports', 'settings', 'lifetoday', 'lifefood', 'lifehabits', 'liferecipes'];
+    const hits = []; for (const v of pages) { view = v; try { render(); } catch(e) {} if (document.getElementById('pwn')) hits.push(v); }
+    try { actions.paySetup(); } catch(e) {} if (document.getElementById('pwn')) hits.push('pay modal');
+    try { actions.nsSetup && actions.nsSetup(); } catch(e) {} if (document.getElementById('pwn')) hits.push('no-spend modal');
+    return [!hits.length, {applied, hits}]; })()""",
+
   # ---------------- Life basics the Labs tools lean on ----------------
   # Navy, male, height 70, neck 16.5, waist 40: 86.010 log10(23.5) - 70.041 log10(70) + 36.76 = 25.45%.
   "Your body: Navy body fat and BMI": """(() => {
