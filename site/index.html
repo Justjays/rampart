@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2Aj5J+Ab92rucQ3JfYZ01f+MfOP6Gpq8CjwJnwpgWw8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="dbf159f7ca5d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KZd6uAuefyRx9Z+zT9w/9VTm6tVPvHv/S3baMBobnaY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="96a6fb29fa6f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1546,6 +1546,57 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 .ab-text p{margin:0 0 10px;line-height:1.6;max-width:70ch} .ab-text p:last-child{margin-bottom:0}
 .ab-ver{text-align:center;margin-top:18px}
 @media (max-width:860px){ .pnr-body{padding-left:22px} .pnr-n{display:none} }
+/* Read me (in-app guide), v3: plain and readable. Text on the page background, no cards, no rows that open. */
+.rm{--rm-w:70ch;color:var(--ink);font-size:16px;line-height:1.7}
+.rm a{color:var(--accent-text,var(--accent));text-decoration:none} .rm a:hover{text-decoration:underline;text-underline-offset:3px}
+.rm h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:56px 0 4px;padding-top:28px;border-top:1px solid var(--line)}
+.rm h3{font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.35;margin:30px 0 6px}
+.rm p{margin:0 0 12px} .rm ul,.rm ol{margin:0 0 12px;padding-left:22px} .rm li{margin:4px 0}
+.rm code{font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--hover)}
+.rm-text,.rm-intro,.rm-find,.rm-pick{max-width:var(--rm-w)}
+.rm-intro{font-size:18px;color:var(--muted);margin:4px 0 18px !important}
+.rm-pick{font-size:14px;margin:0 0 14px !important}
+.rm-find{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+#view .rm .rm-search{flex:1;min-width:0;height:44px;padding:0 14px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);box-shadow:none}
+#view .rm .rm-search:focus{border-color:var(--accent);outline:none}
+.rm-count{font-size:14px;color:var(--muted);white-space:nowrap}
+.rm-links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600}
+.rm-none{color:var(--muted);margin-top:28px !important}
+.rm-end{margin-top:56px !important;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.rm-n{color:var(--faint);font-variant-numeric:tabular-nums;margin-right:12px;font-weight:600}
+.rm [hidden],.rm-toc li.rm-off{display:none}
+mark.rm-hit{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.rm .rm-toc h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);border:0;padding:0;margin:0 0 10px}
+.rm-toc ul,.rm-toc ol{list-style:none;padding:0;margin:0}
+/* Document: contents down the left, one column of text */
+.rm-doc,.rm-ref{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"toc head" "toc main";column-gap:56px;align-items:start} .rm-head{grid-area:head} .rm-main{grid-area:main;min-width:0} .rm-doc > .rm-toc,.rm-ref > .rm-toc{grid-area:toc}
+.rm-doc .rm-toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding-top:6px}
+.rm-doc .rm-toc li{margin:0} .rm-doc .rm-toc a{display:block;padding:6px 0;color:var(--muted);font-size:15px;line-height:1.35} .rm-doc .rm-toc a:hover{color:var(--ink);text-decoration:none}
+.rm-doc .rm-sec:first-of-type h2,.rm-ref .rm-sec:first-of-type h2{margin-top:36px}
+/* Handbook: one centred column, numbered, full contents at the top */
+.rm-book{max-width:760px;margin:0 auto}
+.rm-book .rm-toc{margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.rm-book .rm-toc > ol{columns:2;column-gap:40px}
+.rm-book .rm-toc > ol > li{break-inside:avoid;margin:0 0 16px}
+.rm-book .rm-toc > ol > li > a{font-weight:650;color:var(--ink)}
+.rm-book .rm-toc ol ol{margin-top:4px} .rm-book .rm-toc ol ol a{color:var(--muted);font-size:14.5px;line-height:1.5}
+.rm-book .rm-topic{scroll-margin-top:24px}
+/* Reference: chapter headings, each answer as a name on the left and the text on the right, hairlines between */
+.rm-ref .rm-toc{position:sticky;top:24px;padding-top:6px} .rm-ref .rm-toc a{display:block;padding:6px 0;color:var(--muted);font-size:15px} .rm-ref .rm-toc a:hover{color:var(--ink);text-decoration:none}
+.rm-ref .rm-topic{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-top:1px solid var(--line)}
+.rm-ref h2 + .rm-topic{border-top:0}
+.rm-ref .rm-topic h3{margin:0 0 4px;font-size:16.5px}
+.rm-ref .rm-lede{font-size:14px;color:var(--muted);line-height:1.5;margin:0 !important}
+.rm-ref .rm-text{max-width:66ch} .rm-ref .rm-text > :last-child{margin-bottom:0}
+.rm-sec{scroll-margin-top:16px} .rm-topic{scroll-margin-top:16px}
+@media (max-width:1100px){ .rm-ref .rm-topic{grid-template-columns:1fr} }
+@media (max-width:860px){ .rm{font-size:16px}
+  .rm-doc,.rm-ref{display:block}
+  .rm-doc .rm-toc,.rm-ref .rm-toc{position:static;max-height:none;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+  .rm-doc .rm-toc ul,.rm-ref .rm-toc ul{display:flex;flex-wrap:wrap;gap:2px 16px} .rm-doc .rm-toc a,.rm-ref .rm-toc a{padding:3px 0;font-size:15px}
+  .rm-book .rm-toc > ol{columns:1}
+  .rm h2{font-size:22px;margin-top:44px;padding-top:22px} .rm-intro{font-size:17px}
+  .rm-find{flex-wrap:wrap;gap:6px} }
 
 /* Labs */
 .labs-intro{border-left:4px solid var(--accent)}
@@ -4175,7 +4226,7 @@ function render(){
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
   const mb = $("#moreBtn"); if (mb) mb.classList.toggle("on", !["dashboard", "transactions", "bills"].includes(groupOf(view)));
   $("#monthLabel").textContent = monthLabel(month);
-  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "bypay", "lifetoday", "lifefood", "lifemeals", "liferecipes", "lifehabits", "lifelabs", "pay", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek", "lifegoals"].includes(view) ? "none" : "";
+  $("#monthNav").style.display = ["dashboard", "goals", "settings", "paychecks", "budget", "bills", "networth", "import", "history", "inbox", "year", "debtplan", "checkin", "patchnotes", "about", "security", "readme", "bypay", "lifetoday", "lifefood", "lifemeals", "liferecipes", "lifehabits", "lifelabs", "pay", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifefast", "lifekind", "lifeweek", "lifegoals"].includes(view) ? "none" : "";
   $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === groupOf(view) || groupOf(b.dataset.view) === groupOf(view) || (view === "import" && b.dataset.view === (imp && imp.target !== "main" ? "history" : "transactions"))));
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
@@ -7596,7 +7647,7 @@ views.settings = () => {
     ${typeof pushCard === "function" ? pushCard() : ""}
     ${pnSection("Security &amp; install")}${typeof securityCard === "function" ? securityCard().replace('style="margin-bottom:16px"', "") : ""}
     ${pnSection("About")}
-    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
+    <div class="card st-card st-about"><div><h2>Rampart ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="go" data-id="readme">Read me</button><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
     ${pnSection("Tips")}
     <div class="card st-card"><p class="note" style="margin:0">• Each browser (and each web address) keeps its own copy of your data. Your <b>save file</b> is what ties them together: open it anywhere and you're up to date.<br>
       • Press <b>N</b> anywhere to add a transaction quickly, or <b>/</b> to jump to Quick add.<br>• On the By paycheck page, use the ← → keys (or swipe on your phone) to move between paychecks.</p></div>`;
@@ -7759,6 +7810,7 @@ function avMenuHTML(){
       <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Phone notifications</span></button>
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
       <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span><em>${APP_VERSION}</em></button>
+      <button type="button" data-act="readme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Read me</span><em>Guide</em></button>
       <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings and backups</span></button>
     </div>
     <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:linear-gradient(135deg,${P.sw[0]} 50%,${accentFor(k)} 50%)" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}<span class="avm-sep" aria-hidden="true"></span>${Object.entries(ACCENTS).map(([k, A]) => `<button type="button" data-accent-set="${k}" class="acc-dot ${curAccent() === k ? "on" : ""}" style="background:linear-gradient(135deg,${A.sw[0]} 50%,${A.sw[1]} 50%)" title="${A.name} accent" aria-label="${A.name} accent"></button>`).join("")}</div>`;
@@ -12642,7 +12694,317 @@ Object.assign(actions, {
   pnLife(){ actions.pnBook("life"); }
 });
 Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Rampart is, who made it, and where your data lives", security: "What protects your data, and how it's tested"});
-function footHTML(){ return `<span>Rampart ${APP_VERSION}</span>${typeof isLife === "function" && isLife(view) ? `<i>·</i><a href="#" data-act="pnLife">Life ${LIFE_VERSION}</a>` : ""}<i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Everything stays on this device"}</span>`; }
+// ================= READ ME (in-app guide, Dec 12, 2026) =================
+// One searchable page with every topic in plain words. Footer, your menu and Settings → App & display link to it.
+// Each topic: t = title, s = one-line summary, b = body (trusted, written here), k = extra search words, go = [label, where] buttons.
+// "where" is a view name, "settings:<tab>", or "act:<action>". Life pages fall back to Settings → Life when Life is hidden.
+const RM = [
+  {id: "start", h: "Start here", topics: [
+    {t: "What Rampart is", s: "A free budget app that plans your money one paycheck at a time.", k: "about free intro overview",
+      b: `<p>Rampart gives every paycheck a job. It matches each bill to the paycheck that covers it, sets aside your everyday spending and your goals, and shows what's really left in checking before payday.</p>
+        <p>No accounts, no bank logins, no subscription. Everything you enter stays on your own device. It works for hourly pay (overtime and holiday hours included) and for salary.</p>`,
+      go: [["About Rampart", "about"]]},
+    {t: "Add it to your Home Screen", s: "Its own icon, its own window, and it works offline.", k: "install app iphone android mac windows pwa offline icon",
+      b: `<p>On iPhone this matters most: iOS can clear a regular Safari tab's data after a week without visits, but the Home Screen app keeps it.</p>
+        <ul><li><b>iPhone or iPad (Safari):</b> tap Share (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>. Open Rampart from that icon from now on.</li>
+        <li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b>.</li>
+        <li><b>Mac:</b> in Chrome or Edge, click the install icon at the right end of the address bar. In Safari, choose <b>File → Add to Dock</b>.</li>
+        <li><b>Windows (Edge or Chrome):</b> click the install icon in the address bar, or use the browser menu.</li></ul>
+        <p>You can also use <b>Install Rampart</b> in your menu (tap your initial in the top corner) when your browser offers it.</p>`},
+    {t: "First-time setup", s: "About two minutes: accounts, how you're paid, and your main bills.", k: "setup onboarding welcome begin new",
+      b: `<p>The first time you open Rampart it offers <b>Set up my money</b>, <b>Open my save file</b> (if you've used Rampart before) or <b>Look around first</b> (sample data).</p>
+        <ol><li><b>Your accounts:</b> today's balances from your bank app. Checking, and optionally savings and a credit card.</li>
+        <li><b>How do you get paid?</b> By the hour (rate, usual hours, overtime and holiday pay, a guess at deductions) or salary (your take-home). Then how often and your next payday.</li>
+        <li><b>Main bills:</b> tick the ones you have and fill in the amount and due day. Add the rest later from Bills.</li>
+        <li><b>Done:</b> set your budget, then choose a save file or save your first backup.</li></ol>`},
+    {t: "Look around with sample data", s: "Explore a made-up household while your own data waits safely.", k: "demo preview sample try explore",
+      b: `<p><b>Preview sample data</b> shows a sample household. Nothing is saved, sync and file saving stay off, and reloading always brings your own data back. Turn it off with <b>Back to my data</b> in the same place, or <b>Start with my own money</b> on Home.</p>`,
+      go: [["Preview sample data", "act:previewToggle"]]},
+  ]},
+  {id: "around", h: "Getting around", topics: [
+    {t: "On a phone", s: "The bar at the bottom: Home, Plan, +, Progress and More.", k: "mobile tabs bottom bar navigation",
+      b: `<p><b>Home</b>, <b>Plan</b>, the <b>+</b> button, <b>Progress</b> and <b>More</b>. Each area's pages show as tabs across the top. The <b>+</b> adds a transaction from anywhere; on Life pages it logs food instead and turns orange. <b>More</b> opens your menu.</p>`},
+    {t: "On a computer", s: "Everything is in the sidebar on the left.", k: "desktop sidebar navigation laptop",
+      b: `<p>The sidebar has <b>Home</b>, then <b>Plan</b> (Budget, Bills), <b>Progress</b> (Progress, Net worth, Reports), then <b>Life</b> (Today, Food, Recipes, Habits). <b>Settings</b> sits on its own at the very bottom.</p>`},
+    {t: "Your menu", s: "Tap your initial in the top corner.", k: "menu profile avatar initial more",
+      b: `<p>Your menu holds profiles (people in this save file), Life, <b>Hide amounts</b>, <b>Install Rampart</b>, <b>Phone notifications</b>, <b>Safety copies</b>, <b>What's new</b>, this Read me, and Settings and backups.</p>`},
+    {t: "Quick add", s: "Type “kroger 54.20” and press Enter.", k: "add transaction quick type spend log purchase favorites",
+      b: `<p>The box at the top of Home understands plain text like <code>kroger 54.20</code> or <code>paycheck 1650</code>. The buttons under it are your favorites, the places you buy from most; tap one to fill the box. Press <b>/</b> on a computer to jump to it.</p>
+        <p>Pay-later payments work too: <code>sezzle 162.50 today</code> logs the payment and checks off the matching installment.</p>`,
+      go: [["Go to Home", "dashboard"]]},
+    {t: "Hide amounts", s: "Every dollar figure becomes $•••• with one tap.", k: "privacy hide blur eye amounts public screen share",
+      b: `<p>Use the eye button at the top, or <b>Hide amounts</b> in your menu. Every amount on every page shows as $•••• until you turn it off. Handy in public or when sharing your screen. It changes nothing in your data.</p>`,
+      go: [["Hide amounts now", "act:privacy"]]},
+  ]},
+  {id: "home", h: "Home", topics: [
+    {t: "In checking", s: "Your checking balance, the next payday, and what's free to spend.", k: "balance checking update bank free to spend",
+      b: `<p>The big card shows your checking balance and when you last updated it. Tap the amount, or <b>Update balance</b>, whenever you check your bank app. <b>Check all accounts</b> lets you type every balance in one place and shows what's different from Rampart's numbers.</p>
+        <p>Under it: the next payday, <b>Bills before payday</b> and <b>Free to spend</b> (what's left after those bills, until payday).</p>`,
+      go: [["Go to Home", "dashboard"]]},
+    {t: "Savings on Home", s: "Your savings total, and each savings account.", k: "savings accounts balance",
+      b: `<p>The other side of the In checking card (below it on a phone) shows your total in savings and each savings account with its balance and when you last updated it. Tap an account to update it.</p>`},
+    {t: "Needs you", s: "Things worth a look, like a bill past due.", k: "alerts review inbox past due attention",
+      b: `<p>New bank transactions to review, a bill that's past due or due today, a backup reminder, the weekly check-in. Tap a row to deal with it.</p>`},
+    {t: "Coming up, by payday", s: "Each payday and the bills it covers, in date order.", k: "upcoming bills payday timeline",
+      b: `<p>Each payday is a marker with what's coming in, then the bills it has to cover until the next one, and what's still to pay and free from that paycheck. Tap <b>Mark paid</b> right there.</p>`},
+    {t: "Spending and activity", s: "Where this month's money is going, and your recent transactions.", k: "activity transactions search recent spending categories",
+      b: `<p><b>Where it's going</b> shows your top categories against their limits. <b>Recent</b> lists your latest transactions; <b>Search all activity</b> opens the full list, where you can search, filter, edit and tag.</p>`,
+      go: [["All activity", "transactions"]]},
+    {t: "Weekly check-in", s: "A five-minute walk through your week.", k: "checkin weekly review routine",
+      b: `<p>Once a week Home offers a short check-in: update balances, review new transactions and look at what's coming. Start it from Needs you.</p>`,
+      go: [["Start a check-in", "act:startCheckin"]]},
+  ]},
+  {id: "plan", h: "Plan", topics: [
+    {t: "Budget", s: "A monthly limit for each category, and how much is left.", k: "budget categories limits month plan left spent",
+      b: `<p>The summary card shows what's left in your budget this month and how much of it you've used. The strip under it moves between months.</p>
+        <p><b>Your month's plan</b> splits your expected pay into bills and plan payments, your everyday budget, goals and extra debt, and free to spend. Open any of them to see the items behind the total.</p>
+        <p>Each category is a row with what's left, a status tag (past due, due soon, over, all used, on track) and its limit, roll over and transactions inside. <b>Common categories</b> adds a starter set in one tap; <b>Organize</b> reorders and renames them.</p>`,
+      go: [["Go to Budget", "budget"]]},
+    {t: "Paychecks", s: "At the bottom of Budget: each paycheck, its bills, and what's left.", k: "paycheck log pay hours salary hourly overtime holiday deductions take-home",
+      b: `<p>Each paycheck shows the bills due before the next one and what's left. Only the next one is open; tap any other to see it.</p>
+        <ul><li><b>Log paycheck</b> when it arrives. By the hour: enter the hours on it (regular, overtime, holiday) and Rampart works out the take-home. If your bank shows a different amount, type the real one and Rampart learns your true deductions. Salary: just enter what reached your bank.</li>
+        <li><b>Change hours</b> (hourly) or <b>Extra or less pay</b> (salary) plans one upcoming paycheck, like a bonus or unpaid time off.</li>
+        <li><b>Set aside from this paycheck</b> sends an amount to a savings goal when you log it.</li></ul>`,
+      go: [["Go to Budget", "budget"]]},
+    {t: "Bills", s: "This month's bills, laid out by payday.", k: "bills timeline due add edit list",
+      b: `<p>Bills runs in date order with each payday as a marker. A <b>Today</b> line shows where you are in the month. Past-due bills are red; bills due soon are tinted.</p>
+        <p>Each row has <b>Mark paid</b> and <b>Edit</b>. The <b>•••</b> button holds a payment arrangement, Pause and Delete. On a phone, tap the round tick to mark paid, or tap the bill for everything else. <b>+ Add bill</b> is at the top of the list.</p>`,
+      go: [["Go to Bills", "bills"]]},
+    {t: "Marking a bill paid", s: "Checks it off. Your balances change only when you update them.", k: "mark paid balance undo unpaid",
+      b: `<p>By default, marking a bill paid only checks it off, and your balances change when you update them from your bank. Tap it again (or <b>Undo</b>) to mark it unpaid.</p>
+        <p>Want marking paid to take the money out of a balance? Turn on <b>Mark paid can update a balance</b> in Settings → Accounts &amp; pay → How balances change. Rampart then asks which account it came out of and shows the before and after.</p>`,
+      go: [["How balances change", "settings:accounts"]]},
+    {t: "Grace periods, pauses and moving a bill", s: "For bills that don't follow the usual rules.", k: "grace period pause skip move paycheck early late",
+      b: `<ul><li><b>Grace period:</b> reminders and past-due warnings wait until it's about to end.</li>
+        <li><b>Pause:</b> a bill (or subscription) stops showing until you resume it.</li>
+        <li><b>Move to a different paycheck:</b> a different paycheck pays it; the due date stays the same.</li>
+        <li><b>Paid early:</b> mark it paid any time and it counts for its month.</li></ul>`},
+    {t: "Bills calendar", s: "The whole month at a glance.", k: "calendar month view days",
+      b: `<p>Switch between <b>List</b> and <b>Calendar</b> at the top of Bills; it remembers the one you used last. The calendar shows paydays, bills, plan payments, to-dos, important dates, no-spend days and what you spent each day. Tap a day for its details.</p>`,
+      go: [["Go to Bills", "bills"]]},
+    {t: "Payment plans", s: "When you owe a set amount and pay it off over several payments.", k: "payment plan arrangement split installments medical",
+      b: `<p>A power bill split in two, a medical bill over six months. Add one with <b>+ Payment plan</b> on Bills. Each payment shows in your paycheck plan and calendar like a bill.</p>`},
+    {t: "Subscriptions", s: "What your subscriptions cost per month and per year.", k: "subscriptions netflix spotify cancel recurring",
+      b: `<p>Bills in the Subscriptions category, or marked “This is a subscription,” are listed on Bills with their monthly and yearly cost. Pause one right there.</p>`},
+    {t: "Buy now, pay later", s: "Afterpay, Sezzle, Purchase Power and similar.", k: "afterpay sezzle klarna purchase power bnpl pay later limit",
+      b: `<p>Track what you bought, what it cost and every payment left. Each payment shows in your paycheck plan and calendar. Add each app's spending limit to see what's available, owed and used (amber near the limit, red when over). You can rename each app.</p>`},
+    {t: "Due date balancer", s: "How your bills land between paychecks, and which due date to move.", k: "due date balance even paycheck move",
+      b: `<p>At the bottom of Bills. It shows the bills due between each paycheck and suggests which due date to move to even things out.</p>`},
+    {t: "Money coming back", s: "Refunds, returns and money people owe you.", k: "refund return reimbursement owed iou",
+      b: `<p>At the bottom of Bills. Track what's on its way back to you and tick it off when it arrives.</p>`},
+  ]},
+  {id: "progress", h: "Progress", topics: [
+    {t: "Savings goals and sinking funds", s: "Something you're saving for, or a cost that doesn't come monthly.", k: "goals savings emergency fund sinking fund yearly",
+      b: `<p>A <b>savings goal</b> is something you're saving up for, like an emergency fund. A <b>sinking fund</b> sets money aside for costs that come yearly or now and then, like registration or holidays. Each row opens to what's saved, what's left, the monthly amount and <b>Add money</b>.</p>
+        <p>Tight month? <b>Skip goals this month</b> pauses setting money aside until the 1st.</p>`,
+      go: [["Go to Progress", "goals"]]},
+    {t: "Debts and the debt plan", s: "Your payoff order and debt-free date.", k: "debt payoff avalanche snowball loan interest extra",
+      b: `<p>Add each debt with its balance, rate and monthly payment. The <b>Debt plan</b> shows your debt-free date and the order to pay them off: <b>Avalanche</b> (highest interest first, saves the most) or <b>Snowball</b> (smallest balance first). <b>What if I pay extra?</b> shows how much sooner you'd finish and the interest saved.</p>`,
+      go: [["Go to Progress", "goals"]]},
+    {t: "What would it take?", s: "Hours, shifts or paychecks to reach a goal or pay off a debt.", k: "hours shifts paychecks overtime goal",
+      b: `<p>At the bottom of Progress. Pick a goal or debt, or type an amount, and see it in whole paychecks, overtime hours, extra shifts or your free money. On salary it answers in paychecks.</p>`},
+    {t: "Net worth", s: "What you own minus what you owe.", k: "net worth assets own owe",
+      b: `<p>Account balances and debts fill in automatically. Add anything else (a car, a 401k) and type its value. Update your balances at least twice, once a month works well, to see your trend line.</p>`,
+      go: [["Go to Net worth", "networth"]]},
+    {t: "Reports", s: "This month against last, by category, and more.", k: "reports spending category compare month year flow no-spend",
+      b: `<p>A <b>Month / Year</b> switch at the top. Month shows what you spent against last month, each category, the last 12 months, money flow, price changes and no-spend days. Year is your <b>Year in review</b>: what you earned, spent and kept, top categories and places, and your biggest purchase.</p>`,
+      go: [["Go to Reports", "reports"]]},
+    {t: "Checks on Reports", s: "Something looks off, Days of cushion, Cost to be me, Money health checkup.", k: "duplicate charges cushion cost health checkup ytd year to date",
+      b: `<ul><li><b>Year-to-date pay:</b> take-home, pay before deductions, deductions and hours so far this year.</li>
+        <li><b>Something looks off:</b> possible duplicate charges, places you haven't used before, and regular charges that went up.</li>
+        <li><b>Days of cushion:</b> how long checking, and savings, would last at your usual spending.</li>
+        <li><b>Cost to be me:</b> what a month of your life costs, in dollars and in hours of work or paychecks.</li>
+        <li><b>Money health checkup:</b> a monthly report card on your emergency fund, debt, savings, bills on time, paychecks and how fresh your balances are.</li></ul>`,
+      go: [["Go to Reports", "reports"]]},
+  ]},
+  {id: "life", h: "Life", topics: [
+    {t: "What Life is", s: "Food, meals, habits and to-dos, in their own section.", k: "life section food habits version",
+      b: `<p>Life has four pages: <b>Today</b>, <b>Food</b>, <b>Recipes</b> and <b>Habits</b>. It has its own version number (Life ${LIFE_VERSION}) and its own patch notes. Don't want it? Turn it off in Settings → Life; nothing you logged is deleted.</p>`,
+      go: [["Life settings", "settings:life"]]},
+    {t: "Life Today", s: "Calories left, water, a check-in, your list and tonight's dinner.", k: "today calories water mood sleep checkin dinner",
+      b: `<p>Calories left today, water, a quick check-in (mood, hours slept, tags and a note, with <b>Look back</b> for past days), your list with any routines at the top, and tonight's dinner.</p>`,
+      go: [["Go to Life Today", "lifetoday"]]},
+    {t: "Food", s: "Your food log, your body and meal planning.", k: "food log calories protein macros usda weight barcode",
+      b: `<p>A log by meal with a quick-add box (“2 eggs breakfast”), about 5,400 everyday foods from the USDA's FoodData Central with real portions, your own foods, a daily calorie and protein target, weight and water. <b>Copy yesterday</b> and saved meals make logging faster, and you can scan a barcode.</p>
+        <p><b>Your body</b> estimates body fat from a tape measure (U.S. Navy method), BMI, your daily burn and the date you'd reach your goal. After about three weeks of logging and weighing in, your burn comes from your own numbers.</p>`,
+      go: [["Go to Food", "lifefood"]]},
+    {t: "Meal planning and groceries", s: "A week of dinners and a grocery list, at the bottom of Food.", k: "meal plan grocery list dinner week aisle pantry",
+      b: `<p>Plan a week of dinners and Rampart builds the grocery list, sorted by aisle, with a pantry for what you already have. Paste a recipe's web address or text to save it to Recipes.</p>`,
+      go: [["Go to Food", "lifefood"]]},
+    {t: "Recipes", s: "Sorted into categories, with Cook mode and ½× to 3× amounts.", k: "recipes cook mode scale",
+      b: `<p>Search and filter your recipes, open <b>Cook mode</b> to keep the screen on step by step, scale from ½× to 3×, and count a recipe's calories.</p>`,
+      go: [["Go to Recipes", "liferecipes"]]},
+    {t: "Habits, routines and to-dos", s: "Habits for the days you pick, with streaks.", k: "habits streaks routines checklist todo to-do tasks",
+      b: `<p>Habits for the days you choose (rest days and “3 times a week” work too), with streaks. <b>Routines</b> are ordered checklists. <b>To-dos</b> can have dates and show on the Bills calendar. Your week in review sits at the top.</p>`,
+      go: [["Go to Habits", "lifehabits"]]},
+    {t: "Life reminders", s: "Nudges for habits, due to-dos and your evening check-in.", k: "life reminders notifications nudge",
+      b: `<p>With phone notifications on, get a nudge for habits you haven't checked off, to-dos that are due and (if you choose) your evening check-in, at the hour you pick. They say <b>Life</b> in the title and never replace a bill reminder.</p>`,
+      go: [["Life settings", "settings:life"]]},
+    {t: "What Life sends online", s: "Only barcode lookups and recipe links, and only when you use them.", k: "privacy online barcode open food facts",
+      b: `<p>Barcode scanning sends only the barcode number to Open Food Facts. Saving a recipe from a link sends only the link, to your own relay. Everything else in Life stays on your device.</p>`},
+  ]},
+  {id: "data", h: "Your data", topics: [
+    {t: "Where your data lives", s: "In your browser, on this device. Saved after every change.", k: "storage browser local device save",
+      b: `<p>Everything you enter is saved in your browser, on this device, a moment after each change. There's no Save button to remember. Two things worth knowing:</p>
+        <ul><li><b>Each browser keeps its own copy.</b> Safari and Chrome on the same computer are two separate copies. Use a save file, a backup or sync to match them.</li>
+        <li><b>Clearing your browser's website data erases Rampart's copy</b> on that device. That's why save files and backups matter.</li></ul>`},
+    {t: "Your save file", s: "Chrome or Edge on a computer can keep a file up to date for you.", k: "save file chrome edge password lock icloud dropbox onedrive",
+      b: `<p>Pick a file once and every change is written to it a moment later. Put it somewhere that's backed up, like iCloud Drive, OneDrive, Google Drive or Dropbox. You can lock it with a password; if you forget it, nobody can unlock the file. On a new computer, choose <b>Open my save file</b> on the welcome screen.</p>
+        <p>Safari and phones don't allow this. Use backups or sync there.</p>`,
+      go: [["Save & backup", "settings:data"]]},
+    {t: "Backups", s: "A dated snapshot file you keep somewhere safe.", k: "backup restore json file snapshot",
+      b: `<p>Make one with <b>Save backup file</b> and bring one back with <b>Restore from backup…</b>, both in Settings → Save &amp; backup. Backups include receipt photos. Home reminds you when it's been a while.</p>`,
+      go: [["Save & backup", "settings:data"]]},
+    {t: "Safety copies", s: "Rampart saves one before updates, imports and restores.", k: "safety copy undo rollback restore automatic",
+      b: `<p>Before anything big, Rampart quietly saves a copy on this device and keeps the last six. Roll back from <b>your menu → Safety copies</b>. They live on the same device, so they don't replace backups.</p>`,
+      go: [["Open safety copies", "act:safetyOpen"]]},
+    {t: "Take it all with you", s: "Export everything: a backup plus spreadsheets.", k: "export csv spreadsheet download leave",
+      b: `<p><b>Export everything</b> saves a full backup plus spreadsheets of your transactions, bills and goals. Exported spreadsheets can't run formulas hidden in text.</p>`,
+      go: [["Import & export", "settings:import"]]},
+    {t: "What Rampart never does", s: "No bank logins, no tracking, no ads.", k: "privacy tracking ads bank login security",
+      b: `<ul><li>It never asks for your bank username or password and never connects to your bank.</li>
+        <li>It has no analytics, no ads and no tracking.</li>
+        <li>It never sends your data anywhere, except the optional sync, which is locked before it leaves.</li></ul>`,
+      go: [["Security", "security"]]},
+  ]},
+  {id: "bank", h: "Bank files and rules", topics: [
+    {t: "Import from your bank", s: "Download a CSV from your bank's website and bring it in.", k: "import csv bank file transactions download",
+      b: `<p>Settings → Import &amp; export → <b>Import from your bank</b>. New lines go to a review step first, and transactions you already have are caught as duplicates. <b>Import past history</b> brings in a year of older transactions for Year in review.</p>`,
+      go: [["Import & export", "settings:import"]]},
+    {t: "Reviewing new transactions", s: "Confirm or fix the categories of what you imported.", k: "review inbox confirm categories",
+      b: `<p>Imported lines wait in the review list (Needs you on Home shows how many). Confirm them one by one, fix a category, or <b>Confirm all</b> when they're sorted.</p>`},
+    {t: "Rules", s: "Rename, sort or hide bank lines automatically.", k: "rules auto categorize rename hide",
+      b: `<p>For example, “contains STARBUCKS → Dining Out.” Rules run as lines come in. Settings → Rules also suggests rules from what you've sorted by hand.</p>`,
+      go: [["Rules", "settings:rules"]]},
+  ]},
+  {id: "sync", h: "Sync between devices", topics: [
+    {t: "How sync works", s: "Locked on your device, sent to a relay you own.", k: "sync encrypt relay phone computer devices",
+      b: `<p>Sync is optional. One device makes a 16-character <b>pairing phrase</b>. Your data is locked with a key made from it, then sent to a small relay you set up on your own free Cloudflare account. Your other device, paired with the same phrase, unlocks it. The phrase and the key never leave your devices.</p>`,
+      go: [["Your devices", "settings:data"]]},
+    {t: "Set up your relay", s: "Once, about ten minutes, on a free Cloudflare account.", k: "relay cloudflare wrangler deploy setup",
+      b: `<p>You need a free Cloudflare account, Node.js and the <code>relay</code> folder from Rampart's GitHub. Run <code>npx wrangler login</code>, then <code>npx wrangler deploy</code>, and it prints your relay address. The full steps are in the <a href="https://github.com/Justjays/rampart/blob/main/docs/sync.md" target="_blank" rel="noopener">sync guide on GitHub</a>.</p>`},
+    {t: "Pair your devices", s: "Same relay address, same phrase.", k: "pair phrase second device",
+      b: `<ol><li>On your first device: Settings → Save &amp; backup → Your devices. Paste your relay address and tap <b>Turn on sync</b>.</li>
+        <li>On the other device (on iPhone, the Home Screen app): paste the same address, type the phrase under <b>Already have a phrase?</b> and tap <b>Pair this device</b>.</li></ol>
+        <p>Each device syncs when you open Rampart, after changes, and every so often. <b>Sync now</b> forces it.</p>`,
+      go: [["Your devices", "settings:data"]]},
+    {t: "Lost a phone, or a fresh start", s: "Make a new phrase and the old one stops working.", k: "lost stolen phone new phrase reset",
+      b: `<p>On a device you still have, tap <b>Make a new phrase</b>. It erases the copy on your relay and starts over with a new key. Pair your other devices again. <b>Turn off on this device</b> stops syncing and keeps your data.</p>`},
+  ]},
+  {id: "settings", h: "Settings", topics: [
+    {t: "Import & export", s: "Bank files, past history, Bank History and exports.", k: "settings import export", b: `<p>Import a CSV from your bank, import a year of past history, browse Bank History, and export everything.</p>`, go: [["Open", "settings:import"]]},
+    {t: "Save & backup", s: "Your save file, backups, safety copies and Your devices.", k: "settings save backup sync devices", b: `<p>Everything about keeping your data safe, plus sync.</p>`, go: [["Open", "settings:data"]]},
+    {t: "Accounts & pay", s: "Accounts, how balances change, how you're paid, people.", k: "settings accounts pay rates schedule hourly salary partner people closed",
+      b: `<p>Your accounts (tick “This account is closed” to retire one and keep its history), how balances change, <b>How you're paid</b> (switching between hourly and salary only shows or hides things), your paycheck schedule and pay rates, and people: add a partner with their own separate money.</p>`, go: [["Open", "settings:accounts"]]},
+    {t: "App & display", s: "Theme, color, font, text size, reminders, password, install.", k: "settings theme dark light dim font text size color accent",
+      b: `<p>Pick Light, Dim or Dark, an accent color, one of the built-in fonts and a text size. Reminders and phone notifications, a password for your save file, installing the app, and About.</p>`, go: [["Open", "settings:app"]]},
+    {t: "Life", s: "Show or hide Life, your daily target, Life reminders.", k: "settings life", b: `<p>Life's switches, its version and its patch notes.</p>`, go: [["Open", "settings:life"]]},
+    {t: "Start over", s: "Erase everything in this profile and go back to setup.", k: "settings reset erase delete start over",
+      b: `<p>This can't be undone. Save a backup first.</p>`, go: [["Open", "settings:reset"]]},
+  ]},
+  {id: "alerts", h: "Reminders and updates", topics: [
+    {t: "Phone notifications", s: "A lock screen reminder before a bill is due.", k: "notifications push reminders badge lock screen",
+      b: `<p>Turn them on from <b>your menu → Phone notifications</b>. On iPhone, open Rampart from its Home Screen icon first. Pick the hour and the days (3 days before, the day before, on the day, or the day after if it's still unpaid), and how much the notification shows: bill names and amounts, names only, or just how many. Your relay sends them, and names and amounts are locked so it can't read them. The app icon shows a red number for bills due soon or past due.</p>`},
+    {t: "Updates", s: "A banner at the top says when a new version is ready.", k: "update new version refresh banner",
+      b: `<p>When a new version is out, a big banner at the top names it, with <b>Update now</b>. Your data isn't touched, and a safety copy is saved first. After an update, a <b>What's new</b> banner on Home sums it up.</p>`},
+    {t: "What's new and patch notes", s: "Every change, release by release.", k: "changelog patch notes whats new version history",
+      b: `<p><b>What's new</b> in your menu covers the latest release. <b>Patch notes</b> has every change to Rampart and to Life, with its own search.</p>`,
+      go: [["Patch notes", "patchnotes"], ["What's new", "act:whatsNew"]]},
+  ]},
+  {id: "fixes", h: "Fixes and questions", topics: [
+    {t: "My data is missing", s: "Work through these in order.", k: "missing lost gone data disappeared empty restore recover",
+      b: `<ol><li><b>Same browser and same web address as before?</b> Each keeps its own data. On iPhone, check you opened the Home Screen app, not a Safari tab (or the other way around).</li>
+        <li><b>Using a save file?</b> Choose <b>Open my save file</b> on the welcome screen.</li>
+        <li><b>Have a backup?</b> Settings → Save &amp; backup → Restore from backup…</li>
+        <li><b>Went wrong after an import or update?</b> Your menu → Safety copies.</li>
+        <li><b>Using sync?</b> Pair this device again with your phrase.</li></ol>
+        <p>If none of these apply and the browser's website data was cleared, the data on that device is gone.</p>`},
+    {t: "Safari keeps clearing my data", s: "Use the Home Screen app instead of a Safari tab.", k: "safari iphone ios cleared 7 days",
+      b: `<p>iOS can clear website data in a regular Safari tab after a week without visits. Add Rampart to your Home Screen and always open it from there. Then restore your latest backup into the Home Screen app once.</p>`},
+    {t: "I can't choose a save file", s: "Only Chrome and Edge on a computer allow it.", k: "save file iphone safari not available",
+      b: `<p>On iPhone and in Safari, save a backup now and then to iCloud Drive or Files, or use sync.</p>`},
+    {t: "Moving to a new phone or computer", s: "Save file, backup or sync.", k: "new phone computer move transfer",
+      b: `<p>Open your save file from the welcome screen, restore a backup, or pair the new device with your sync phrase. Rampart opens files saved by any earlier version.</p>`},
+    {t: "Sync says something went wrong", s: "Usually the address or the phrase.", k: "sync error connection phrase mismatch relay full",
+      b: `<ul><li><b>Check your internet connection:</b> open your relay address in a browser. It should say <code>{"ok":true,"app":"rampart-relay"}</code>.</li>
+        <li><b>That phrase doesn't match:</b> both devices need the same relay address and the phrase typed exactly. A new phrase on one device retires the old one everywhere.</li>
+        <li><b>Something I entered disappeared:</b> if both devices changed things before syncing, the newer change wins. Tap <b>Bring back this device's copy</b> in Your devices.</li></ul>`},
+    {t: "Is Rampart really free?", s: "Yes, and it always will be.", k: "free cost price subscription ads",
+      b: `<p>No ads, no paid tier and no tracking. The code is public on GitHub, so anyone can check what it does.</p>`},
+  ]},
+];
+let rmQ = "";
+// Look (Dec 12, v3): plain and readable, like a printed guide. No cards, no rows that open: every answer is on the page.
+// Three plain layouts to compare on the test link: doc (contents down the side), book (numbered, contents at the top), ref (topic names in a left column).
+const RM_LAYOUTS = [["doc", "Document"], ["book", "Handbook"], ["ref", "Reference"]];
+let rmLayout = (() => { try { const v = localStorage.getItem("rampart-readme-layout"); return RM_LAYOUTS.some(l => l[0] === v) ? v : "doc"; } catch(e) { return "doc"; } })();
+const rmTid = (sec, i) => `rm-${sec}-${i}`;
+const rmQOf = (sec, o) => (sec.h + " " + o.t + " " + o.s + " " + (o.k || "") + " " + o.b).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").toLowerCase();
+const rmLinks = o => o.go && o.go.length ? `<p class="rm-links">${o.go.map(([l, w]) => `<a href="#" data-act="rmGo" data-id="${esc(w)}">${esc(l)} →</a>`).join("")}</p>` : "";
+function rmArticle(sec, o, i, num){
+  const ref = rmLayout === "ref";
+  return `<article class="rm-topic" id="${rmTid(sec.id, i)}" data-q="${esc(rmQOf(sec, o))}">${ref
+      ? `<div class="rm-side"><h3>${o.t}</h3><p class="rm-lede">${o.s}</p></div><div class="rm-text">${o.b}${rmLinks(o)}</div>`
+      : `<h3>${num ? `<span class="rm-n">${num}</span>` : ""}${o.t}</h3><div class="rm-text">${o.b}${rmLinks(o)}</div>`}</article>`;
+}
+function rmChapters(){
+  const book = rmLayout === "book";
+  return RM.map((s, si) => `<section class="rm-sec" id="rm-${s.id}"><h2>${book ? `<span class="rm-n">${si + 1}</span>` : ""}${esc(s.h)}</h2>${s.topics.map((o, i) => rmArticle(s, o, i, book ? `${si + 1}.${i + 1}` : "")).join("")}</section>`).join("");
+}
+views.readme = () => {
+  const n = RM.reduce((a, s) => a + s.topics.length, 0);
+  const pick = LPL_TESTSITE ? `<p class="rm-pick">Try a layout: ${RM_LAYOUTS.map(([k, l]) => k === rmLayout ? `<b>${l}</b>` : `<a href="#" data-act="rmLayout" data-id="${k}">${l}</a>`).join(" · ")} <span class="muted">(test link only)</span></p>` : "";
+  const intro = `<p class="rm-intro">How everything in Rampart works, in plain words: ${n} short answers in ${RM.length} chapters. Search for a word, or pick a chapter.</p>
+    <div class="rm-find"><input class="rm-search" id="rmSearch" type="search" placeholder="Search the guide" aria-label="Search the guide" data-oninput="rmFilter" value="${esc(rmQ)}" autocomplete="off"><span class="rm-count" id="rmCount" aria-live="polite"></span></div>`;
+  const none = `<p class="rm-none" id="rmNone" hidden>Nothing in the guide matches that. Try a shorter word, or <a href="#" data-act="rmClear">clear the search</a>.</p>`;
+  const foot = `<p class="rm-end">Rampart ${APP_VERSION} · Life ${LIFE_VERSION} · <a href="https://github.com/Justjays/rampart#readme" target="_blank" rel="noopener">This guide on GitHub</a></p>`;
+  const chLink = (s, si) => `<a href="#" data-act="rmJump" data-id="${s.id}">${rmLayout === "book" ? `${si + 1}. ` : ""}${esc(s.h)}</a>`;
+  if (rmLayout === "book") return `<div class="rm rm-book">${pick}${intro}
+      <div class="rm-toc" role="navigation" aria-label="Contents"><h2>Contents</h2><ol>${RM.map((s, si) => `<li data-sec="${s.id}">${chLink(s, si)}<ol>${s.topics.map((o, i) => `<li><a href="#" data-act="rmTo" data-id="${rmTid(s.id, i)}">${o.t}</a></li>`).join("")}</ol></li>`).join("")}</ol></div>
+      ${none}${rmChapters()}${foot}</div>`;
+  return `<div class="rm rm-${rmLayout}"><div class="rm-head">${pick}${intro}</div><div class="rm-toc" role="navigation" aria-label="Contents"><h2>Contents</h2><ul>${RM.map((s, si) => `<li data-sec="${s.id}">${chLink(s, si)}</li>`).join("")}</ul></div>
+    <div class="rm-main">${none}${rmChapters()}${foot}</div></div>`;
+};
+// Search: every word must appear in a topic. Matches open and the words are marked; clearing puts everything back.
+const rmMark = (root, words) => {
+  root.querySelectorAll("mark.rm-hit").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  root.normalize();
+  if (!words.length) return;
+  const re = new RegExp("(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: t => t.parentNode.closest("button, code, r-m") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const hits = []; while (walk.nextNode()) { re.lastIndex = 0; if (re.test(walk.currentNode.nodeValue)) hits.push(walk.currentNode); }
+  hits.forEach(t => { re.lastIndex = 0; const f = document.createDocumentFragment();
+    t.nodeValue.split(re).forEach((part, i) => { if (!part) return; if (i % 2) { const m = document.createElement("mark"); m.className = "rm-hit"; m.textContent = part; f.appendChild(m); } else f.appendChild(document.createTextNode(part)); });
+    t.replaceWith(f); });
+};
+window.rmFilter = inp => {
+  rmQ = inp.value; const words = rmQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  $$(".rm-topic").forEach(c => { const hit = words.every(w => c.dataset.q.includes(w)); c.hidden = !hit; if (hit) shown++; rmMark(c, hit ? words : []); });
+  $$(".rm-sec").forEach(s => { s.hidden = ![...s.querySelectorAll(".rm-topic")].some(c => !c.hidden); const t = $(`.rm-toc li[data-sec="${s.id.slice(3)}"]`); if (t) t.classList.toggle("rm-off", s.hidden); });
+  const none = $("#rmNone"); if (none) none.hidden = shown > 0;
+  const cnt = $("#rmCount"); if (cnt) cnt.textContent = words.length ? (shown ? `${shown} answer${shown === 1 ? " matches" : "s match"}` : "") : "";
+};
+document.addEventListener("input", e => { if (e.target && e.target.dataset && e.target.dataset.oninput === "rmFilter") window.rmFilter(e.target); });
+Object.assign(actions, {
+  rmJump(id){ const s = $("#rm-" + id); if (s) s.scrollIntoView({behavior: "smooth", block: "start"}); },
+  rmTo(id){ const r = document.getElementById(id); if (r) r.scrollIntoView({behavior: "smooth", block: "start"}); },
+  rmLayout(k){ rmLayout = k; try { localStorage.setItem("rampart-readme-layout", k); } catch(e) {} render(); },
+  rmClear(){ const i = $("#rmSearch"); if (i) { i.value = ""; window.rmFilter(i); i.focus(); } },
+  rmGo(where){
+    if (where.startsWith("act:")) { const a = where.slice(4); if (actions[a]) actions[a](); return; }
+    if (where.startsWith("settings:")) return actions.goSettings(where.slice(9));
+    if (typeof isLife === "function" && isLife(where) && ROOT().lifeOff) { toast("Life is hidden. Turn it on here to open that page."); return actions.goSettings("life"); }
+    actions.go(where); window.scrollTo(0, 0);
+  },
+  readme(){ if (typeof closeAvMenu === "function") closeAvMenu(); actions.go("readme"); window.scrollTo(0, 0); },
+});
+Object.assign(TITLES, {readme: "Read me"});
+Object.assign(SUBTITLES, {readme: "How everything in Rampart works, in plain words"});
+SIDE_OF.readme = "settings"; PAGE_ICON.readme = "book";
+// After the page renders, re-apply a search that was typed before leaving it.
+{ const r0 = render; render = function(){ const out = r0.apply(this, arguments); if (view === "readme" && rmQ) { const i = $("#rmSearch"); if (i) window.rmFilter(i); } return out; }; }
+function footHTML(){ return `<span>Rampart ${APP_VERSION}</span>${typeof isLife === "function" && isLife(view) ? `<i>·</i><a href="#" data-act="pnLife">Life ${LIFE_VERSION}</a>` : ""}<i>·</i><a href="#" data-act="go" data-id="readme"><b>Read me</b></a><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Everything stays on this device"}</span>`; }
 { const f = $("#appFoot"); if (f) f.innerHTML = footHTML(); }
 // ================= END ABOUT & PATCH NOTES =================
 
