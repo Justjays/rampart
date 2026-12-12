@@ -142,6 +142,16 @@ CHECKS = {
     const g = {id: 'g1', kind: 'weight', name: 'Get to 175', start: 192, target: 175, made: addDays(td, -20), ms: [190, 185, 180, 175].map(v => ({id: 'm' + v, at: v}))}; LPL().goals = [g];
     const s = lpgState(g), got = s.ms.filter(m => m.doneOn).map(m => m.at); return [got.join() === '190,185' && s.pct === 53 && s.left === 8, {got, pct: s.pct, left: s.left}]; })()""",
 
+  # Money habits: "No eating out" started 5 days ago; dining on 2 of those days (and none on the others) leaves exactly those 2 unchecked.
+  # Habits that save money: 3 checked days x $12 = $36 this month (when all 3 fall in this month).
+  "Money habits check themselves from transactions, and saved money adds up": """(() => {
+    LPL().on.autohabit = true; LPL().on.habitsave = true; const td = todayISO(), dine = S.categories.find(c => iconFor(c.name) === 'dining');
+    S.transactions = S.transactions.filter(t => !(lpmKinds()[t.catId] === 'o' || lpmKinds()[t.catId] === 'c'));
+    [2, 4].forEach(i => S.transactions.push({id: 'tq' + i, date: addDays(td, -i), amount: 9, type: 'expense', catId: dine.id, desc: 'Lunch'}));
+    const h = {id: 'hq', name: 'No eating out', days: [], created: addDays(td, -5), auto: 'noout', saves: 12}; LP().habits.push(h); LP().done = {}; lpmSync();
+    const done = [1, 2, 3, 4, 5].map(i => lpDid(h, addDays(td, -i))), want = [true, false, true, false, true];
+    const inMonth = [1, 3, 5].filter(i => addDays(td, -i).slice(0, 7) === td.slice(0, 7)).length, saved = lpmSaved(h, td.slice(0, 7) + '-01', td);
+    return [done.join() === want.join() && saved === inMonth * 12, {done, saved, inMonth}]; })()""",
   # ---------------- Security (Dec 11): a tampered backup file can't add markup to any page ----------------
   "A tampered backup can't inject markup (ids, numbers, colors, Life data)": """(async () => {
     const bad = 'x"><img src=x id=pwn onerror=1>';

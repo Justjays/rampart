@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-D7qvHWJc/dipw7j3PbvRvjoGA1qzEjDBdCXF/DoQ7jQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="d2599255fea2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-g3mvxhmcav5pGjK+vLULcovmsSjl2IIR9qgK/IpnBS8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="458da829163d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10586,7 +10586,7 @@ function lifeTodayView0(){
   const routines = rtList().slice().sort((a, b) => RT_WHEN.findIndex(w => w[0] === a.when) - RT_WHEN.findIndex(w => w[0] === b.when));
   const inRoutine = new Set(routines.flatMap(r => r.steps.map(rtKey))), loose = hs.filter(h => !inRoutine.has(rtKey(h.name)));
   const open = loose.filter(h => !lpDid(h, td)).length + todos.filter(x => !x.done).length + routines.reduce((a, r) => a + r.steps.filter(t => !rtDid(r, t)).length, 0);
-  const items = routines.map(rtBlock).join("") + loose.map(h => lpCheckRow(lpDid(h, td), "lpHabit", h.id, esc(h.name), `Habit · ${lpStreak(h) ? `<b class="lp-streak">${lpStreak(h)}-day streak</b>` : lpDaysText(h)}`)).join("") + todos.map(lpTodoRow).join("");
+  const items = routines.map(rtBlock).join("") + loose.map(h => lpCheckRow(lpDid(h, td), "lpHabit", h.id, esc(h.name), `Habit · ${lpStreak(h) ? `<b class="lp-streak">${lpStreak(h)}-day streak</b>` : lpDaysText(h)}${typeof lpmTag === "function" ? lpmTag(h) : ""}`)).join("") + todos.map(lpTodoRow).join("");
   return `${lpHero(td, "Today", side)}
     <div class="card jr-after" style="margin-top:14px"><h2>Today's list <span class="muted small-h">${open ? `${open} to do` : items ? "All done ✓" : ""}</span></h2>
       <div class="nw-list lp-list">${items || `<div class="lp-none">Nothing on today's list. Add a to-do below, or set up habits on the <button type="button" class="linkbtn" data-act="go" data-id="lifehabits">Habits</button> page.</div>`}${lpAddForm("todo", "Add a to-do for today")}</div></div>
@@ -10878,7 +10878,7 @@ function lifeHabitsView(){
     <div class="nw-legend"><span><i class="ps-free"></i>Done <b>${week.done}</b></span><span><i class="lp-miss"></i>Missed <b>${week.due - week.done}</b></span></div></div>
     <div class="hh-side"><div class="label">Today</div><div class="hs-list">${side}</div></div></div>`;
   const habits = d.habits.length ? `<div class="nw-list lp-list">${d.habits.map(h => { const s = lpStreak(h);
-    return `<div class="lp-row lp-habit"><span class="cat-ico lp-hico">${icon(lpHabitIcon(h.name))}</span><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}${lpgFor(h)}</span></div>
+    return `<div class="lp-row lp-habit"><span class="cat-ico lp-hico">${icon(lpHabitIcon(h.name))}</span><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}${lpgFor(h)}${typeof lpmRowTags === "function" ? lpmRowTags(h) : ""}</span></div>
       <div class="lp-dots">${days.map(day => { const du = lpDue(h, day), on = lpDid(h, day); return `<button type="button" class="${on ? "on" : ""} ${du ? "" : "off"} ${day === td ? "today" : ""}" data-act="lpHabitDay" data-id="${esc(h.id)}|${day}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${longDate(day)}"><small>${LP_DOW[parseISO(day).getDay()].slice(0, 1)}</small><i>${on ? lpCheck : ""}</i></button>`; }).join("")}</div>
       <button type="button" class="lp-x" data-act="lpHabitEdit" data-id="${esc(h.id)}" aria-label="Edit habit">⋯</button></div>`; }).join("")}</div>`
     : `<p class="note" style="margin:0">Drink water, walk 20 minutes, take vitamins, read. Pick the days, tap to check off, and watch your streak grow.</p><div class="d-acts" style="margin-top:12px"><button type="button" class="btn small primary" data-act="lpHabitEdit">Add a habit</button></div>`;
@@ -12167,6 +12167,95 @@ Object.assign(LPL_VIEWS, {icost: lplCostView, goals: lplGoalsView});
       ms: [185, 180, 175].filter(v => v < start).map(v => ({id: uid(), at: v, text: v === 175 ? "175 lb, your goal" : `${v} lb`}))},
       {id: uid(), kind: "other", name: "Run a 5K", by: addDays(td, 60), made: addDays(td, -14), habits: hs.slice(0, 1), ms: [{id: uid(), text: "Walk 2 miles without stopping", done: addDays(td, -6)}, {id: uid(), text: "Run 1 mile"}, {id: uid(), text: "Sign up for a race"}]}];
   } catch(e) { console.error(e); } return d; }; }
+// ================= LIFE LABS 3 (test, Dec 11, 2026): habits that save money, money habits that check themselves =================
+// Both start off and only show on the test link, like everything in Life Labs. They tie Life's habits to Rampart's money.
+LPL_FEATURES.push(
+  ["habitsave", "Habits that save money", "Give a habit a dollar amount, like “No eating out saves $12”. Habits shows what your habits saved this month, and a goal can count it."],
+  ["autohabit", "Money habits that check themselves", "No-spend days, no eating out or no coffee runs check themselves off from your transactions, so you never have to tick them."]);
+LPL_GROUPS[LPL_GROUPS.length - 1][1].push("habitsave", "autohabit");
+const LPM_AUTO = [["", "No, I'll check it off"], ["nospend", "No spending at all that day"], ["noout", "No eating out or coffee that day"], ["nocoffee", "No coffee shops that day"], ["nogroc", "No grocery runs that day"]];
+// ---------- money habits: a day counts as done when Rampart has no matching expense that day
+function lpmKinds(){ const k = {}; (S.categories || []).forEach(c => { const i = iconFor(c.name); k[c.id] = i === "groceries" ? "g" : i === "dining" ? "o" : i === "coffee" ? "c" : ""; }); return k; }
+function lpmSpentDays(rule){
+  const kind = lpmKinds(), out = new Set();
+  (S.transactions || []).forEach(t => { if (t.type === "income" || t.hidden || !t.date) return; const k = kind[t.catId] || "";
+    if (rule === "nospend" || (rule === "noout" && (k === "o" || k === "c")) || (rule === "nocoffee" && k === "c") || (rule === "nogroc" && k === "g")) out.add(t.date); });
+  return out;
+}
+// Writes the result into each past day (from when the habit started, up to 60 days back), so streaks, Today and reminders
+// all agree. Today stays open until it's over: a coffee at 4 PM still counts.
+function lpmSync(){
+  if (!lplOn("autohabit")) return false; const d = LP(), td = todayISO(); let changed = false;
+  d.habits.filter(h => h.auto).forEach(h => { const spent = lpmSpentDays(h.auto);
+    for (let i = 1; i <= 60; i++) { const day = addDays(td, -i); if (h.created && day < h.created) break; if (!lpDue(h, day)) continue;
+      const l = d.done[day] = d.done[day] || [], has = l.includes(h.id), ok = !spent.has(day);
+      if (ok && !has) { l.push(h.id); changed = true; } else if (!ok && has) { l.splice(l.indexOf(h.id), 1); changed = true; } } });
+  return changed;
+}
+const lpmToday = h => lplOn("autohabit") && h.auto ? (lpmSpentDays(h.auto).has(todayISO()) ? "missed" : "ontrack") : "";
+function lpmTag(h){ const s = lpmToday(h); if (!s) return ""; const l = (LPM_AUTO.find(a => a[0] === h.auto) || [])[1] || "";
+  return ` · <span class="pill ${s === "missed" ? "over" : "paid"}" title="${esc(l)}">${s === "missed" ? "Spent today" : "On track today"}</span>`; }
+// ---------- habits that save money
+const lpmSaves = h => lplOn("habitsave") ? Math.max(0, Number(h.saves) || 0) : 0;
+function lpmSaved(h, from, to){ const v = lpmSaves(h); if (!v) return 0; let n = 0; const d = LP().done;
+  for (const [day, ids] of Object.entries(d)) if (day >= from && day <= to && Array.isArray(ids) && ids.includes(h.id)) n++; return n * v; }
+function lpmMonth(){ const td = todayISO(), ym = td.slice(0, 7), lm = addMonths(ym, -1), hs = LP().habits.filter(h => lpmSaves(h));
+  const rows = hs.map(h => ({h, now: lpmSaved(h, ym + "-01", td), last: lpmSaved(h, lm + "-01", lm + "-31")})); return {rows, now: lplSum(rows.map(r => r.now)), last: lplSum(rows.map(r => r.last))}; }
+function lpmSaveTag(h){ const v = lpmSaves(h); if (!v) return ""; const td = todayISO(); return ` · saves ${money(v)} · <b>${money(lpmSaved(h, td.slice(0, 7) + "-01", td))}</b> this month`; }
+function lpmCard(){
+  if (!lplOn("habitsave")) return ""; const m = lpmMonth();
+  return `<div class="card lpl-strip" style="margin-bottom:16px">${lplHead(`What your habits saved ${lpcTag}`, `<button type="button" class="btn small" data-act="lplOpen" data-id="habitsave">How it works</button>`)}
+    ${m.rows.length ? `<div class="lpl-facts"><div><span>This month</span><b>${money(m.now)}</b><em>${m.last ? `${money(m.last)} last month` : "kept off your spending"}</em></div>${m.rows.slice(0, 3).map(r => `<div><span>${esc(r.h.name)}</span><b>${money(r.now)}</b><em>${money(lpmSaves(r.h))} each time</em></div>`).join("")}</div>`
+      : `<p class="note small" style="margin:0">Open a habit with ⋯ and add what it saves each time, like $12 for “No eating out”.</p>`}</div>`;
+}
+function lplHabitSaveView(){
+  const m = lpmMonth(), hs = LP().habits;
+  return `<div class="card">${lplHead("This month")}${m.rows.length ? `<div class="nw-list lp-list">${m.rows.map(r => `<div class="lp-row"><div class="lp-main"><b>${esc(r.h.name)}</b><span>${money(lpmSaves(r.h))} each time · ${money(r.last)} last month</span></div><span class="lpl-amt">${money(r.now)}</span><button type="button" class="btn small" data-act="lpHabitEdit" data-id="${esc(r.h.id)}">Change</button></div>`).join("")}</div>
+      <p class="note small" style="margin:10px 0 0">Altogether <b>${money(m.now)}</b> this month. That money stayed in your account: move it to a savings goal on Progress to keep it.</p>`
+    : `<p class="note" style="margin:0">${hs.length ? "None of your habits has an amount yet. Tap Change on one below." : "Add a habit on Habits first, like “No eating out” or “Make coffee at home”."}</p>`}</div>
+    ${hs.length ? `<div class="card" style="margin-top:14px">${lplHead("Your habits")}<div class="nw-list lp-list">${hs.filter(h => !lpmSaves(h)).map(h => `<div class="lp-row"><div class="lp-main"><b>${esc(h.name)}</b><span>No amount yet</span></div><button type="button" class="btn small" data-act="lpHabitEdit" data-id="${esc(h.id)}">Add an amount</button></div>`).join("") || `<div class="lp-none">Every habit has an amount.</div>`}</div></div>` : ""}`;
+}
+function lplAutoHabitView(){
+  const hs = LP().habits.filter(h => h.auto), list = hs.map(h => { const s = lpmToday(h), st = lpStreak(h); return `<div class="lp-row"><div class="lp-main"><b>${esc(h.name)}</b><span>${esc((LPM_AUTO.find(a => a[0] === h.auto) || [])[1] || "")}${st ? ` · <b class="lp-streak">${st}-day streak</b>` : ""}</span></div><span class="pill ${s === "missed" ? "over" : "paid"}">${s === "missed" ? "Spent today" : "On track today"}</span><button type="button" class="btn small" data-act="lpHabitEdit" data-id="${esc(h.id)}">Change</button></div>`; }).join("");
+  return `<div class="card">${lplHead("Money habits", `<button type="button" class="btn small primary" data-act="lpmNew">Add one</button>`)}${hs.length ? `<div class="nw-list lp-list">${list}</div>` : `<p class="note" style="margin:0">Add one, or open any habit with ⋯ and pick what checks it off.</p>`}
+    <p class="note small" style="margin:10px 0 0">A day checks itself off once it's over, if Rampart has no matching expense that day. It reads the categories you already use (names like Dining, Coffee or Groceries). Add a forgotten purchase later and that day unchecks itself.</p></div>`;
+}
+// ---------- the habit window gets two more fields while these are on
+{ const _modal = lpHabitModal;
+  lpHabitModal = function(h){ _modal(h); const save_ = lplOn("habitsave"), auto = lplOn("autohabit"); if (!save_ && !auto) return;
+    const f = $("#mform"), first = $("#mbody .field:nth-of-type(2)"), html = `${save_ ? `<div class="field"><label>Each time saves ($) <span class="muted">optional</span></label><input name="lpm_saves" inputmode="decimal" value="${esc(h && h.saves ? h.saves : "")}" placeholder="e.g. 12"></div>` : ""}
+      ${auto ? `<div class="field"><label>Checks itself off <span class="muted">from your transactions</span></label><select name="lpm_auto">${LPM_AUTO.map(([k, l]) => `<option value="${k}" ${(h && h.auto || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>` : ""}`;
+    if (first) first.insertAdjacentHTML("afterend", html); else $("#mbody").insertAdjacentHTML("beforeend", html);
+    const orig = f.onsubmit, before = LP().habits.length;
+    f.onsubmit = e => { const sv = f.elements.lpm_saves ? Math.round(lpNum(f.elements.lpm_saves.value) * 100) / 100 : null, au = f.elements.lpm_auto ? f.elements.lpm_auto.value : null;
+      orig(e); const t = h || (LP().habits.length > before ? LP().habits[LP().habits.length - 1] : null); if (!t) return;
+      if (sv !== null) { if (sv > 0) t.saves = sv; else delete t.saves; } if (au !== null) { if (LPM_AUTO.some(a => a[0] === au && au)) t.auto = au; else delete t.auto; }
+      lpmSync(); save(); }; }; }
+Object.assign(actions, { lpmNew(){ lpHabitModal(null); const n = $("#mform").elements.name; if (n) n.value = "No eating out"; const a = $("#mform").elements.lpm_auto; if (a) a.value = "noout"; } });
+Object.assign(LPL_VIEWS, {habitsave: lplHabitSaveView, autohabit: lplAutoHabitView});
+// ---------- where they show: Habits (savings card, row tags) and Today's list; money habits re-check before Life pages draw
+{ const _habits = views.lifehabits, _today = views.lifetoday;
+  views.lifehabits = () => { if (lpmSync()) save(); const h = _habits(); const i = h.indexOf(`<div class="t-grid lp-grid" style="margin-top:16px">`); return i < 0 ? lpmCard() + h : h.slice(0, i) + `<div style="margin-top:16px">${lpmCard()}</div>` + h.slice(i); };
+  views.lifetoday = () => { if (lpmSync()) save(); return _today(); }; }
+// the habit rows' second line: what it saves, and whether a money habit is on track today
+function lpmRowTags(h){ return lpmSaveTag(h) + lpmTag(h); }
+// Sample data: "No soda" saves $2.50 a time (shows only when Habits that save money is on)
+{ const _demo = demoData; demoData = function(){ const d = _demo(); try { const s = (d.lp.habits || []).find(h => /soda/i.test(h.name)); if (s) s.saves = 2.5; d.lp.labs.on.habitsave = false; d.lp.labs.on.autohabit = false; } catch(e) {} return d; }; }
+
+// ---------- Recipe costs: this week's dinners next to what's left in your grocery budget
+function lpcBudget(){
+  const ym = todayISO().slice(0, 7), cats = (S.categories || []).filter(c => iconFor(c.name) === "groceries" && Number(c.budget) > 0); if (!cats.length) return null;
+  const tot = totals(ym), avail = lplSum(cats.map(c => catAvail(c, ym))), spent = lplSum(cats.map(c => tot.byCat[c.id] || 0));
+  const plan = lpWeekDays(0).filter(x => x >= todayISO()).map(x => lpDinner(x)).filter(x => x && x.r), costed = plan.filter(x => lpcServ(x.r)), cost = lplSum(costed.map(x => lpcServ(x.r) * (Number(x.r.servings) || 1)));
+  return {cats, avail, spent, left: avail - spent, plan: plan.length, costed: costed.length, cost};
+}
+function lpcBudgetCard(){ if (!lplOn("icost")) return ""; const b = lpcBudget(); if (!b) return "";
+  const after = b.left - b.cost;
+  return `<div class="card lpl-strip" style="margin-top:14px">${lplHead(`Dinners and your grocery budget ${lpcTag}`)}
+    <div class="lpl-facts"><div><span>Grocery budget left</span><b>${money(b.left)}</b><em>${money(b.spent)} spent of ${money(b.avail)} this month</em></div><div><span>Dinners left this week</span><b>${b.costed ? money(b.cost) : "—"}</b><em>${b.plan ? `${b.costed} of ${b.plan} have a cost` : "none planned"}</em></div>
+      ${b.costed ? `<div><span>After they're bought</span><b class="${after < 0 ? "neg" : ""}">${money(after)}</b><em>${after < 0 ? "over your grocery budget" : "left for everything else"}</em></div>` : ""}</div></div>`; }
+{ const _cost = lplCostView; LPL_VIEWS.icost = () => lpcBudgetCard().replace(`style="margin-top:14px"`, `style="margin-bottom:14px"`) + _cost(); }
+{ const _meals = views.lifemeals; views.lifemeals = () => { const h = _meals(); return lpMealTab === "week" && lplOn("icost") ? h + lpcBudgetCard() : h; }; }
 // ================= END LIFE LABS =================
 // ================= ABOUT & PATCH NOTES =================
 // Linked from the footer at the bottom of every page. ABOUT_ME is the maker's own words (lead, paragraphs, promise, signature): with no lead, that section is left out.
