@@ -152,15 +152,46 @@ CHECKS = {
     const done = [1, 2, 3, 4, 5].map(i => lpDid(h, addDays(td, -i))), want = [true, false, true, false, true];
     const inMonth = [1, 3, 5].filter(i => addDays(td, -i).slice(0, 7) === td.slice(0, 7)).length, saved = lpmSaved(h, td.slice(0, 7) + '-01', td);
     return [done.join() === want.join() && saved === inMonth * 12, {done, saved, inMonth}]; })()""",
+  # ---------------- Life Labs being tested (Dec 12): goals with a money side, cook from the pantry, grocery price history ----------------
+  "The three Dec 12 ideas start off, even with sample data": """(() => {
+    const off = ['goalmoney', 'pantrycook', 'pricehist'].filter(k => lplOn(k)); view = 'liferecipes'; render(); const strip = /Cook from your pantry/.test(document.querySelector('#view').innerText);
+    view = 'lifegoals'; render(); const money = /The money side/.test(document.querySelector('#view').innerText); return [!off.length && !strip && !money, {off, strip, money}]; })()""",
+  # A new goal "Beach trip" with a new $150 savings goal. "No takeout" saves $5 and is checked 2 days this month = $10.
+  # $4 already added this month, so Move offers 10 - 4 = $6, and pressing it adds $6: 4 + 6 = $10 saved.
+  "Goals with a money side: new savings goal, habit savings, and Move adds the difference": """(() => {
+    LPL().on.goalmoney = true; const td = todayISO(), ym = td.slice(0, 7), h = {id: 'hm', name: 'No takeout', days: [], created: ym + '-01', saves: 5}; LP().habits.push(h); LP().done = {};
+    const days = [0, 1].map(i => addDays(td, -i)).filter(d => d.startsWith(ym)); if (days.length < 2) days.push(ym + '-01'); days.forEach(d => (LP().done[d] = LP().done[d] || []).push('hm'));
+    actions.lpgEdit('new:other'); const f = document.querySelector('#mform'); f.elements.name.value = 'Beach trip'; f.elements.h_hm.checked = true; f.elements.lpgm_gid.value = 'new'; f.elements.lpgm_gid.onchange(); f.elements.lpgm_amt.value = '150';
+    f.requestSubmit(); const g = lpgList().find(x => x.name === 'Beach trip'), sg = g && S.goals.find(x => x.id === (g.money || {}).gid);
+    sg.current = 4; sg.log = [{date: td, amount: 4}]; const st = lpgmState(g);
+    actions.lpgmMove(g.id); const amt = document.querySelector('#mform').elements.amount.value; document.querySelector('#mform').requestSubmit();
+    return [sg && sg.target === 150 && st.byHabits === 10 && st.toMove === 6 && amt === '6.00' && sg.current === 10 && st.pct === 3, {target: sg && sg.target, by: st.byHabits, move: st.toMove, amt, cur: sg.current, pct: st.pct}]; })()""",
+  # Pantry has olive oil, chicken breast and broccoli. Sheet pan chicken misses only "2 sweet potatoes" (260 g at $1.29/lb = 0.74).
+  # A two-line recipe of chicken breast and "salt to taste" is ready (salt to taste doesn't count). Ready ones come first.
+  "Cook from the pantry: ready first, missing items and their cost, 'to taste' skipped": """(() => {
+    LPL().on.pantrycook = true; LPL().on.icost = true; LPL().pantry = ['Olive oil', 'Chicken breast', 'Broccoli'];
+    LP().recipes.push({id: 'rq', name: 'Plain chicken', servings: 2, ing: '1 lb chicken breast\\nSalt and pepper to taste'});
+    const L = lppList(), names = L.map(x => x.r.name), sp = L.find(x => /Sheet pan/.test(x.r.name));
+    const ok = names[0] === 'Plain chicken' && L[0].grp === 0 && sp.grp === 1 && sp.miss.length === 1 && /sweet potato/.test(sp.miss[0]) && Math.abs(sp.buy - 0.74) < 0.01 && Math.abs(L[0].serv - 1.995) < 0.001;
+    actions.lppTonight('rq'); return [ok && LP().week[todayISO()].recipeId === 'rq', {names, buy: sp && sp.buy, serv: L[0].serv}]; })()""",
+  # $4.00 for 1 lb 120 days ago, now $9.00 for a 2 lb pack: compared at 2 lb, $8.00 -> $9.00 = +12.5%, Going up.
+  # Changing it to $9.50 keeps $9.00 (dated 10 days ago) in the history.
+  "Grocery price history: compares per pound, and keeps the old price when one changes": """(() => {
+    LPL().on.pricehist = true; const td = todayISO(), x = {id: 'pq', name: 'Ground pork', price: 9, amt: 2, unit: 'lb', at: addDays(td, -10), hist: [{at: addDays(td, -120), price: 4, amt: 1, unit: 'lb'}]}; lpcPrices().push(x);
+    const t = lphTrend(x), a = Math.abs(t.pct - 12.5) < 1e-9 && t.label[0] === 'Going up' && t.base.eq === 8;
+    actions.lpcEdit('pq'); const f = document.querySelector('#mform'); f.elements.price.value = '9.50'; f.requestSubmit();
+    const h = x.hist.map(e => e.price).join(), M = lphMonths(), last = M.rows[M.rows.length - 1], spent = lplSpend(td.slice(0, 7) + '-01', td).g;
+    return [a && h === '4,9' && x.price === 9.5 && last.spent === spent, {pct: t.pct, h, spent: last.spent}]; })()""",
   # ---------------- Security (Dec 11): a tampered backup file can't add markup to any page ----------------
   "A tampered backup can't inject markup (ids, numbers, colors, Life data)": """(async () => {
     const bad = 'x"><img src=x id=pwn onerror=1>';
     const d = await buildPackage(); d.categories.push({id: bad, name: 'Bad <b>cat</b>', budget: 5}); d.nsGoal = bad;
     d.pay = {freq: 'biweekly', anchor: bad, amount: 100, d2: bad}; d.shifts = {rate: bad, otMult: bad};
-    d.lp = d.lp || {}; d.lp.weights = [{date: todayISO(), lb: bad}]; d.lp.habits = [{id: bad, name: 'Walk', days: []}];
+    d.lp = d.lp || {}; d.lp.weights = [{date: todayISO(), lb: bad}]; d.lp.habits = [{id: bad, name: 'Walk', days: []}]; d.lp.labs = Object.assign({}, d.lp.labs || {}, {on: {pricehist: true}, prices: [{id: 'p1', name: 'Rice', price: 2, amt: 1, unit: 'lb', at: todayISO(), hist: [{at: addDays(todayISO(), -9), price: bad, amt: bad, unit: bad}, {at: bad, price: 1}]}]});
     const stash = PREVIEW; let applied = true; try { await applyPackage(d); } catch(e) { applied = false; }
     const pages = ['dashboard', 'transactions', 'budget', 'bills', 'goals', 'networth', 'reports', 'settings', 'lifetoday', 'lifefood', 'lifehabits', 'liferecipes'];
     const hits = []; for (const v of pages) { view = v; try { render(); } catch(e) {} if (document.getElementById('pwn')) hits.push(v); }
+    try { lplOpenSet = new Set(['pricehist']); lphOpen.add('p1'); view = 'lifelabs'; render(); } catch(e) {} if (document.getElementById('pwn')) hits.push('price history');
     try { actions.paySetup(); } catch(e) {} if (document.getElementById('pwn')) hits.push('pay modal');
     try { actions.nsSetup && actions.nsSetup(); } catch(e) {} if (document.getElementById('pwn')) hits.push('no-spend modal');
     return [!hits.length, {applied, hits}]; })()""",
