@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-g3mvxhmcav5pGjK+vLULcovmsSjl2IIR9qgK/IpnBS8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="458da829163d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7oUph1X+TNgToi9yn+t92DLKjIPnTsCfgz6lbpRx+d4=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="ce50d7afe5de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2562,6 +2562,12 @@ dialog#modal[open] #mbody{border-top:1px solid transparent}
 .lpg-card .d-amt{text-align:right}
 .lpg-card .d-amt small{display:block;margin-top:4px}
 .lpg-card .lp-add{margin-top:10px}
+/* LIFE LABS 4 (test, Dec 12, 2026): money side of a goal, cook from the pantry, price history */
+.lpgm{margin:4px 0 14px}.lpgm .lpgm-bar{margin:12px 0}.lpgm .d-acts{align-items:center;flex-wrap:wrap}
+.lpgm-none{margin:0 0 12px}
+.lpp-row{align-items:flex-start}.lpp-row .lpl-amt{text-align:right}.lpp-row .lpl-amt small{display:block;font-weight:500;font-size:12px}
+.lpp-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lph-card .lph-pt{padding-top:8px;padding-bottom:8px}
 .lpg-row{text-decoration:none;color:inherit}
 .lpg-row .cat-ico{flex:none}
 .lpg-hs{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
@@ -7213,11 +7219,11 @@ function pkgShape(d){
     if (isObj(L.log)) for (const [k, v] of Object.entries(L.log)) { if (!okDate(k) || !Array.isArray(v)) { delete L.log[k]; continue; } L.log[k] = v.filter(isObj); L.log[k].forEach(e => { nums(e, ["cal", "p", "c", "f", "fib", "na"]); nums(e, ["qty"], 1); }); }
     if (isObj(L.water)) for (const [k, v] of Object.entries(L.water)) if (!okDate(k) || !fin(v)) delete L.water[k]; else L.water[k] = Number(v);
     for (const k of ["foods", "recipes"]) if (Array.isArray(L[k])) L[k].forEach(x => nums(x, ["cal", "p", "c", "f", "fib", "na", "servings", "cost"]));
-    if (Array.isArray(L.habits)) L.habits.forEach(h => nums(h, ["perWeek"]));
+    if (Array.isArray(L.habits)) L.habits.forEach(h => nums(h, ["perWeek", "saves"]));
     if (isObj(L.me)) { nums(L.me, ["age", "heightIn", "weight", "goalWeight", "calOverride", "protein", "water"]);
       if (L.me.sex !== undefined && !["m", "f"].includes(L.me.sex)) delete L.me.sex; if (L.me.act !== undefined && !LP_ACT.some(a => a[0] === String(L.me.act))) delete L.me.act; if (L.me.goal !== undefined && !LP_GOAL.some(g => g[0] === L.me.goal)) delete L.me.goal; }
-    if (isObj(L.labs)) { if (Array.isArray(L.labs.prices)) L.labs.prices.forEach(x => nums(x, ["price", "amt"]));
-      if (Array.isArray(L.labs.goals)) L.labs.goals.forEach(g => { nums(g, ["start", "target", "step"]); if (Array.isArray(g.ms)) g.ms.forEach(m => nums(m, ["at"])); }); }
+    if (isObj(L.labs)) { if (Array.isArray(L.labs.prices)) L.labs.prices.forEach(x => { nums(x, ["price", "amt"]); if (x.hist !== undefined) { x.hist = (Array.isArray(x.hist) ? x.hist : []).filter(h => isObj(h) && okDate(h.at) && fin(h.price)); x.hist.forEach(h => { nums(h, ["price", "amt"], 1); if (typeof h.unit !== "string") h.unit = "each"; }); } });   // price history (Life Labs, Dec 12)
+      if (Array.isArray(L.labs.goals)) L.labs.goals.forEach(g => { nums(g, ["start", "target", "step"]); if (g.money !== undefined && !(isObj(g.money) && typeof g.money.gid === "string")) delete g.money; if (Array.isArray(g.ms)) g.ms.forEach(m => nums(m, ["at"])); }); }
   };
   const shapeOne = d => {
     if (!isObj(d)) return;
@@ -11686,7 +11692,7 @@ function lifeLabsView(){
   if (!lplOpenSet) { const on = LPL_GROUPS.flatMap(g => g[1]).filter(lplOn); lplOpenSet = new Set(on.includes(lplTab) ? [lplTab] : on.filter(k => !LPL_DEFAULT_ON.includes(k)).slice(0, 1)); }
   return labsGrid({title: "Life Labs", groups: LPL_GROUPS, F, isOn: lplOn, isOpen: k => lplOpenSet.has(k), openAct: "lplOpen", allAct: "lplAll", onAttr: "data-lplon",
     footer: `<p class="note small" style="margin:12px 4px 0">When a feature is on, it also shows up on the Life page it belongs to, marked Labs. Turning one off only hides it; nothing is deleted.</p>`,
-    icons: {quick: "sparkle", adapt: "trend", fast: "clock", scan: "barcode", money: "cash", rcal: "book", paste: "list", aisle: "groceries", household: "people", kind: "heart", week: "calendar", icost: "cash", goals: "target"}, groupIcons: {"Food log": "dining", "Meals and groceries": "groceries", "Habits and review": "check", "Being tested": "flask"},
+    icons: {quick: "sparkle", adapt: "trend", fast: "clock", scan: "barcode", money: "cash", rcal: "book", paste: "list", aisle: "groceries", household: "people", kind: "heart", week: "calendar", icost: "cash", goals: "target", habitsave: "cash", autohabit: "check", goalmoney: "target", pantrycook: "groceries", pricehist: "trend"}, groupIcons: {"Food log": "dining", "Meals and groceries": "groceries", "Habits and review": "check", "Being tested": "flask"},
     body: k => LPL_VIEWS[k]()});
 }
 
@@ -12196,7 +12202,7 @@ const lpmToday = h => lplOn("autohabit") && h.auto ? (lpmSpentDays(h.auto).has(t
 function lpmTag(h){ const s = lpmToday(h); if (!s) return ""; const l = (LPM_AUTO.find(a => a[0] === h.auto) || [])[1] || "";
   return ` · <span class="pill ${s === "missed" ? "over" : "paid"}" title="${esc(l)}">${s === "missed" ? "Spent today" : "On track today"}</span>`; }
 // ---------- habits that save money
-const lpmSaves = h => lplOn("habitsave") ? Math.max(0, Number(h.saves) || 0) : 0;
+const lpmSaves = h => lplOn("habitsave") || lplOn("goalmoney") ? Math.max(0, Number(h.saves) || 0) : 0;   // Goals with a money side (Dec 12) reads the same amounts
 function lpmSaved(h, from, to){ const v = lpmSaves(h); if (!v) return 0; let n = 0; const d = LP().done;
   for (const [day, ids] of Object.entries(d)) if (day >= from && day <= to && Array.isArray(ids) && ids.includes(h.id)) n++; return n * v; }
 function lpmMonth(){ const td = todayISO(), ym = td.slice(0, 7), lm = addMonths(ym, -1), hs = LP().habits.filter(h => lpmSaves(h));
@@ -12222,7 +12228,7 @@ function lplAutoHabitView(){
 }
 // ---------- the habit window gets two more fields while these are on
 { const _modal = lpHabitModal;
-  lpHabitModal = function(h){ _modal(h); const save_ = lplOn("habitsave"), auto = lplOn("autohabit"); if (!save_ && !auto) return;
+  lpHabitModal = function(h){ _modal(h); const save_ = lplOn("habitsave") || lplOn("goalmoney"), auto = lplOn("autohabit"); if (!save_ && !auto) return;
     const f = $("#mform"), first = $("#mbody .field:nth-of-type(2)"), html = `${save_ ? `<div class="field"><label>Each time saves ($) <span class="muted">optional</span></label><input name="lpm_saves" inputmode="decimal" value="${esc(h && h.saves ? h.saves : "")}" placeholder="e.g. 12"></div>` : ""}
       ${auto ? `<div class="field"><label>Checks itself off <span class="muted">from your transactions</span></label><select name="lpm_auto">${LPM_AUTO.map(([k, l]) => `<option value="${k}" ${(h && h.auto || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>` : ""}`;
     if (first) first.insertAdjacentHTML("afterend", html); else $("#mbody").insertAdjacentHTML("beforeend", html);
@@ -12256,6 +12262,198 @@ function lpcBudgetCard(){ if (!lplOn("icost")) return ""; const b = lpcBudget();
       ${b.costed ? `<div><span>After they're bought</span><b class="${after < 0 ? "neg" : ""}">${money(after)}</b><em>${after < 0 ? "over your grocery budget" : "left for everything else"}</em></div>` : ""}</div></div>`; }
 { const _cost = lplCostView; LPL_VIEWS.icost = () => lpcBudgetCard().replace(`style="margin-top:14px"`, `style="margin-bottom:14px"`) + _cost(); }
 { const _meals = views.lifemeals; views.lifemeals = () => { const h = _meals(); return lpMealTab === "week" && lplOn("icost") ? h + lpcBudgetCard() : h; }; }
+// ================= LIFE LABS 4 (test, Dec 12, 2026): goals with a money side, cook from the pantry, grocery price history =================
+// All three start off and only show on the test link, like everything in Life Labs. Turning one off only hides it.
+LPL_FEATURES.push(
+  ["goalmoney", "Goals with a money side", "Give a Life goal a savings target, tied to a savings goal on Progress. Habits that save money show what they put toward it, and one tap moves it."],
+  ["pantrycook", "Cook from the pantry", "Suggests recipes that use what's already in your pantry, cheapest a serving first, with what you'd still need to buy."],
+  ["pricehist", "Grocery price history", "Keeps every price you log with its date, so you can see when something is getting more expensive, next to what you actually spend on groceries."]);
+LPL_GROUPS[LPL_GROUPS.length - 1][1].push("goalmoney", "pantrycook", "pricehist");
+
+// ---------- 1. Goals with a money side
+// A Life goal can point at a savings goal on Progress (g.money = {gid}). The goal shows what's saved toward it, what it
+// takes a month to be ready by the savings goal's date, and what the goal's habits saved this month (their "Each time
+// saves" amounts), with a button that moves what hasn't been added yet. Money only moves when you press Add money.
+const lpgmSave = g => lplOn("goalmoney") && g && g.money && g.money.gid ? S.goals.find(x => x.id === g.money.gid && x.type !== "debt") || null : null;
+function lpgmState(g){
+  const sg = lpgmSave(g); if (!sg) return null; const td = todayISO(), ym = td.slice(0, 7), m = goalMonthly(sg, ym);
+  const target = Number(sg.target) || 0, cur = Number(sg.current) || 0, habits = lpgHabits(g).filter(h => lpmSaves(h));
+  const byHabits = r2(lplSum(habits.map(h => lpmSaved(h, ym + "-01", td)))), added = r2(lplSum((sg.log || []).filter(l => String(l.date || "").startsWith(ym)).map(l => Number(l.amount) || 0)));
+  return {sg, target, cur, pct: target ? Math.min(100, Math.round(cur / target * 100)) : 0, left: r2(Math.max(0, target - cur)), monthly: m ? m.monthly : 0, monthLeft: m ? m.left : 0,
+    habits, byHabits, added, toMove: r2(Math.max(0, Math.min(byHabits - added, target - cur))), done: target > 0 && cur >= target};
+}
+function lpgmBlock(g){
+  const s = lpgmState(g);
+  if (!s) return `<p class="note small lpgm-none">${lpcTag} No money side yet. <button type="button" class="linkbtn" data-act="lpgEdit" data-id="${esc(g.id)}">Add a savings target</button></p>`;
+  const hs = s.habits.length ? `${money(s.byHabits)}` : "—";
+  return `<div class="lpgm"><div class="lp-grp">The money side ${lpcTag}</div>
+    <div class="lpl-facts"><div><span>Saved</span><b>${money(s.cur)}</b><em>of ${money(s.target)} in ${esc(s.sg.name)}</em></div>
+      <div><span>${s.done ? "Paid for" : "To go"}</span><b>${s.done ? "Done ✓" : money(s.left)}</b><em>${s.sg.date ? `by ${shortDate(s.sg.date)}` : "no date set"}</em></div>
+      ${s.monthly && !s.done ? `<div><span>A month</span><b>${money(s.monthly)}</b><em>${s.monthLeft ? `${money(s.monthLeft)} still to add this month` : "added this month ✓"}</em></div>` : ""}
+      <div><span>Your habits saved</span><b>${hs}</b><em>${s.habits.length ? `this month, from ${s.habits.map(h => esc(h.name)).join(", ")}` : "give a habit for this goal an amount it saves"}</em></div></div>
+    <div class="lp-bar lpgm-bar"><i style="width:${s.pct}%"></i></div>
+    ${s.done ? "" : `<div class="d-acts"><button type="button" class="btn small primary" data-act="lpgmMove" data-id="${esc(g.id)}">${s.toMove ? `Move ${money(s.toMove)} to savings` : "Add money"}</button>${s.toMove ? `<span class="muted small">what your habits saved, less what you added this month</span>` : ""}</div>`}</div>`;
+}
+// the goal card and its row: the money side under the facts, and "$X of $Y saved" on the row
+{ const _card = lpgCard; lpgCard = function(g){ const h = _card(g); if (!lplOn("goalmoney")) return h;
+    const s = lpgmState(g), sub = lpgSub(g, lpgState(g)), out = lplInsertBefore(h, `<div class="nw-list lp-list">`, lpgmBlock(g));
+    return s ? out.replace(`<span class="d-meta">${sub}`, () => `<span class="d-meta">${sub} · ${money(s.cur)} of ${money(s.target)} saved`) : out; }; }
+// a goal with no milestones but a money side moves with its savings, and is reached once it's paid for
+{ const _st = lpgState; lpgState = function(g){ const s = _st(g); if (g.kind === "weight" || (g.ms || []).length) return s; const m = lpgmState(g); if (!m) return s;
+    s.pct = m.pct; if (m.done && !s.done) { s.done = true; s.track = ["Reached", "paid"]; } return s; }; }
+// the goal window: pick a savings goal, or make a new one with an amount and date
+{ const _modal = lpgModal;
+  lpgModal = function(g, kind){ _modal(g, kind); if (!lplOn("goalmoney")) return;
+    const saves = S.goals.filter(x => x.type !== "debt"), cur = g && g.money && saves.some(x => x.id === g.money.gid) ? g.money.gid : "";
+    const by = $("#mform").elements.by, at = by ? by.closest(".field") : null;
+    const html = `<div class="field"><label>Money side ${lpcTag} <span class="muted">optional</span></label><select name="lpgm_gid"><option value="">None</option>${saves.map(x => `<option value="${esc(x.id)}" ${x.id === cur ? "selected" : ""}>${esc(x.name)} · ${money(x.current || 0)} of ${money(x.target || 0)}</option>`).join("")}<option value="new">A new savings goal…</option></select></div>
+      <div class="row2 lpgm-new" hidden><div class="field"><label>Save ($)</label><input name="lpgm_amt" inputmode="decimal" placeholder="e.g. 150"></div><div class="field"><label>By <span class="muted">optional</span></label><input type="date" name="lpgm_by"></div></div>`;
+    if (at) at.insertAdjacentHTML("afterend", html); else $("#mbody").insertAdjacentHTML("beforeend", html);
+    const f = $("#mform"), sel = f.elements.lpgm_gid, nw = $("#mbody .lpgm-new"); sel.onchange = () => { nw.hidden = sel.value !== "new"; if (!nw.hidden) f.elements.lpgm_amt.focus(); };
+    const orig = f.onsubmit, before = lpgList().length;
+    f.onsubmit = e => { const v = sel.value, amt = Math.round(lpNum(f.elements.lpgm_amt.value) * 100) / 100, date = f.elements.lpgm_by.value;
+      if (v === "new" && !(amt > 0)) { e.preventDefault(); alertField("lpgm_amt", "Enter how much to save"); return; }
+      orig(e); if ($("#modal").open) return; const t = g || (lpgList().length > before ? lpgList()[lpgList().length - 1] : null); if (!t) return;
+      if (v === "new") { const sg = {id: uid(), type: "save", name: t.name.slice(0, 60), target: amt, current: 0, date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "", repeat: false, log: []}; S.goals.push(sg); t.money = {gid: sg.id}; toast(`${sg.name} added to your savings goals`); }
+      else if (v) t.money = {gid: v}; else delete t.money;
+      save(); }; }; }
+Object.assign(actions, {
+  lpgmMove(id){ const g = lpgGoal(id), s = g && lpgmState(g); if (!s) return; lpgOpen.add(id); contribPrefill = s.toMove || s.monthLeft || null; actions.contrib(s.sg.id); },
+});
+function lplGoalMoneyView(){
+  const gs = lpgList(), linked = gs.filter(g => lpgmSave(g)), rest = gs.filter(g => !lpgmSave(g) && !lpgState(g).done);
+  return `<div class="card">${lplHead("Goals with a money side")}${linked.length ? `<div class="nw-list lp-list">${linked.map(g => { const s = lpgmState(g); return `<a href="#" class="lp-row lpg-row" data-act="lpgGo" data-id="${esc(g.id)}"><span class="cat-ico">${icon("target")}</span><div class="lp-main"><b>${esc(g.name)}</b><span>${money(s.cur)} of ${money(s.target)} in ${esc(s.sg.name)}${s.byHabits ? ` · habits saved ${money(s.byHabits)} this month` : ""}</span><div class="lp-bar lpg-bar"><i class="lpg-go" style="width:${s.pct}%"></i></div></div><span class="lpl-amt">${s.pct}%</span></a>`; }).join("")}</div>`
+      : `<p class="note" style="margin:0">None of your goals has a money side yet.${rest.length ? " Pick one below." : " Set a goal on Habits first."}</p>`}</div>
+    ${rest.length ? `<div class="card" style="margin-top:14px">${lplHead("Your other goals")}<div class="nw-list lp-list">${rest.map(g => `<div class="lp-row"><div class="lp-main"><b>${esc(g.name)}</b><span>No money side</span></div><button type="button" class="btn small" data-act="lpgEdit" data-id="${esc(g.id)}">Add a savings target</button></div>`).join("")}</div></div>` : ""}
+    <p class="note small" style="margin:12px 4px 0">A goal's money lives in a savings goal on Progress, so it counts in your plan like any other. Habits tied to the goal that have an amount (open a habit with ⋯) show what they saved this month. Nothing moves until you press Add money.</p>`;
+}
+
+// ---------- 2. Cook from the pantry
+// Each recipe's ingredient lines are checked against your pantry, with the same matching that skips pantry items on the
+// grocery list. Lines like "salt to taste" or "optional" don't count against a recipe. Recipes you can make now come
+// first, then ones missing one or two things; each group is cheapest a serving first (your prices while Recipe costs is
+// on, otherwise the cost you typed on the recipe). Recipes with no pantry items at all aren't suggested.
+const LPP_SKIP = /\bto taste\b|\boptional\b|\bfor serving\b|\bgarnish\b|^\s*(water|ice)\s*$/i;
+function lppRecipe(r){
+  const need = String(r.ing || "").split("\n").map(s => s.trim()).filter(s => s && !/:$/.test(s) && !LPP_SKIP.test(s));
+  const miss = need.filter(s => !lplInPantry(s)), buy = lplOn("icost") ? miss.map(s => lpcLine(s, "", true).cost) : [];
+  return {r, n: need.length, have: need.length - miss.length, miss, serv: lplCostServ(r) || 0, buy: buy.every(c => c != null) ? lplSum(buy) : null};
+}
+function lppList(){
+  if (!LPL().pantry.length) return [];
+  const grp = x => !x.miss.length ? 0 : x.miss.length <= 2 ? 1 : 2;
+  return LP().recipes.filter(r => r.ing).map(lppRecipe).filter(x => x.n && x.have).map(x => ({...x, grp: grp(x)}))
+    .sort((a, b) => a.grp - b.grp || (a.serv || 1e9) - (b.serv || 1e9) || a.miss.length - b.miss.length || a.r.name.localeCompare(b.r.name));
+}
+function lppRow(x){
+  const td = todayISO(), tonight = (LP().week[td] || {}).recipeId === x.r.id;
+  const nm = x.miss.map(s => esc(lplIng(s).name || s)), sub = x.miss.length ? `Need ${nm.length > 3 ? `${nm.slice(0, 3).join(", ")} and ${nm.length - 3} more` : nm.length > 1 ? `${nm.slice(0, -1).join(", ")} and ${nm[nm.length - 1]}` : nm[0]}${x.buy ? ` · about ${money(x.buy)}` : ""} · have ${x.have} of ${x.n}` : `You have all ${x.n}`;
+  return `<div class="lp-row lpp-row"><span class="cat-ico">${icon(x.miss.length ? "groceries" : "check")}</span><div class="lp-main"><b>${esc(x.r.name)}</b><span>${sub}</span>
+    <div class="lpp-acts"><button type="button" class="btn small ${tonight ? "" : "primary"}" data-act="lppTonight" data-id="${esc(x.r.id)}" ${tonight ? "disabled" : ""}>${tonight ? "Tonight ✓" : "Make tonight"}</button>${x.miss.length ? `<button type="button" class="btn small" data-act="lppGroc" data-id="${esc(x.r.id)}">${x.miss.length === 1 ? "Add it to the list" : x.miss.length === 2 ? "Add both to the list" : `Add ${x.miss.length} to the list`}</button>` : ""}</div></div>
+    <span class="lpl-amt">${x.serv ? `${money(x.serv)}<small class="muted">a serving</small>` : "—"}</span></div>`;
+}
+function lppSection(list, title){ return list.length ? `<div class="lp-grp">${title} · ${list.length}</div>${list.map(lppRow).join("")}` : ""; }
+function lplPantryCookView(){
+  const L = LPL(), list = lppList(), ready = list.filter(x => x.grp === 0), close = list.filter(x => x.grp === 1), some = list.filter(x => x.grp === 2);
+  const empty = !L.pantry.length ? `Your pantry is empty. Add what you keep on hand on <button type="button" class="linkbtn" data-act="lplOpen" data-id="aisle">Pantry</button>, like rice, pasta or olive oil.`
+    : !LP().recipes.some(r => r.ing) ? "Save recipes with their ingredients on Recipes, and they'll show up here."
+    : "None of your recipes use anything in your pantry yet. Add more of what you keep on hand, or recipes that use it.";
+  return `<div class="card">${lplHead(`From your pantry ${lpcTag}`, `<span class="muted small">${L.pantry.length} pantry item${L.pantry.length === 1 ? "" : "s"}</span>`)}
+    ${list.length ? `<div class="nw-list lp-list">${lppSection(ready, "Ready to cook")}${lppSection(close, "Missing one or two things")}${lppSection(some, "Uses some of your pantry")}</div>` : `<p class="note" style="margin:0">${empty}</p>`}
+    <p class="note small" style="margin:10px 0 0">Cheapest a serving first${lplOn("icost") ? ", from your prices" : ", from the cost on each recipe"}. Salt “to taste”, garnishes and anything marked optional don't count. Pantry matching is by name, so “olive oil” in your pantry covers “2 tbsp olive oil”.</p></div>`;
+}
+const lppStrip = () => { if (!lplOn("pantrycook")) return ""; const list = lppList(); if (!list.length) return "";
+  return `<div class="card lpl-strip" style="margin-bottom:14px">${lplHead(`Cook from your pantry ${lpcTag}`, `<button type="button" class="btn small" data-act="lplOpen" data-id="pantrycook">See all ${list.length}</button>`)}<div class="nw-list lp-list">${list.slice(0, 3).map(lppRow).join("")}</div></div>`; };
+Object.assign(actions, {
+  lppTonight(id){ const r = lpRecipe(id); if (!r) return; const d = LP(), td = todayISO(), was = d.week[td]; d.week[td] = {recipeId: id}; save(); toast(`${r.name} is tonight's dinner`, () => { if (was) d.week[td] = was; else delete d.week[td]; save(); }); },
+  lppGroc(id){ const x = lpRecipe(id) && lppRecipe(lpRecipe(id)); if (!x || !x.miss.length) return; const n = lpGrocAdd(x.miss.map(s => ({text: s, from: x.r.name}))); save(); toast(`Added ${n} item${n === 1 ? "" : "s"} to the grocery list`); },
+});
+{ const _r = views.liferecipes; views.liferecipes = () => lppStrip() + _r(); }
+{ const _p = LPL_VIEWS.aisle; LPL_VIEWS.aisle = () => { const h = _p(); return lplOn("pantrycook") ? h + lppStrip().replace(`style="margin-bottom:14px"`, `style="margin-top:14px"`) : h; }; }
+
+// ---------- 3. Grocery price history
+// Every time a price changes (Change on Your prices), the old one is kept with its date in price.hist. You can also add an
+// older price from a receipt. Prices are compared per pound, ounce, cup or item, so a 2 lb bag and a 1 lb bag line up,
+// and shown at the size you buy now. "Going up" means 5% or more above the price about 3 months ago (or the oldest one).
+const lphUnit = e => { const u = lpcUnit(e.unit); return {dim: u[1], per: (Number(e.price) || 0) / ((Number(e.amt) || 1) * u[2])}; };
+function lphPoints(x){ const now = lphUnit(x), mul = (Number(x.amt) || 1) * lpcUnit(x.unit)[2];
+  return (Array.isArray(x.hist) ? x.hist : []).concat([{at: x.at || todayISO(), price: x.price, amt: x.amt, unit: x.unit, now: true}])
+    .filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.at) && lphUnit(e).dim === now.dim && Number(e.price) > 0)
+    .map(e => ({at: e.at, eq: lphUnit(e).per * mul, now: !!e.now, e})).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : a.now - b.now); }
+function lphTrend(x){
+  const pts = lphPoints(x), last = pts[pts.length - 1]; if (!last) return null; if (pts.length < 2) return {pts, last, pct: null, label: ["One price so far", ""]};
+  const back = addDays(todayISO(), -90), base = pts.slice(0, -1).filter(p => p.at <= back).pop() || pts[0], pct = base.eq ? (last.eq - base.eq) / base.eq * 100 : 0;
+  return {pts, last, base, pct, label: pct >= 5 ? ["Going up", "over"] : pct <= -5 ? ["Going down", "paid"] : ["Steady", ""]};
+}
+const lphPctTxt = p => `${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(Math.round(p))}%`;
+// what you spent on groceries each month next to the prices you track: the same basket (each item you had a price for at
+// the start, at the size you buy now) priced as it stood at the end of each month
+function lphMonths(n = 6){
+  const ym = todayISO().slice(0, 7), all = [...Array(n)].map((_, i) => addMonths(ym, i - n + 1)), end = m => m === ym ? todayISO() : addDays(addMonths(m, 1) + "-01", -1);
+  const lead = all.findIndex(m => lplSpend(m + "-01", end(m)).g > 0), months = all.slice(lead < 0 ? 0 : Math.min(lead, n - 2));   // start at your first month of grocery spending
+  const items = lpcPrices().map(x => ({x, pts: lphPoints(x)})).filter(o => o.pts.length && o.pts[0].at <= end(months[0]));
+  const basket = m => items.length ? lplSum(items.map(o => (o.pts.filter(p => p.at <= end(m)).pop() || o.pts[0]).eq)) : 0;
+  return {items: items.length, rows: months.map(m => ({m, spent: lplSpend(m + "-01", end(m)).g, basket: basket(m), partial: m === ym}))};
+}
+function lphRow(x){
+  const t = lphTrend(x); if (!t) return "";
+  const hist = t.pts.slice().reverse().map(p => `<div class="lp-row lph-pt"><div class="lp-main"><b>${money(p.eq)}</b><span>${shortDate(p.at)}${p.now ? " · now" : ""}${p.e.unit !== x.unit || Number(p.e.amt) !== Number(x.amt) ? ` · was ${lpcPer(p.e)}` : ""}</span></div>${p.now ? "" : `<button type="button" class="lp-x" data-act="lphDel" data-id="${esc(x.id)}|${esc(p.at)}|${esc(p.e.price)}" aria-label="Delete this price">×</button>`}</div>`).join("");
+  return `<details class="drow lpg-card lph-card" ${lphOpen.has(x.id) ? "open" : ""} data-lph="${esc(x.id)}"><summary><span class="cat-ico">${icon(t.pct >= 5 ? "trend" : "tag")}</span><div class="d-name"><b>${esc(x.name)}</b><span class="d-meta">${lpcPer(x)}${t.base ? ` · ${money(t.base.eq)} on ${shortDate(t.base.at)}` : ""}</span></div>
+    <div class="d-amt">${t.pct == null ? "—" : lphPctTxt(t.pct)}<small><span class="pill ${t.label[1]}">${t.label[0]}</span></small></div></summary>
+    <div class="d-body"><div class="lp-grp">Every price · ${t.pts.length}</div><div class="nw-list lp-list">${hist}</div>
+      <div class="d-acts"><button type="button" class="btn small primary" data-act="lpcEdit" data-id="${esc(x.id)}">New price</button><button type="button" class="btn small" data-act="lphOld" data-id="${esc(x.id)}">Add an older price</button></div></div></details>`;
+}
+const lphOpen = new Set();
+document.addEventListener("toggle", e => { const el = e.target; if (el && el.dataset && el.dataset.lph) el.open ? lphOpen.add(el.dataset.lph) : lphOpen.delete(el.dataset.lph); }, true);
+function lphSpendCard(){
+  const M = lphMonths(), any = M.rows.some(r => r.spent), first = M.rows[0], full = M.rows.filter(r => !r.partial), lastFull = full[full.length - 1];
+  const sp = first.spent && lastFull && lastFull !== first ? (lastFull.spent - first.spent) / first.spent * 100 : null, bp = M.items && first.basket ? (M.rows[M.rows.length - 1].basket - first.basket) / first.basket * 100 : null;
+  const line = r => `<div class="lp-row"><div class="lp-main"><b>${monthLabel(r.m, {month: "long"})}${r.partial ? " so far" : ""}</b><span>${M.items ? `Your ${M.items} tracked item${M.items > 1 ? "s" : ""}: ${money(r.basket)}${first.basket && r !== first ? ` (${lphPctTxt((r.basket - first.basket) / first.basket * 100)})` : ""}` : "No prices from back then yet"}</span></div><span class="lpl-amt">${money(r.spent)}</span></div>`;
+  return `<div class="card" style="margin-top:14px">${lplHead(`Prices and what you spent ${lpcTag}`, `<span class="muted small">groceries, last ${M.rows.length} months</span>`)}
+    ${any || M.items ? `${sp != null || bp != null ? `<p class="note" style="margin:0 0 10px">${sp != null ? `Grocery spending went ${sp >= 0 ? "up" : "down"} <b>${lphPctTxt(sp)}</b> from ${monthLabel(first.m, {month: "long"})} to ${monthLabel(lastFull.m, {month: "long"})}.` : ""}${bp != null ? ` The prices you track went ${bp >= 0 ? "up" : "down"} <b>${lphPctTxt(bp)}</b> since ${monthLabel(first.m, {month: "long"})}.` : ""}${sp != null && bp != null ? (sp - bp >= 5 ? " So most of the change is buying more, not prices." : bp - sp >= 5 ? " You're spending less even though prices rose." : "") : ""}</p>` : ""}
+      <div class="nw-list lp-list">${M.rows.slice().reverse().map(line).join("")}</div>`
+      : `<p class="note" style="margin:0">No grocery spending yet. It reads your budget categories with names like Groceries.</p>`}
+    <p class="note small" style="margin:10px 0 0">The basket is each item you had a price for in ${monthLabel(first.m, {month: "long"})}, at the size you buy now, priced as it stood at the end of each month.</p></div>`;
+}
+function lplPriceHistView(){
+  const ps = lpcPrices().slice(), rows = ps.map(x => ({x, t: lphTrend(x)})).filter(o => o.t).sort((a, b) => (b.t.pct ?? -1e9) - (a.t.pct ?? -1e9) || a.x.name.localeCompare(b.x.name)), up = rows.filter(o => o.t.pct >= 5);
+  return `<div class="card">${lplHead(`Your prices over time <span class="muted small-h">${ps.length || ""}</span>`, `<button type="button" class="btn small primary" data-act="lpcAdd" data-id="">Add a price</button>`)}
+    ${up.length ? `<p class="note" style="margin:0 0 10px"><b>Getting more expensive:</b> ${up.slice(0, 4).map(o => `${esc(o.x.name)} ${lphPctTxt(o.t.pct)}`).join(", ")}.</p>` : ""}
+    ${rows.length ? `<div class="nw-list">${rows.filter(o => o.t.pts.length > 1).map(o => lphRow(o.x)).join("")}</div>${rows.some(o => o.t.pts.length < 2) ? `<div class="lp-grp" style="margin-top:12px">One price so far · ${rows.filter(o => o.t.pts.length < 2).length}</div><div class="nw-list">${rows.filter(o => o.t.pts.length < 2).map(o => lphRow(o.x)).join("")}</div>` : ""}` : `<p class="note" style="margin:0">No prices yet. Add what you pay for things you buy often, then press New price whenever it changes. Older prices from receipts can be added too.</p>`}</div>${lphSpendCard()}`;
+}
+// keep the old price whenever one changes (a change on the same day just replaces it)
+{ const _modal = lpcModal;
+  lpcModal = function(x, name){ _modal(x, name); if (!lplOn("pricehist")) return;
+    const f = $("#mform"), orig = f.onsubmit, before = new Map(lpcPrices().map(y => [y.id, {at: y.at, price: y.price, amt: y.amt, unit: y.unit}]));
+    f.onsubmit = e => { orig(e); if ($("#modal").open) return; let changed = false;
+      lpcPrices().forEach(y => { const o = before.get(y.id); if (!o || (o.price === y.price && o.amt === y.amt && o.unit === y.unit)) return;
+        if (o.at && o.at < (y.at || todayISO())) { (y.hist = Array.isArray(y.hist) ? y.hist : []).push(o); y.hist.sort((a, b) => a.at < b.at ? -1 : 1); changed = true; } });
+      if (changed) save(); }; }; }
+Object.assign(actions, {
+  lphOld(id){ const x = lpcPrices().find(y => y.id === id); if (!x) return;
+    modal(`An older price for ${x.name}`, `<div class="row3 lp-row3"><div class="field"><label>Price ($)</label><input name="price" required inputmode="decimal" placeholder="${esc(x.price)}"></div><div class="field"><label>For</label><input name="amt" required inputmode="decimal" value="${esc(x.amt || 1)}"></div>
+      <div class="field"><label>Unit</label><select name="unit">${LPC_UNITS.map(u => `<option value="${esc(u[0])}" ${u[0] === x.unit ? "selected" : ""}>${u[3]}</option>`).join("")}</select></div></div>
+      <div class="field"><label>Date</label><input type="date" name="at" required value="${esc(addDays(todayISO(), -30))}" max="${esc(todayISO())}"></div><p class="note small" style="margin:0">From an old receipt. It's added to the history; your current price stays as it is.</p>`, fd => {
+      const pr = Math.round(lpNum(fd.price) * 100) / 100, amt = lpNum(fd.amt), at = String(fd.at || "");
+      if (!(pr > 0)) { alertField("price", "Enter what it cost"); return false; } if (!(amt > 0)) { alertField("amt", "Enter how much that bought"); return false; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(at) || at >= (x.at || todayISO())) { alertField("at", `Pick a date before ${shortDate(x.at || todayISO())}`); return false; }
+      (x.hist = Array.isArray(x.hist) ? x.hist.filter(h => h.at !== at) : []).push({at, price: pr, amt, unit: lpcUnit(fd.unit)[0]}); x.hist.sort((a, b) => a.at < b.at ? -1 : 1); save(); toast(`Added ${money(pr)} on ${shortDate(at)}`); }, "Add"); },
+  lphDel(key){ const [id, at, pr] = key.split("|"), x = lpcPrices().find(y => y.id === id); if (!x || !Array.isArray(x.hist)) return; const i = x.hist.findIndex(h => h.at === at && String(h.price) === pr); if (i < 0) return;
+    const [h] = x.hist.splice(i, 1); save(); toast("Price deleted", () => { x.hist.splice(i, 0, h); save(); }); },
+});
+// what's getting more expensive, on Food and money and on Your prices
+const lphStrip = () => { if (!lplOn("pricehist")) return ""; const up = lpcPrices().map(x => ({x, t: lphTrend(x)})).filter(o => o.t && o.t.pct >= 5).sort((a, b) => b.t.pct - a.t.pct); if (!up.length) return "";
+  return `<div class="card lpl-strip" style="margin-top:14px">${lplHead(`Getting more expensive ${lpcTag}`, `<button type="button" class="btn small" data-act="lplOpen" data-id="pricehist">Price history</button>`)}<div class="nw-list lp-list">${up.slice(0, 3).map(o => `<div class="lp-row"><span class="cat-ico">${icon("trend")}</span><div class="lp-main"><b>${esc(o.x.name)}</b><span>${lpcPer(o.x)} · was ${money(o.t.base.eq)} on ${shortDate(o.t.base.at)}</span></div><span class="lpl-amt">${lphPctTxt(o.t.pct)}</span></div>`).join("")}</div></div>`; };
+{ const _m = LPL_VIEWS.money; LPL_VIEWS.money = () => _m() + lphStrip(); }
+{ const _c = LPL_VIEWS.icost; LPL_VIEWS.icost = () => _c() + lphStrip(); }
+Object.assign(LPL_VIEWS, {goalmoney: lplGoalMoneyView, pantrycook: lplPantryCookView, pricehist: lplPriceHistView});
+// Sample data: a savings target on "Run a 5K" (new race shoes), and six months of prices for a few items. All three stay off.
+{ const _demo = demoData; demoData = function(){ const d = _demo(); try { const L = d.lp.labs, td = todayISO(); L.on.goalmoney = false; L.on.pantrycook = false; L.on.pricehist = false;
+    const run = (L.goals || []).find(g => /5K/.test(g.name)); if (run && Array.isArray(d.goals)) { const sg = {id: uid(), type: "save", name: "Race shoes and entry", target: 180, current: 45, date: addDays(td, 60), repeat: false, log: [{date: addDays(td, -20), amount: 45}]}; d.goals.push(sg); run.money = {gid: sg.id}; }
+    const walk = (d.lp.habits || []).find(h => /walk/i.test(h.name)); if (walk && !walk.saves) walk.saves = 3;   // walking instead of driving to the store
+    const H = {"Eggs": [[180, 3.29], [120, 3.59], [60, 3.99]], "Ground beef": [[170, 5.29], [90, 5.59]], "Chicken breast": [[150, 4.29], [75, 4.19]], "Milk": [[160, 3.59]], "Bananas": [[140, .25]], "Shredded cheese": [[100, 3.29]]};
+    (L.prices || []).forEach(x => { const h = H[x.name]; if (h) x.hist = h.map(([ago, price]) => ({at: addDays(td, -ago), price, amt: x.amt, unit: x.unit})); });
+  } catch(e) { console.error(e); } return d; }; }
 // ================= END LIFE LABS =================
 // ================= ABOUT & PATCH NOTES =================
 // Linked from the footer at the bottom of every page. ABOUT_ME is the maker's own words (lead, paragraphs, promise, signature): with no lead, that section is left out.
