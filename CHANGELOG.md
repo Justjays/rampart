@@ -2,6 +2,12 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## Rampart 1.9.1 — Dec 12, 2026
+*Bills can update your balance*
+
+### New in Labs
+- **Mark paid can update a balance.** Turn it on in Settings → Accounts & pay → How balances change. When you mark a bill paid, Rampart asks which balance it came out of (checking, savings or a card) and shows the before and after. Mark it unpaid to put the money back. It starts switched off.
+
 ## Life 1.9.1 — Dec 12, 2026
 *Life Labs, on the main site*
 
