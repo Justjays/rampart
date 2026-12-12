@@ -14,6 +14,16 @@ These are outside tools anyone can run against Rampart. They check specific thin
   - Three were real gaps, each blocked from running script by the Content-Security-Policy: an unvalidated profile color from a save file, two filter dropdowns whose values weren't checked, and an account menu that copied page markup back into the page.
   - The rest were already safe and were rewritten so the scanner can verify them: the HTML-escaping helper, pairing-phrase generation (already unbiased: 248 = 8 × 31), tag stripping in Patch notes search, and the script-tag regex in `tools/build.py`.
 - **Private vulnerability reporting** is on (see below).
+- **Dependabot** checks the GitHub Actions used to build and deploy Rampart each week and suggests updates. The app itself has no third-party packages to watch.
+
+## Supported versions
+
+Rampart is a web app that updates itself, so only the newest version is supported. The hosted app always runs the latest release, and the app tells you when a new version is ready. If you host your own copy, update it to the newest release before reporting a problem.
+
+| Version | Supported |
+| --- | --- |
+| Latest release (Rampart 1.9.1, Life 1.9.1) | Yes |
+| Anything older | No, please update first |
 
 ## Reporting a problem
 
