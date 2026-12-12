@@ -122,9 +122,9 @@ CHECKS = {
     const w = lplWeekData(); return [w.logged === 2 && Math.round(w.cal) === 1900, {logged: w.logged, cal: w.cal}]; })()""",
 
   # ---------------- Life Labs being tested (Dec 11): recipe costs from prices, life goals ----------------
-  "Recipe costs and Life goals start off, even with sample data": """(() => {
-    const off = !lplOn('icost') && !lplOn('goals'); view = 'liferecipes'; render(); const shown = /a serving · \\$|Cost a serving/.test(document.querySelector('#view').innerText);
-    view = 'lifetoday'; render(); const goals = /Your goals/.test(document.querySelector('#view').innerText); return [off && !shown && !goals, {off, shown, goals}]; })()""",
+  "Recipe costs starts off; Life goals is always on (graduated in Life 1.9)": """(() => {
+    const off = !lplOn('icost'), goalsOn = lplOn('goals'); view = 'liferecipes'; render(); const shown = /Cost a serving/.test(document.querySelector('#view').innerText);
+    view = 'lifehabits'; render(); const goals = /Your goals/.test(document.querySelector('#view').innerText); return [off && goalsOn && !shown && goals, {off, goalsOn, shown, goals}]; })()""",
   # Sheet pan chicken (4 servings): 1.5 lb chicken at $3.99/lb = 5.985; 2 cups broccoli = 2 x 91 g = 182 g of a 12 oz (340.2 g)
   # bag at $2.49 = 1.332; 2 sweet potatoes = 2 x 130 g = 260 g at $1.29/lb (453.6 g) = 0.739; 2 tbsp oil = 29.6 ml of
   # 16.9 fl oz (499.7 ml) at $8.99 = 0.532. Total 8.59, a serving 2.15.
@@ -182,7 +182,7 @@ async def main():
             await pg.close()
 
         print("Every Labs tool and its new home opens without errors")
-        homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek", "liferecipes", "lifelabs"]
+        homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek", "liferecipes", "lifelabs", "lifegoals"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
             for pay in ["hourly", "salary"]:
                 pg, errs = await fresh(w, h)
