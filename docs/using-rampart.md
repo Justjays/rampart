@@ -80,7 +80,7 @@ A few tools sit at the bottom of the pages they belong to: **What would it take?
 
 ## Life
 
-Life is Rampart's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+Life is Rampart's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9.1**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
 
 - **Today:** calories left, water, a quick check-in (mood, hours slept, tags and a note, with **Look back** for past days), your list with any routines at the top, and tonight's dinner.
 - **Recipes:** sorted into categories, with search and filters, **Cook mode** and ½× to 3× amounts.

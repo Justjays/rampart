@@ -2,6 +2,15 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## Life 1.9.1 — Dec 12, 2026
+*Life Labs, on the main site*
+
+### New
+- **Life Labs** is back under Life with one idea to try: **Recipe costs** (real cost per serving from ingredient prices, on recipes and the grocery list). It starts switched off.
+
+### Fixed
+- Opening a damaged or tampered backup in Restore is safer. A broken payday no longer freezes the app.
+
 ## Life 1.9 — Dec 12, 2026
 *Life goals*
 
