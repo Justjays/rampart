@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - if: github.ref_name == 'main'
         run: echo "Run this on a claude/** branch, not main" && exit 1
       - run: python3 tools/usda/build_foods.py
