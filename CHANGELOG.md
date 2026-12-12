@@ -2,6 +2,15 @@
 
 What changed in each Rampart release. The same notes are in the app under **your menu → What's new → See all patch notes**.
 
+## Life 1.9 — Dec 12, 2026
+*Life goals*
+
+### New
+- **Life goals** on Habits: a target weight or any goal, like running a 5K.
+- **Target weight:** pounds to go, your pace from the last 4 weeks and a likely date. Milestones every 5 or 10 lb check themselves off from your weigh-ins.
+- **Other goals** get milestones you check off yourself.
+- **Habits tied to a goal**, with how often you kept them over the last 2 weeks. Goals show on Today once you have one.
+
 ## Life 1.8 — Dec 10, 2026
 *Recipes get a home, and a journal*
 

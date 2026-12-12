@@ -80,7 +80,7 @@ A few tools sit at the bottom of the pages they belong to: **What would it take?
 
 ## Life
 
-Life is Rampart's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.8**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+Life is Rampart's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
 
 - **Today:** calories left, water, a quick check-in (mood, hours slept, tags and a note, with **Look back** for past days), your list with any routines at the top, and tonight's dinner.
 - **Recipes:** sorted into categories, with search and filters, **Cook mode** and ½× to 3× amounts.
@@ -88,6 +88,7 @@ Life is Rampart's food, meals and habits section, with four pages: **Today**, **
 - **Your body** (on Food): body fat from a tape measure (U.S. Navy method: neck and waist, plus hips for women), waist to height, BMI and your healthy weight range, plus your daily burn, your pace and the date you'd reach your goal. After about 3 weeks of logging and weighing in, your burn is measured from your own numbers instead of a formula.
 - **Meal planning** (at the bottom of Food): a week of dinners and a grocery list.
 - **Habits:** habits for the days you pick, with streaks, routines (ordered checklists), to-dos with dates, and your week in review.
+- **Life goals** (on Habits): a target weight or any goal, with milestones and the habits that get you there. Weight milestones check themselves off from your weigh-ins.
 - **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off, to-dos that are due and (if you choose) your evening check-in, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
 
 Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanning**, and **a target that learns** (after about 3 weeks of logging and weigh-ins). In Meal planning: **From a link** (paste a recipe's web address and it's saved to Recipes, or paste its text), **Count its calories** on any recipe, **Food and money**, and the grocery list **by aisle** with a pantry. On Habits: **Kinder habits** (rest days, "3 times a week"). Barcode scanning (only the barcode number goes to Open Food Facts) and recipes from a link (only the link goes to your relay) are the only parts of Life that go online, and only when you switch them on.
