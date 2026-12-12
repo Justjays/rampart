@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="brass">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-I17/dUmPyVQvnJmevluxsMOO46s8jpub9pGoKal2Ojs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="rampart-build" content="0bca390b998f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-O4q+NTHMOggB/KghRLyqm3GAM53v4z0R7iunH0pKBN8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="rampart-build" content="978dfbcb0a56">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18181B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1546,26 +1546,42 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 .ab-text p{margin:0 0 10px;line-height:1.6;max-width:70ch} .ab-text p:last-child{margin-bottom:0}
 .ab-ver{text-align:center;margin-top:18px}
 @media (max-width:860px){ .pnr-body{padding-left:22px} .pnr-n{display:none} }
-/* Read me (in-app guide): search bar, chapter chips, topics that open */
-.rm-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
-.rm-search{flex:1 1 320px;max-width:560px;font-size:16px}
-.rm-count{min-width:62px} .rm-count:empty{display:none}
-.rm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
-.rm-sec[hidden],.rm-topic[hidden],.rm-chips[hidden]{display:none}
-#view .rm-topic.card{padding:0;margin:0 0 8px;overflow:hidden;border-radius:18px}
-.rm-topic > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:12px 1fr;align-items:baseline;gap:0 10px;padding:14px 18px}
-.rm-ts{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-width:0}
-.rm-topic > summary::-webkit-details-marker{display:none}
-.rm-topic > summary::before{content:"›";display:inline-block;width:10px;color:var(--faint);transition:transform .15s}
-.rm-topic[open] > summary::before{transform:rotate(90deg)}
-.rm-t{font-weight:700;font-size:16px;color:var(--ink)}
-.rm-s{color:var(--muted);font-size:14px;flex:1 1 260px;min-width:0}
-.rm-body{padding:2px 18px 16px 40px;border-top:1px solid var(--line);line-height:1.6}
-.rm-body p{margin:12px 0 0} .rm-body ul,.rm-body ol{margin:10px 0 0;padding-left:20px} .rm-body li{margin:5px 0}
+/* Read me (in-app guide), v2: Home's hero, a chapter strip, timeline heads over one panel of rows that open */
+.rm-hero2{margin-bottom:16px} @media (max-width:860px){ .rm-hero2.rm-searching .hh-side{display:none} }
+.rm-big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:6px;color:#F2FAF6}
+.rm-sbox{display:flex;align-items:center;gap:10px;margin-top:20px;padding:0 16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.rm-sbox:focus-within{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.rm-sbox .i{width:18px;height:18px;flex:none;color:rgba(242,250,246,.7)}
+#view .rm-sbox .rm-search{all:unset;flex:1;min-width:0;height:50px;font-size:16px;color:#F2FAF6}
+.rm-sbox .rm-search::placeholder{color:rgba(242,250,246,.55)}
+.rm-count{min-height:18px;margin-top:8px;font-size:13px;font-weight:600;color:rgba(242,250,246,.8)}
+.rm-hero2 .hs-row{cursor:pointer} .rm-hs-chev{font-size:20px;opacity:.55}
+.rm-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.rm-strip[hidden],.rm-sec[hidden],.rm-row[hidden]{display:none}
+.rm-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--panel);font-size:13.5px;font-weight:600;color:var(--ink);transition:background .15s}
+.rm-chip:hover{background:var(--hover)} .rm-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rm-chip .i{width:16px;height:16px;color:var(--accent-text,var(--accent))}
+.rm-tools{margin:14px 0 18px}
+.rm-sec{scroll-margin-top:80px}
+.rm-row{position:relative}
+.rm-row + .rm-row{border-top:1px solid var(--line)}
+.rm-row > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 18px}
+.rm-row > summary::-webkit-details-marker{display:none}
+.rm-row > summary:hover{background:var(--hover)}
+.rm-row > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+.rm-row[open]{background:var(--accent-soft)}
+.rm-row[open]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.rm-row[open] .lx2-chev{transform:rotate(90deg);color:var(--accent)}
+.rm-row.rm-flash > summary{animation:rmFlash 1.4s ease}
+@keyframes rmFlash{0%,40%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
+.rm-body{padding:0 22px 18px 68px;line-height:1.6;font-size:14.5px}
+.rm-body > p:first-child,.rm-body > ul:first-child,.rm-body > ol:first-child{margin-top:0}
+.rm-body p{margin:10px 0 0} .rm-body ul,.rm-body ol{margin:10px 0 0;padding-left:20px} .rm-body li{margin:5px 0}
 .rm-body code{font-size:.92em;padding:1px 6px;border-radius:6px;background:var(--hover)}
 .rm-go{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 mark.rm-hit{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
-@media (max-width:860px){ .rm-body{padding-left:22px} .rm-s{flex-basis:100%} .rm-search{flex-basis:100%;max-width:none} }
+@media (max-width:860px){ .rm-big{font-size:28px} .rm-body{padding:0 18px 16px 18px} .rm-row > summary{padding:13px 14px;gap:11px}
+  .rm-strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:0 16px} .rm-strip::-webkit-scrollbar{display:none} .rm-chip{flex:none} }
 
 /* Labs */
 .labs-intro{border-left:4px solid var(--accent)}
@@ -12673,7 +12689,7 @@ const RM = [
       b: `<p>Rampart gives every paycheck a job. It matches each bill to the paycheck that covers it, sets aside your everyday spending and your goals, and shows what's really left in checking before payday.</p>
         <p>No accounts, no bank logins, no subscription. Everything you enter stays on your own device. It works for hourly pay (overtime and holiday hours included) and for salary.</p>`,
       go: [["About Rampart", "about"]]},
-    {t: "Add it to your Home Screen or Dock", s: "Its own icon, its own window, and it works offline.", k: "install app iphone android mac windows pwa offline icon",
+    {t: "Add it to your Home Screen", s: "Its own icon, its own window, and it works offline.", k: "install app iphone android mac windows pwa offline icon",
       b: `<p>On iPhone this matters most: iOS can clear a regular Safari tab's data after a week without visits, but the Home Screen app keeps it.</p>
         <ul><li><b>iPhone or iPad (Safari):</b> tap Share (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>. Open Rampart from that icon from now on.</li>
         <li><b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b>.</li>
@@ -12903,22 +12919,43 @@ const RM = [
   ]},
 ];
 let rmQ = "";
+// Look (Dec 12, v2): the house style. A summary hero (Home's), chapters as timeline heads (Bills/Labs) over one rounded panel of slim rows that open.
+const RM_CH_ICON = {start: "sparkle", around: "list", home: "home", plan: "pie", progress: "target", life: "sun", data: "shield", bank: "bank", sync: "repeat", settings: "gear", alerts: "bell", fixes: "info"};
+const RM_ICON = {"Add it to your Home Screen": "phone", "First-time setup": "check", "Look around with sample data": "play", "On a phone": "phone", "On a computer": "home", "Your menu": "people",
+  "Quick add": "sparkle", "Hide amounts": "shield", "In checking": "wallet", "Savings on Home": "piggy", "Needs you": "inbox", "Coming up, by payday": "calendar", "Spending and activity": "list", "Weekly check-in": "check",
+  "Budget": "pie", "Paychecks": "cash", "Bills": "receipt", "Marking a bill paid": "check", "Grace periods, pauses and moving a bill": "clock", "Bills calendar": "calendar", "Payment plans": "list", "Subscriptions": "play",
+  "Buy now, pay later": "bag", "Due date balancer": "scale", "Money coming back": "repeat", "Savings goals and sinking funds": "piggy", "Debts and the debt plan": "card", "What would it take?": "clock", "Net worth": "trend",
+  "Reports": "chart", "Checks on Reports": "info", "Life Today": "sun", "Food": "dining", "Meal planning and groceries": "groceries", "Recipes": "book", "Habits, routines and to-dos": "check", "Life reminders": "bell",
+  "What Life sends online": "barcode", "Where your data lives": "home", "Your save file": "tag", "Backups": "shield", "Safety copies": "clock", "Take it all with you": "bag", "What Rampart never does": "shield",
+  "Import from your bank": "bank", "Reviewing new transactions": "inbox", "Rules": "list", "How sync works": "repeat", "Set up your relay": "gear", "Pair your devices": "phone", "Lost a phone, or a fresh start": "trash",
+  "Import & export": "bank", "Save & backup": "shield", "Accounts & pay": "wallet", "App & display": "sparkle", "Life": "sun", "Start over": "trash", "Phone notifications": "bell", "Updates": "sparkle",
+  "What's new and patch notes": "list", "My data is missing": "info", "Is Rampart really free?": "heart", "What Rampart is": "heart"};
+const RM_TOP = [["fixes", "My data is missing"], ["plan", "Marking a bill paid"], ["start", "Add it to your Home Screen"], ["data", "Backups"], ["sync", "Pair your devices"]];
+const rmId = (sec, i) => `rm-${sec}-${i}`;
+const rmFind = (sec, t) => { const S = RM.find(x => x.id === sec), i = S ? S.topics.findIndex(o => o.t === t) : -1; return i < 0 ? null : {S, o: S.topics[i], id: rmId(sec, i)}; };
 const rmGoBtn = ([label, where]) => `<button type="button" class="btn small" data-act="rmGo" data-id="${esc(where)}">${esc(label)} ›</button>`;
 function rmTopic(sec, o, i){
-  const id = `rm-${sec.id}-${i}`;
   const q = (sec.h + " " + o.t + " " + o.s + " " + (o.k || "") + " " + o.b).replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").toLowerCase();
-  return `<details class="rm-topic card" id="${id}" data-q="${esc(q)}"><summary><span class="rm-ts"><span class="rm-t">${o.t}</span><span class="rm-s">${o.s}</span></span></summary>
+  return `<details class="rm-row" id="${rmId(sec.id, i)}" data-q="${esc(q)}"><summary><span class="lx2-ico">${icon(RM_ICON[o.t] || RM_CH_ICON[sec.id], "i")}</span><span class="lx2-t"><b>${o.t}</b><span>${o.s}</span></span><span class="lx2-chev" aria-hidden="true">›</span></summary>
     <div class="rm-body">${o.b}${o.go && o.go.length ? `<div class="rm-go">${o.go.map(rmGoBtn).join("")}</div>` : ""}</div></details>`;
 }
 views.readme = () => {
   const n = RM.reduce((a, s) => a + s.topics.length, 0);
-  return `<div class="card ab-hero sec-hero rm-hero"><span class="sec-ico">${icon("book")}</span>
-      <div><h2>Read me</h2><p class="note" style="margin:2px 0 0">Everything Rampart does and where to find it, in ${n} short topics. Search, or tap a topic to open it.</p></div></div>
-    <div class="rm-bar"><input class="rm-search" id="rmSearch" type="search" placeholder="Search the guide (paycheck, backup, grace period, sync…)" aria-label="Search the guide" data-oninput="rmFilter" value="${esc(rmQ)}" autocomplete="off">
-      <span class="rm-count muted small" id="rmCount" aria-live="polite"></span>
-      <button type="button" class="btn small" data-act="rmAll" data-id="1">Open all</button><button type="button" class="btn small" data-act="rmAll" data-id="0">Close all</button></div>
-    <div class="rm-chips" role="navigation" aria-label="Guide chapters">${RM.map(s => `<button type="button" class="btn small" data-act="rmJump" data-id="${s.id}">${esc(s.h)}</button>`).join("")}</div>
-    ${RM.map(s => `<section class="rm-sec" id="rm-${s.id}">${pnSection(esc(s.h))}${s.topics.map((o, i) => rmTopic(s, o, i)).join("")}</section>`).join("")}
+  const top = RM_TOP.map(([c, t]) => rmFind(c, t)).filter(Boolean);
+  return `<div class="card nw-hero home-hero rm-hero2"><div class="hh-main">
+      <div class="label">Read me</div>
+      <div class="rm-big">How Rampart works</div>
+      <div class="nw-sub">${n} short answers in ${RM.length} chapters, in plain words. Search, or open a chapter below.</div>
+      <div class="rm-sbox"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="rm-search" id="rmSearch" type="search" placeholder="Search: paycheck, backup, grace period, sync…" aria-label="Search the guide" data-oninput="rmFilter" value="${esc(rmQ)}" autocomplete="off"></div>
+      <div class="rm-count" id="rmCount" aria-live="polite"></div>
+    </div><div class="hh-side">
+      <div class="label">Most asked</div>
+      <div class="hs-list">${top.map(x => `<a href="#" class="hs-row" data-act="rmOpen" data-id="${x.id}"><span class="hs-ico">${icon(RM_ICON[x.o.t] || RM_CH_ICON[x.S.id], "i")}</span><span class="hs-name"><b>${x.o.t}</b><em>${x.S.h}</em></span><span class="rm-hs-chev" aria-hidden="true">›</span></a>`).join("")}</div>
+    </div></div>
+    <div class="rm-strip" role="navigation" aria-label="Chapters">${RM.map(s => `<button type="button" class="rm-chip" data-act="rmJump" data-id="${s.id}">${icon(RM_CH_ICON[s.id], "i")}<span>${esc(s.h)}</span></button>`).join("")}</div>
+    <div class="lx2-bar rm-tools"><span class="muted" id="rmState">Tap a row to open it</span><span class="lx2-tools"><button type="button" class="btn small" data-act="rmAll" data-id="1">Open all</button><button type="button" class="btn small ghost" data-act="rmAll" data-id="0">Close all</button></span></div>
+    <div class="lx2-groups">${RM.map(s => `<section class="tl-seg rm-sec" id="rm-${s.id}"><div class="tl-head"><span class="tl-dot">${icon(RM_CH_ICON[s.id])}</span><div class="tl-h"><b>${esc(s.h)}</b><small>${s.topics.length} topic${s.topics.length === 1 ? "" : "s"}</small></div></div>
+      <div class="lx2-list rm-list">${s.topics.map((o, i) => rmTopic(s, o, i)).join("")}</div></section>`).join("")}</div>
     <div class="card empty" id="rmNone" hidden>Nothing in the guide matches that. Try a shorter word, or <a href="#" data-act="rmClear">clear the search</a>.</div>
     <p class="note ab-ver">Rampart ${APP_VERSION} · Life ${LIFE_VERSION} · <a href="https://github.com/Justjays/rampart#readme" target="_blank" rel="noopener">Read me on GitHub</a></p>`;
 };
@@ -12937,16 +12974,18 @@ const rmMark = (root, words) => {
 window.rmFilter = inp => {
   rmQ = inp.value; const words = rmQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
-  $$(".rm-topic").forEach(c => { const hit = words.every(w => c.dataset.q.includes(w)); c.hidden = !hit; if (hit) shown++; c.open = !!words.length && hit; rmMark(c, hit ? words : []); });
-  $$(".rm-sec").forEach(s => { s.hidden = ![...s.querySelectorAll(".rm-topic")].some(c => !c.hidden); });
+  $$(".rm-row").forEach(c => { const hit = words.every(w => c.dataset.q.includes(w)); c.hidden = !hit; if (hit) shown++; c.open = !!words.length && hit; rmMark(c, hit ? words : []); });
+  $$(".rm-sec").forEach(s => { s.hidden = ![...s.querySelectorAll(".rm-row")].some(c => !c.hidden); });
   const none = $("#rmNone"); if (none) none.hidden = shown > 0;
-  const cnt = $("#rmCount"); if (cnt) cnt.textContent = words.length ? `${shown} topic${shown === 1 ? "" : "s"}` : "";
-  const ch = $(".rm-chips"); if (ch) ch.hidden = !!words.length;
+  const cnt = $("#rmCount"); if (cnt) cnt.textContent = words.length ? (shown ? `${shown} answer${shown === 1 ? " matches" : "s match"}` : "No match yet") : "";
+  const ch = $(".rm-strip"); if (ch) ch.hidden = !!words.length; const hr = $(".rm-hero2"); if (hr) hr.classList.toggle("rm-searching", !!words.length);
+  const st = $("#rmState"); if (st) st.textContent = words.length ? "Matches are open, with your words marked" : "Tap a row to open it";
 };
 document.addEventListener("input", e => { if (e.target && e.target.dataset && e.target.dataset.oninput === "rmFilter") window.rmFilter(e.target); });
 Object.assign(actions, {
-  rmAll(v){ $$(".rm-topic").forEach(c => { if (!c.hidden) c.open = v === "1"; }); },
-  rmJump(id){ const s = $("#rm-" + id); if (s) { s.scrollIntoView({behavior: "smooth", block: "start"}); const f = s.querySelector(".rm-topic"); if (f) f.open = true; } },
+  rmAll(v){ $$(".rm-row").forEach(c => { if (!c.hidden) c.open = v === "1"; }); },
+  rmJump(id){ const s = $("#rm-" + id); if (s) { s.scrollIntoView({behavior: "smooth", block: "start"}); } },
+  rmOpen(id){ const r = document.getElementById(id); if (!r) return; if (r.hidden) actions.rmClear(); r.open = true; r.scrollIntoView({behavior: "smooth", block: "center"}); r.classList.add("rm-flash"); setTimeout(() => r.classList.remove("rm-flash"), 1400); },
   rmClear(){ const i = $("#rmSearch"); if (i) { i.value = ""; window.rmFilter(i); i.focus(); } },
   rmGo(where){
     if (where.startsWith("act:")) { const a = where.slice(4); if (actions[a]) actions[a](); return; }
